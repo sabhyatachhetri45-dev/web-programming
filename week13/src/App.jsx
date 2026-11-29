@@ -477,6 +477,68 @@ function SkillPicker() {
     </form>
   );
 }`
+  ,
+  wizard: `const EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+
+function validateWizardStep(step, form) {
+  const errors = {};
+  if (step === 1) {
+    if (form.name.trim().length < 2) errors.name = 'At least 2 characters';
+    if (!EMAIL_RE.test(form.email)) errors.email = 'Enter a valid email address';
+    if (!/^\\d{10}$/.test(form.studentId)) errors.studentId = 'Must be exactly 10 digits';
+  }
+  if (step === 2) {
+    if (form.username.length < 3 || /\\s/.test(form.username)) {
+      errors.username = 'At least 3 characters, no spaces';
+    }
+    if (form.password.length < 8) errors.password = 'At least 8 characters';
+    if (!form.confirm || form.confirm !== form.password) {
+      errors.confirm = 'Passwords must match';
+    }
+  }
+  return errors;
+}
+
+function RegistrationWizard() {
+  const [step, setStep] = useState(1);
+  const [done, setDone] = useState(false);
+  const [form, setForm] = useState({
+    name: '', email: '', studentId: '',
+    username: '', password: '', confirm: '',
+    role: 'student', subscribe: false,
+  });
+
+  const errors = validateWizardStep(step, form);
+
+  const handleChange = (event) => {
+    const { name, value, type, checked } = event.target;
+    setForm((previous) => ({
+      ...previous,
+      [name]: name === 'studentId'
+        ? value.replace(/\\D/g, '').slice(0, 10)
+        : type === 'checkbox'
+          ? checked
+          : value,
+    }));
+  };
+
+  const handleNext = () => {
+    if (Object.keys(errors).length === 0) setStep((current) => current + 1);
+  };
+
+  return step === 1 ? (
+    <form onSubmit={(event) => event.preventDefault()}>
+      <input name="name" value={form.name} onChange={handleChange} />
+      <input name="email" type="email" value={form.email} onChange={handleChange} />
+      <input name="studentId" inputMode="numeric" value={form.studentId} onChange={handleChange} />
+      <button type="button" disabled={Object.keys(errors).length > 0} onClick={handleNext}>
+        Next Step
+      </button>
+    </form>
+  ) : (
+    <p>Wizard review and completion</p>
+  );
+}`
 };
 
 // ============================================================================
@@ -2289,6 +2351,328 @@ function LectureSlidesView() {
 }
 
 // ============================================================================
+// THREE-STEP REGISTRATION WIZARD
+// ============================================================================
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validateWizardStep(step, form) {
+  const errors = {};
+  if (step === 1) {
+    if (form.name.trim().length < 2) errors.name = 'At least 2 characters';
+    if (!EMAIL_RE.test(form.email)) errors.email = 'Enter a valid email address';
+    if (!/^\d{10}$/.test(form.studentId)) errors.studentId = 'Must be exactly 10 digits';
+  }
+  if (step === 2) {
+    if (form.username.length < 3 || /\s/.test(form.username)) {
+      errors.username = 'At least 3 characters, no spaces';
+    }
+    if (form.password.length < 8) errors.password = 'At least 8 characters';
+    if (!form.confirm || form.confirm !== form.password) errors.confirm = 'Passwords must match';
+  }
+  return errors;
+}
+
+function WizardField({ label, name, type = 'text', value, onChange, onBlur, error, placeholder, maxLength, inputMode }) {
+  const id = `wiz-${name}`;
+  return (
+    <div className="mb-3.5">
+      <label htmlFor={id} className="block font-bold text-xs text-slate-700 mb-1.5">
+        {label}
+      </label>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        value={value}
+        onChange={onChange}
+        onBlur={onBlur}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        inputMode={inputMode}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${id}-err` : undefined}
+        className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border text-slate-900 text-sm placeholder-slate-400 focus:bg-white focus:outline-none ${
+          error ? 'border-rose-500 focus:border-rose-500' : 'border-slate-300 focus:border-rose-400'
+        }`}
+      />
+      {error && (
+        <span id={`${id}-err`} role="alert" className="block mt-1 text-xs font-semibold text-rose-600">
+          {error}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function RegistrationWizardView({ theme }) {
+  const [step, setStep] = useState(1);
+  const [done, setDone] = useState(false);
+  const [touched, setTouched] = useState({});
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    studentId: '',
+    username: '',
+    password: '',
+    confirm: '',
+    role: 'student',
+    subscribe: false,
+  });
+
+  const steps = ['Basic Info', 'Account Security', 'Role & Review'];
+  const errors = validateWizardStep(step, form);
+  const isStepValid = Object.keys(errors).length === 0;
+
+  function handleChange(event) {
+    const { name, value, type, checked } = event.target;
+    const nextValue =
+      name === 'studentId'
+        ? value.replace(/\D/g, '').slice(0, 10)
+        : type === 'checkbox'
+          ? checked
+          : value;
+    setForm((previous) => ({ ...previous, [name]: nextValue }));
+  }
+
+  function handleBlur(event) {
+    setTouched((previous) => ({ ...previous, [event.target.name]: true }));
+  }
+
+  function shownError(name) {
+    return touched[name] ? errors[name] : undefined;
+  }
+
+  function fieldProps(name) {
+    return {
+      name,
+      value: form[name],
+      onChange: handleChange,
+      onBlur: handleBlur,
+      error: shownError(name),
+    };
+  }
+
+  function handleNext() {
+    if (isStepValid) setStep((current) => current + 1);
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    setDone(true);
+  }
+
+  function handleReset() {
+    setForm({
+      name: '',
+      email: '',
+      studentId: '',
+      username: '',
+      password: '',
+      confirm: '',
+      role: 'student',
+      subscribe: false,
+    });
+    setTouched({});
+    setStep(1);
+    setDone(false);
+  }
+
+  return (
+    <div id="section-registration-wizard" tabIndex="-1">
+      <div className="rounded-3xl bg-white/90 border border-violet-200/70 shadow-lg overflow-hidden">
+        <div className="p-5 sm:p-6 border-b border-violet-100 bg-gradient-to-r from-violet-50/90 to-fuchsia-50/80">
+          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-violet-700">
+            <Sparkles className="w-4 h-4" />
+            Three-Step Registration
+          </div>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+            5. Registration Wizard
+          </h2>
+          <p className="text-sm text-slate-600 mt-1">
+            Progress through basic information, account security, and role review with step validation.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6 items-start">
+          <div className="lg:col-span-7">
+            <div className="bg-white border border-violet-100 rounded-2xl p-5 shadow-xs">
+              <div className="grid grid-cols-3 gap-2 mb-3">
+                {steps.map((label, index) => {
+                  const stepNumber = index + 1;
+                  const active = step === stepNumber;
+                  const completed = step > stepNumber || done;
+                  return (
+                    <div key={label} className="text-center">
+                      <div
+                        className={`w-8 h-8 leading-8 rounded-full mx-auto mb-1 font-extrabold text-sm ${
+                          completed
+                            ? 'bg-emerald-500 text-white'
+                            : active
+                              ? 'bg-violet-600 text-white'
+                              : 'bg-violet-50 text-violet-700 border border-violet-200'
+                        }`}
+                      >
+                        {completed ? '✓' : stepNumber}
+                      </div>
+                      <span className={`text-[11px] ${active ? 'font-extrabold text-violet-700' : 'font-semibold text-slate-500'}`}>
+                        {label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="h-1.5 bg-violet-100 rounded-full overflow-hidden mb-5">
+                <div
+                  className="h-full bg-gradient-to-r from-violet-500 to-fuchsia-500 transition-[width] duration-250"
+                  style={{ width: done ? '100%' : `${(step / 3) * 100}%` }}
+                />
+              </div>
+
+              {done ? (
+                <div className="text-center py-5">
+                  <CheckCircle2 className="w-12 h-12 mx-auto text-emerald-500 mb-3" />
+                  <h3 className="text-lg font-extrabold text-emerald-700">Registration Complete</h3>
+                  <p className="text-sm text-slate-600 my-3">
+                    Welcome, <strong>{form.name}</strong> ({form.studentId}). Your account is ready.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm cursor-pointer"
+                  >
+                    Start Over
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate>
+                  {step === 1 && (
+                    <>
+                      <WizardField label="Full Name" placeholder="Sabhyata Chhetri" {...fieldProps('name')} />
+                      <WizardField label="University Email" type="email" placeholder="student@gachon.ac.kr" {...fieldProps('email')} />
+                      <WizardField
+                        label="Student ID (10 digits)"
+                        placeholder="2025394780"
+                        inputMode="numeric"
+                        maxLength={10}
+                        {...fieldProps('studentId')}
+                      />
+                    </>
+                  )}
+
+                  {step === 2 && (
+                    <>
+                      <WizardField label="Username" placeholder="sabhyata_dev" {...fieldProps('username')} />
+                      <WizardField label="Password (min 8 chars)" type="password" placeholder="••••••••" {...fieldProps('password')} />
+                      <WizardField label="Confirm Password" type="password" placeholder="••••••••" {...fieldProps('confirm')} />
+                    </>
+                  )}
+
+                  {step === 3 && (
+                    <>
+                      <fieldset className="mb-4">
+                        <legend className="block font-bold text-xs text-slate-700 mb-2">Select Role</legend>
+                        {['student', 'ta', 'instructor'].map((role) => (
+                          <label key={role} className="mr-4 text-sm text-slate-700 capitalize cursor-pointer">
+                            <input type="radio" name="role" value={role} checked={form.role === role} onChange={handleChange} />{' '}
+                            {role}
+                          </label>
+                        ))}
+                      </fieldset>
+
+                      <label className="flex items-center gap-2 mb-4 text-sm text-slate-700 cursor-pointer">
+                        <input type="checkbox" name="subscribe" checked={form.subscribe} onChange={handleChange} />
+                        Subscribe to Web Programming course updates
+                      </label>
+
+                      <div className="bg-violet-50 p-3.5 rounded-xl border border-violet-200 mb-4">
+                        <h4 className="m-0 mb-2 font-extrabold text-violet-800">Review Your Details</h4>
+                        <ul className="m-0 pl-5 text-sm text-slate-700 space-y-1">
+                          <li><strong>Name:</strong> {form.name}</li>
+                          <li><strong>Email:</strong> {form.email}</li>
+                          <li><strong>Student ID:</strong> {form.studentId}</li>
+                          <li><strong>Username:</strong> {form.username}</li>
+                          <li><strong>Role:</strong> {form.role}</li>
+                          <li><strong>Updates:</strong> {form.subscribe ? 'Yes' : 'No'}</li>
+                        </ul>
+                      </div>
+                    </>
+                  )}
+
+                  <div className="flex justify-between items-center mt-5">
+                    {step > 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => setStep((current) => current - 1)}
+                        className="px-4 py-2.5 rounded-xl border border-violet-300 bg-white text-violet-700 font-bold text-sm cursor-pointer"
+                      >
+                        Previous
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+
+                    {step < 3 ? (
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        disabled={!isStepValid}
+                        className={`px-5 py-2.5 rounded-xl font-bold text-sm ${
+                          isStepValid
+                            ? 'bg-violet-600 hover:bg-violet-700 text-white cursor-pointer'
+                            : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                        }`}
+                      >
+                        Next Step
+                      </button>
+                    ) : (
+                      <button
+                        type="submit"
+                        className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm cursor-pointer"
+                      >
+                        Complete Registration
+                      </button>
+                    )}
+                  </div>
+                </form>
+              )}
+            </div>
+            <CodeDrawer
+              title="RegistrationWizard"
+              code={CODE_SNIPPETS.wizard}
+              accentClass="text-violet-700 hover:text-violet-800"
+            />
+          </div>
+
+          <aside className="lg:col-span-5 bg-slate-900 rounded-2xl p-5 text-white">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-violet-300">Wizard State</span>
+            <div className="mt-4 space-y-3">
+              <div className="flex justify-between text-sm border-b border-white/10 pb-2">
+                <span className="text-slate-400">Current Step</span>
+                <strong>{done ? 'Complete' : `${step} / 3`}</strong>
+              </div>
+              <div className="flex justify-between text-sm border-b border-white/10 pb-2">
+                <span className="text-slate-400">Current Section</span>
+                <strong>{steps[step - 1] || 'Complete'}</strong>
+              </div>
+              <div className="flex justify-between text-sm border-b border-white/10 pb-2">
+                <span className="text-slate-400">Role</span>
+                <strong className="capitalize">{form.role}</strong>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-slate-400">Course Updates</span>
+                <strong>{form.subscribe ? 'Subscribed' : 'Not Subscribed'}</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
 // MAIN DASHBOARD APPLICATION
 // ============================================================================
 
@@ -2326,6 +2710,13 @@ export default function App() {
       label: '4. Lecture Slides (6, 9, 20)',
       badge: 'Ref',
       icon: Presentation,
+    },
+    {
+      id: 'wizard',
+      sectionId: 'section-registration-wizard',
+      label: '5. Registration Wizard',
+      badge: 'New',
+      icon: Sparkles,
     },
   ];
 
@@ -2380,6 +2771,16 @@ export default function App() {
       cardBg: 'from-sky-50/90 to-cyan-50/60 border-sky-200 hover:border-sky-400',
       badgeColor: 'bg-sky-600 text-white',
       ctaColor: 'text-sky-700',
+    },
+    {
+      targetTab: 'wizard',
+      title: '5. Registration Wizard',
+      weight: 'Three-Step Form',
+      description:
+        'Step-by-step registration with field validation, password matching, role selection, review details, and completion state.',
+      cardBg: 'from-violet-50/90 to-fuchsia-50/60 border-violet-200 hover:border-violet-400',
+      badgeColor: 'bg-violet-600 text-white',
+      ctaColor: 'text-violet-700',
     },
   ];
 
@@ -2517,6 +2918,7 @@ export default function App() {
           {activeTab === 'study-guide' && <StudyGuideView />}
           {activeTab === 'video-lecture' && <VideoLectureFeedbackView />}
           {activeTab === 'slides' && <LectureSlidesView />}
+          {activeTab === 'wizard' && <RegistrationWizardView theme={currentTheme} />}
         </section>
 
         <FloralVineDivider accent={accentKey} />
@@ -2538,7 +2940,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
             {RESOURCE_CARDS.map((card) => {
               const isCurrent = activeTab === card.targetTab;
               const matchingNav = NAV_TABS.find((t) => t.id === card.targetTab);
