@@ -950,6 +950,66 @@
         transition-duration: .01ms !important;
       }
     }
+    /* ---------- Refined portfolio shell ---------- */
+    .notebook { padding-top: 18px; }
+    .notebook::before { opacity: .55; }
+    .sitebar {
+      position: relative; z-index: 8; max-width: 1240px; margin: 0 auto clamp(32px, 5vw, 64px);
+      min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 10px 16px; background: rgb(255 253 246 / .88); border: 1px solid var(--edge);
+      border-radius: 16px; box-shadow: 0 8px 24px rgb(70 55 20 / .08); backdrop-filter: blur(12px);
+    }
+    .sitebrand { display:flex; align-items:center; gap: 11px; font-size: .96rem; font-weight: 700; text-decoration:none; line-height:1.2; }
+    .sitebrand small { display:block; margin-top:4px; font-family:var(--mono); font-size:.61rem; letter-spacing:.08em; color:var(--ink-soft); }
+    .brand-mark { display:grid; place-items:center; width:38px; height:38px; color:#fff; background:var(--leaf); border-radius:12px; font-family:var(--script); font-size:1.8rem; }
+    .site-nav { display:flex; align-items:center; gap:clamp(14px, 3vw, 34px); }
+    .site-nav a { color:var(--ink-soft); font-size:.91rem; font-weight:700; text-decoration:none; }
+    .site-nav a:hover { color:var(--leaf-deep); }
+    .site-cta { display:inline-flex; align-items:center; gap:9px; padding:9px 15px; color:#fff; background:var(--ink); border-radius:999px; font-size:.88rem; font-weight:700; text-decoration:none; transition:transform .2s var(--ease), background .2s; }
+    .site-cta:hover { background:var(--leaf-deep); transform:translateY(-2px); }
+    .cover { align-items:center; gap:clamp(28px, 6vw, 88px); margin-bottom:clamp(50px, 7vw, 88px); }
+    .packet { box-shadow:0 28px 60px -28px rgb(70 55 20 / .7), inset 0 0 0 1px rgb(255 255 255 / .45); }
+    .letter { border:1px solid rgb(216 203 168 / .8); border-radius:10px; box-shadow:0 24px 60px -30px rgb(70 55 20 / .5); }
+    .growth { border-radius:22px; box-shadow:0 20px 45px -30px rgb(45 42 31 / .5); }
+    .contents { position:sticky; top:12px; z-index:7; border-color:var(--edge); box-shadow:0 12px 30px rgb(70 55 20 / .12); backdrop-filter:blur(14px); }
+    .photo { border:1px solid #eee7d7; border-radius:12px; }
+    .photo-img { border-radius:6px; }
+    .react-preview { aspect-ratio:16 / 10; padding:clamp(12px, 2vw, 22px); color:#334155; background:radial-gradient(circle at 90% 10%, #fbcfe8 0, transparent 35%), linear-gradient(140deg, #fff7f8, #eef2ff); }
+    .react-preview-top { display:flex; align-items:center; gap:5px; height:22px; padding-bottom:10px; border-bottom:1px solid #e2e8f0; }
+    .react-preview-top > span { width:6px; height:6px; background:#fb7185; border-radius:50%; }
+    .react-preview-top > span:nth-child(2) { background:#fbbf24; }
+    .react-preview-top > span:nth-child(3) { background:#34d399; }
+    .react-preview-top b { margin-left:7px; font-size:clamp(.55rem, 1vw, .72rem); }
+    .react-preview-content { display:grid; grid-template-columns:22px 1fr; gap:clamp(8px, 1.5vw, 16px); height:calc(100% - 22px); align-items:center; }
+    .react-preview-rail { display:grid; gap:9px; }
+    .react-preview-rail i { width:18px; height:18px; border-radius:6px; background:#e0e7ff; }
+    .react-preview-rail i:first-child { background:#fb7185; }
+    .react-preview-card { display:grid; gap:7px; padding:clamp(10px, 2vw, 18px); background:rgb(255 255 255 / .88); border:1px solid #f1d8e1; border-radius:10px; box-shadow:0 8px 20px rgb(71 35 50 / .08); }
+    .react-preview-card small { color:#be4665; font-family:var(--mono); font-size:clamp(.45rem, .75vw, .58rem); letter-spacing:.08em; }
+    .react-preview-card strong { font-size:clamp(.65rem, 1.25vw, .95rem); }
+    .react-preview-card > span:not(.react-preview-button) { width:88%; height:7px; border-radius:9px; background:#e2e8f0; }
+    .react-preview-card > span:nth-last-child(2) { width:62%; }
+    .react-preview-card .react-preview-button { justify-self:start; padding:4px 9px; color:#fff; background:#e45072; border-radius:6px; font-size:clamp(.48rem, .8vw, .62rem); }
+    .photo .tape { opacity:.82; }
+    .week { overflow:hidden; border-radius:16px; box-shadow:0 12px 30px -24px rgb(45 42 31 / .7); }
+    .week-head { background:linear-gradient(110deg, var(--leaf-soft), #edf3df); }
+    .entry { transition:background .2s ease, padding .2s ease; }
+    .entry:hover { background:#fffdf7; }
+    .btn { box-shadow:0 3px 0 var(--leaf-deep); }
+    @media (max-width:600px) {
+      .notebook { padding-top:10px; }
+      .sitebar { min-height:54px; gap:8px; padding:8px 10px; margin-bottom:30px; flex-wrap:wrap; }
+      .sitebrand { gap:7px; font-size:.82rem; }
+      .sitebrand small { font-size:.5rem; }
+      .brand-mark { width:32px; height:32px; }
+      .site-nav { order:3; flex:1 0 100%; justify-content:center; gap:24px; padding-top:5px; border-top:1px solid var(--edge); }
+      .site-nav a { font-size:.75rem; }
+      .site-cta { padding:8px 10px; font-size:.76rem; }
+      .contents { position:relative; top:auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .site-cta, .entry { transition:none; }
+    }
   </style>
 </head>
 <body>
@@ -982,6 +1042,13 @@
   </svg>
 
   <div class="notebook">
+    <div class="sitebar" aria-label="Portfolio navigation">
+      <a class="sitebrand" href="#main-content" aria-label="Sabhyata Chhetri portfolio home"><span class="brand-mark" aria-hidden="true">S</span><span>Sabhyata Chhetri <small>WEB DEVELOPER · PORTFOLIO</small></span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#featured">Featured</a><a href="#weekly">Weekly work</a>
+      </nav>
+      <a class="site-cta" href="https://github.com/sabhyatachhetri45-dev" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
     <main id="main-content">
 
       <!-- Cover: a seed packet, and a note to the garden -->
@@ -1141,6 +1208,25 @@
               <div class="actions">
                 <a href="my%20projects/my%20website.html" class="btn" target="_blank" rel="noopener noreferrer">Open full</a>
                 <button type="button" class="btn btn-plain quick-preview-btn" data-title="My Other Website" data-url="my%20projects/my%20website.html">Quick view</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="photo photo--side project-card" data-category="project"
+                   data-keywords="react week 13 forms hub profile editor validation interactive app">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="photo-img react-preview" role="img" aria-label="Illustration of the React Forms Hub interface">
+              <div class="react-preview-top"><span></span><span></span><span></span><b>React Forms Hub</b></div>
+              <div class="react-preview-content"><div class="react-preview-rail"><i></i><i></i><i></i><i></i></div><div class="react-preview-card"><small>STUDENT PROFILE</small><strong>Build your profile</strong><span></span><span></span><span class="react-preview-button">Save profile</span></div></div>
+            </div>
+            <div class="photo-body">
+              <p class="feel">turned the lessons into a hands-on React workspace.</p>
+              <h3 class="photo-title card-title">Week 13 · React Forms Hub</h3>
+              <div class="meta"><span class="label">React app</span><span class="path">week13/fri.html</span></div>
+              <p class="card-desc">Explore a profile editor, accessible form validation, course feedback, and interactive React examples.</p>
+              <div class="actions">
+                <a href="week13/fri.html" data-built class="btn" target="_blank" rel="noopener noreferrer">Open React app</a>
+                <button type="button" class="btn btn-plain quick-preview-btn" data-title="Week 13 · React Forms Hub" data-url="week13/fri.html" data-built>Quick view</button>
               </div>
             </div>
           </article>
@@ -1324,11 +1410,11 @@
               <svg class="sprout" viewBox="0 0 26 26" aria-hidden="true"><use href="#seedling"/></svg>
               <span class="day" aria-hidden="true"><b>금</b><small>Fri</small></span>
               <p class="feel">made sure everyone can walk through the garden.</p>
-              <h4 class="entry-title card-title">Accessibility &amp; Portfolio Update</h4>
-              <p class="card-desc">Includes both the accessibility audit and the updated portfolio website improvements for the Friday session.</p>
-              <span class="path">week9 fri/ (accessibility-task.html + updatedwebsite.html)</span>
+              <h4 class="entry-title card-title">Week 9 Friday Portfolio</h4>
+              <p class="card-desc">Open the portfolio updated for the Friday accessibility and website design session.</p>
+              <span class="path">my projects/my website.html</span>
               <div class="actions">
-                <a href="my%20projects/my%20website.html" class="btn" target="_blank" rel="noopener noreferrer">Open updated site</a>
+                <a href="https://sabhyatachhetri45-dev.github.io/web-programming/my%20projects/my%20website.html" class="btn" target="_blank" rel="noopener noreferrer">Open Friday portfolio</a>
                 <a href="week9%20fri/accessibility-task.html" class="btn btn-plain" target="_blank" rel="noopener noreferrer">Open accessibility report</a>
                 <button type="button" class="btn btn-plain quick-preview-btn" data-title="Week 9 Friday - Accessibility &amp; Portfolio Update" data-url="my%20projects/my%20website.html">Quick view updated site</button>
               </div>
@@ -1449,7 +1535,7 @@
     (function () {
       'use strict';
 
-      // Weeks 11 and 12 are React apps that GitHub Actions builds when the site deploys, so a plain
+      // Weeks 11, 12, and 13 are React apps that GitHub Actions builds when the site deploys, so a plain
       // local server (like Live Server) only has their source and shows a folder listing. Off the
       // live site, point those links at the deployed build instead.
       const LIVE_SITE = 'https://sabhyatachhetri45-dev.github.io/web-programming/';

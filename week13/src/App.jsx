@@ -2842,6 +2842,13 @@ export default function App() {
                   </div>
                 </div>
 
+                <a
+                  href="../index.html"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-rose-700 text-xs font-extrabold shadow-sm hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  Portfolio home <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+
                 {/* Accent Theme Switcher Pill */}
                 <div className="inline-flex items-center gap-1.5 bg-black/20 backdrop-blur-xs px-2.5 py-1.5 rounded-xl border border-white/15">
                   <Palette className="w-3.5 h-3.5 text-white/90 mr-0.5" />
