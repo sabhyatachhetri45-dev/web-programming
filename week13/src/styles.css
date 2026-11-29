@@ -1,1 +1,311 @@
 @import "tailwindcss";
+
+:root {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: #172033;
+  background: #f3f6fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: #f3f6fa; }
+button, input, select, textarea { font: inherit; }
+
+#root .week13-app {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 88% 0%, rgb(221 234 248 / .72), transparent 36%), #f3f6fa !important;
+  color: #172033;
+}
+
+#root .week13-header {
+  background: rgb(255 255 255 / .94) !important;
+  border-color: #dce4ee !important;
+  box-shadow: 0 8px 28px rgb(24 39 62 / .08) !important;
+}
+
+#root .week13-banner {
+  isolation: isolate;
+  background: linear-gradient(112deg, #111827 0%, #172b46 58%, #155c5a 100%) !important;
+}
+
+#root .week13-banner::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #60a5fa, #5eead4, #c4b5fd);
+  content: "";
+}
+
+#root .week13-banner > svg { opacity: .07 !important; }
+#root .week13-banner h1 { letter-spacing: -.035em; }
+
+#root .week13-nav-shell {
+  background: #fff !important;
+}
+
+#root .week13-section-nav button {
+  border-radius: 10px !important;
+  border-color: #dce4ee !important;
+  padding: 9px 13px !important;
+  font-size: .76rem !important;
+  transition: background .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease !important;
+}
+
+#root .week13-section-nav button[aria-current="page"] {
+  border-color: #155e63 !important;
+  background: #155e63 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 14px rgb(21 94 99 / .2) !important;
+}
+
+#root .week13-section-nav button:not([aria-current="page"]):hover {
+  transform: translateY(-1px);
+  background: #eff7f7 !important;
+}
+
+#root .week13-main { padding-top: 34px !important; }
+
+#root .w13-intro {
+  border-color: #d7e5ef !important;
+  border-radius: 22px !important;
+  background: linear-gradient(125deg, #eaf5fb 0%, #fff 48%, #f0f3ff 100%) !important;
+  box-shadow: 0 16px 40px -30px rgb(31 55 80 / .4) !important;
+}
+
+#root .w13-intro > svg { opacity: .07 !important; }
+#root .w13-homework h2 { letter-spacing: -.035em; }
+
+#root .w13-form-card {
+  border-color: #dce4ee !important;
+  border-radius: 22px !important;
+  box-shadow: 0 18px 42px -30px rgb(26 42 66 / .35) !important;
+}
+
+#root .w13-id-panel > div {
+  border-color: #1e3349 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 22px 42px -24px rgb(12 25 42 / .5) !important;
+}
+
+#root .w13-homework input:not([type="radio"]):not([type="file"]),
+#root .w13-homework select,
+#root .w13-homework textarea {
+  border-color: #cbd6e2 !important;
+  border-radius: 10px !important;
+  background-color: #f7f9fc !important;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease !important;
+}
+
+#root .w13-homework input:focus,
+#root .w13-homework select:focus,
+#root .w13-homework textarea:focus {
+  border-color: #16828a !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgb(22 130 138 / .13) !important;
+}
+
+#root .week13-app button { cursor: pointer; }
+#root .week13-app :focus-visible { outline: 3px solid rgb(20 130 138 / .55); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  #root .week13-main { padding-top: 20px !important; }
+  #root .w13-intro { padding: 18px !important; }
+  #root .w13-form-card { padding: 18px !important; }
+  #root .week13-section-nav button { padding: 8px 10px !important; }
+}
+
+/* Week 13 identity: an interactive forms lab, separate from the portfolio garden. */
+:root { color-scheme: light; }
+body { background:#080d18; }
+
+#root .week13-app {
+  isolation:isolate;
+  position:relative;
+  color:#152238;
+  background:
+    radial-gradient(ellipse at 4% 16%, rgb(44 117 139 / .22), transparent 27%),
+    radial-gradient(ellipse at 96% 18%, rgb(98 74 155 / .18), transparent 25%),
+    #0b1220 !important;
+}
+
+#root .week13-app::before {
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background-image:radial-gradient(rgb(174 202 225 / .12) .7px, transparent .7px);
+  background-size:24px 24px;
+  content:"";
+  mask-image:linear-gradient(to bottom, #000, transparent 78%);
+  pointer-events:none;
+}
+
+#root .week13-header {
+  border-color:rgb(149 173 202 / .18) !important;
+  background:rgb(10 17 30 / .92) !important;
+  box-shadow:0 18px 46px rgb(0 0 0 / .24) !important;
+}
+
+#root .week13-banner {
+  min-height:136px;
+  background:linear-gradient(112deg,#111a2b 0%,#182945 52%,#203a51 100%) !important;
+}
+
+#root .week13-banner::after {
+  height:2px;
+  background:linear-gradient(90deg,#53d7c8 0%,#75a7ff 52%,#c59cff 100%);
+  box-shadow:0 0 18px rgb(83 215 200 / .7);
+}
+
+#root .week13-banner > svg { display:none; }
+#root .week13-banner h1 { font-size:clamp(1.45rem,2.4vw,2rem); letter-spacing:-.045em; }
+#root .week13-banner .bg-white\/20 { border:1px solid rgb(255 255 255 / .18); border-radius:7px; }
+
+#root .week13-header .bg-white\/15 {
+  border-color:rgb(255 255 255 / .16) !important;
+  background:rgb(255 255 255 / .08) !important;
+}
+
+#root .week13-nav-shell {
+  padding-top:10px !important;
+  padding-bottom:10px !important;
+  background:#0d1728 !important;
+}
+
+#root .week13-section-nav { scrollbar-color:#34465e #101b2d; }
+#root .week13-section-nav > span { color:#91a4bd !important; }
+#root .week13-section-nav > span svg { color:#53d7c8 !important; }
+
+#root .week13-section-nav button {
+  min-height:42px;
+  border-color:#2b3a51 !important;
+  background:#131f32 !important;
+  color:#d7e2ef !important;
+}
+
+#root .week13-section-nav button[aria-current="page"] {
+  border-color:#53d7c8 !important;
+  background:linear-gradient(115deg,#53d7c8,#75a7ff) !important;
+  color:#081421 !important;
+  box-shadow:0 6px 18px rgb(83 215 200 / .2) !important;
+}
+
+#root .week13-section-nav button:not([aria-current="page"]):hover {
+  border-color:#6786ad !important;
+  background:#1b2b43 !important;
+  color:#fff !important;
+}
+
+#root .week13-main { padding-top:34px !important; }
+#root .week13-main > section[aria-label="Active Learning Module"] { min-height:54vh; }
+#root .week13-main h2[id] { scroll-margin-top:180px; }
+
+#root .w13-intro {
+  position:relative;
+  border:1px solid #cbd9ee !important;
+  border-radius:22px !important;
+  background:linear-gradient(125deg,#f4f8ff 0%,#fff 55%,#eef8f8 100%) !important;
+  box-shadow:0 22px 50px -34px rgb(0 0 0 / .65), inset 4px 0 #53d7c8 !important;
+}
+
+#root .w13-intro > svg { display:none; }
+#root .w13-intro h2 { color:#14243b !important; }
+#root .w13-intro p { color:#4c5b70 !important; }
+#root .w13-intro .bg-rose-100 { background:#ddf6f2 !important; border-color:#bce9e2 !important; color:#176e70 !important; }
+
+#root .w13-form-card {
+  border:1px solid #d8e0ed !important;
+  border-radius:20px !important;
+  background:linear-gradient(145deg,#fff,#f9fbff) !important;
+  box-shadow:0 22px 48px -34px rgb(0 0 0 / .72) !important;
+}
+
+#root .w13-form-card > div:first-child { border-color:#e3eaf3 !important; }
+#root .w13-form-card [class*="h-full"][class*="transition-all"] {
+  background:linear-gradient(90deg,#53d7c8,#75a7ff) !important;
+}
+#root .w13-form-card form label { color:#34445a; }
+#root .w13-form-card form input:not([type="radio"]):not([type="file"]),
+#root .w13-form-card form select,
+#root .w13-form-card form textarea {
+  border-color:#cbd6e5 !important;
+  border-radius:10px !important;
+  background:#f5f8fc !important;
+  color:#172033 !important;
+}
+
+#root .w13-form-card form input:focus,
+#root .w13-form-card form select:focus,
+#root .w13-form-card form textarea:focus {
+  border-color:#35a9a5 !important;
+  background:#fff !important;
+  box-shadow:0 0 0 4px rgb(83 215 200 / .16) !important;
+}
+
+#root .w13-form-card label:has(input[type="radio"]:checked) {
+  border-color:#53d7c8 !important;
+  background:linear-gradient(115deg,#53d7c8,#75a7ff) !important;
+  color:#081421 !important;
+  box-shadow:0 5px 14px rgb(83 215 200 / .2) !important;
+}
+
+#root .w13-form-card form button[type="submit"] {
+  min-height:48px;
+  border:0 !important;
+  border-radius:11px !important;
+  background:linear-gradient(105deg,#147c83,#345aa8) !important;
+  box-shadow:0 10px 22px rgb(33 113 145 / .22) !important;
+}
+
+#root .w13-form-card form button[type="submit"]:hover { filter:brightness(1.08); transform:translateY(-1px); }
+#root .w13-form-card [class*="bg-rose-50"] { background:#fff2f1 !important; }
+#root .w13-form-card [class*="text-rose-700"] { color:#a63a4a !important; }
+
+#root .w13-id-panel > div {
+  border:1px solid #31445e !important;
+  border-radius:22px !important;
+  background:linear-gradient(155deg,#14263a,#0c1728 68%) !important;
+  box-shadow:0 24px 58px -30px rgb(0 0 0 / .82) !important;
+}
+
+#root .w13-id-panel > div > svg { display:none; }
+#root .w13-id-panel > div > div:first-of-type > span:first-child { color:#7de4d7 !important; }
+#root .w13-id-panel > div > div:nth-of-type(2) > div:first-child { background:linear-gradient(105deg,#147c83,#3856a3) !important; }
+
+#root .week13-main [class*="rounded-2xl"][class*="border"] {
+  box-shadow:0 14px 34px -28px rgb(31 48 74 / .46);
+}
+
+#root .week13-main section[aria-labelledby="heading-quick-switch"] button {
+  border-color:#344962 !important;
+  background:linear-gradient(145deg,#16243a,#101a2c) !important;
+  box-shadow:0 14px 34px -24px rgb(0 0 0 / .78) !important;
+}
+
+#root .week13-main section[aria-labelledby="heading-quick-switch"] button h3 { color:#f0f6ff !important; }
+#root .week13-main section[aria-labelledby="heading-quick-switch"] button p { color:#b7c7db !important; }
+#root .week13-main section[aria-labelledby="heading-quick-switch"] button > svg { opacity:.07 !important; }
+#root .week13-main section[aria-labelledby="heading-quick-switch"] button:hover { border-color:#53d7c8 !important; }
+
+#root .week13-main input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+#root .week13-main select,
+#root .week13-main textarea {
+  border-radius:10px !important;
+}
+
+#root .week13-main :focus-visible,
+#root .week13-app a:focus-visible {
+  outline:3px solid #53d7c8 !important;
+  outline-offset:3px;
+}
+
+#root .week13-main > div[aria-hidden="true"] { opacity:.38; }
+
+@media (max-width: 640px) {
+  #root .week13-banner { min-height:0; }
+  #root .week13-main { padding-top:22px !important; }
+  #root .week13-nav-shell { padding-inline:10px !important; }
+  #root .week13-section-nav button { min-height:39px; }
+}

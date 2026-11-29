@@ -748,9 +748,9 @@ function StudentProfileEditorView({ theme }) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w13-homework">
       {/* Informative Overview Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-rose-50 via-white to-pink-50/80 border border-rose-200 rounded-2xl p-6 shadow-sm">
+      <div className="w13-intro relative overflow-hidden bg-gradient-to-br from-rose-50 via-white to-pink-50/80 border border-rose-200 rounded-2xl p-6 shadow-sm">
         <FloralBlossom
           className="w-24 h-24 absolute -top-5 -right-5 opacity-20 pointer-events-none"
           petalColor="#F43F5E"
@@ -801,7 +801,7 @@ function StudentProfileEditorView({ theme }) {
       {/* Main 2-Column Split: Form Left, Digital Student ID Card Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Form Card */}
-        <div className="lg:col-span-7 bg-white border border-rose-200/80 rounded-2xl p-6 sm:p-7 shadow-md shadow-rose-900/5">
+        <div className="w13-form-card lg:col-span-7 bg-white border border-rose-200/80 rounded-2xl p-6 sm:p-7 shadow-md shadow-rose-900/5">
           {/* 6-Step Completion Progress Bar */}
           <div className="mb-6 pb-4 border-b border-slate-100">
             <div className="flex items-center justify-between text-xs font-bold mb-1.5">
@@ -1037,7 +1037,7 @@ function StudentProfileEditorView({ theme }) {
         </div>
 
         {/* Digital Student ID Card Preview */}
-        <div className="lg:col-span-5 sticky top-36">
+        <div className="w13-id-panel lg:col-span-5 sticky top-36">
           <div className="bg-slate-900 rounded-3xl p-6 text-white shadow-xl border border-slate-800 relative overflow-hidden">
             <FloralBlossom
               className="w-28 h-28 absolute -bottom-6 -right-6 opacity-15 pointer-events-none"
@@ -1528,7 +1528,7 @@ function VideoLectureFeedbackView() {
 
   const feedbackReceiptJson = JSON.stringify(
     {
-      course: 'Web Programming (K0126_002)',
+      course: 'Week 13 Â· K0126_002)',
       institution: 'Gachon University · Department of Computer Science',
       module: lectureModule,
       studentName,
@@ -1558,7 +1558,7 @@ function VideoLectureFeedbackView() {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold">
               <Video className="w-3.5 h-3.5 text-amber-600" />
-              <span>Video Lecture · Page 13 Exercise · Web Programming (K0126_002)</span>
+              <span>Video Lecture · Page 13 Exercise · Week 13 Â· K0126_002)</span>
             </div>
             <h2
               id="section-video-lecture"
@@ -1568,7 +1568,7 @@ function VideoLectureFeedbackView() {
               3. Video Lecture: Course Feedback Form
             </h2>
             <p className="text-sm text-slate-700 max-w-3xl leading-relaxed">
-              Built for <strong className="text-slate-900">Web Programming · K0126_002 (Gachon University)</strong> to evaluate our React Forms &amp; Frontend Architecture lectures. Combines 8-digit Student ID validation, star ratings, optional topic mastery chips, a 300-character live counter, and a derived boolean (<code className="text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded font-mono text-xs">isSubmitDisabled</code>) that unlocks submission once required fields are complete.
+              Built for <strong className="text-slate-900">Week 13 Â· K0126_002 (Gachon University)</strong> to evaluate our React Forms &amp; Frontend Architecture lectures. Combines 8-digit Student ID validation, star ratings, optional topic mastery chips, a 300-character live counter, and a derived boolean (<code className="text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded font-mono text-xs">isSubmitDisabled</code>) that unlocks submission once required fields are complete.
             </p>
           </div>
 
@@ -1599,7 +1599,7 @@ function VideoLectureFeedbackView() {
               Course &amp; Section
             </p>
             <p className="text-xs font-bold text-slate-900 mt-0.5">
-              Web Programming · K0126_002
+              Week 13 Â· K0126_002
             </p>
             <p className="text-[11px] text-slate-600">
               Dept. of Computer Science · Gachon Univ.
@@ -1644,7 +1644,7 @@ function VideoLectureFeedbackView() {
                 Thank you, {studentName}!
               </h3>
               <p className="text-sm text-slate-600 max-w-lg mx-auto">
-                Your evaluation for <strong className="text-slate-900">Web Programming (K0126_002)</strong> has been recorded for Student ID{' '}
+                Your evaluation for <strong className="text-slate-900">Week 13 Â· K0126_002)</strong> has been recorded for Student ID{' '}
                 <span className="font-mono font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">
                   {studentId}
                 </span>.
@@ -2017,7 +2017,7 @@ function VideoLectureFeedbackView() {
                 value={comments}
                 onChange={(e) => setComments(e.target.value.slice(0, MAX_COMMENTS))}
                 rows={3}
-                placeholder="Share feedback on our Web Programming (K0126_002) video lecture, live coding pace, or React form concepts..."
+                placeholder="Share feedback on our Week 13 Â· K0126_002) video lecture, live coding pace, or React form concepts..."
                 className="w-full p-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm placeholder-slate-400 focus:bg-white focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
               />
             </div>
@@ -2678,7 +2678,7 @@ function RegistrationWizardView({ theme }) {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('homework');
-  const [accentKey, setAccentKey] = useState('rose');
+  const [accentKey, setAccentKey] = useState('cyan');
 
   const currentTheme = ACCENT_THEMES[accentKey];
 
@@ -2785,7 +2785,7 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rose-50/40 via-[#F8FAFC] to-indigo-50/30 text-slate-900 font-sans selection:bg-rose-500/20 selection:text-rose-900">
+    <div className="week13-app min-h-screen bg-gradient-to-b from-rose-50/40 via-[#F8FAFC] to-indigo-50/30 text-slate-900 font-sans selection:bg-rose-500/20 selection:text-rose-900">
       {/* Skip to Main Content Accessibility Link */}
       <a
         href="#main-workspace"
@@ -2795,9 +2795,9 @@ export default function App() {
       </a>
 
       {/* Vibrant Botanical & Jewel-Toned Hero Header */}
-      <header className="bg-white/95 backdrop-blur-xl border-b border-rose-200/80 sticky top-0 z-30 shadow-xs">
+      <header className="week13-header bg-white/95 backdrop-blur-xl border-b border-rose-200/80 sticky top-0 z-30 shadow-xs">
         {/* Top Colorful Gradient Banner Strip */}
-        <div className={`relative overflow-hidden bg-gradient-to-r ${currentTheme.heroGradient} text-white transition-all duration-500`}>
+        <div className={`week13-banner relative overflow-hidden bg-gradient-to-r ${currentTheme.heroGradient} text-white transition-all duration-500`}>
           {/* Decorative Corner Flowers */}
           <FloralBlossom
             className="w-28 h-28 absolute -top-6 -left-6 opacity-15 pointer-events-none"
@@ -2816,14 +2816,14 @@ export default function App() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/20 backdrop-blur-xs text-white text-xs font-mono font-bold">
                     <Flower2 className="w-3.5 h-3.5" />
-                    Web Programming · K0126_002
+                    Week 13 Â· K0126_002
                   </span>
                   <span className="text-xs text-white/90 font-medium">
-                    Accessible React Forms &amp; Validation Hub
+                    REACT LAB Â· VALIDATION Â· LIVE PREVIEWS
                   </span>
                 </div>
                 <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight mt-1 text-white">
-                  Web Programming · K0126_002: React Forms Hub
+                  Interactive Forms Studio
                 </h1>
               </div>
 
@@ -2878,8 +2878,8 @@ export default function App() {
         </div>
 
         {/* Accessible Heading Navigation Pill Bar */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 bg-white">
-          <nav aria-label="Course Sections and Headings" className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <div className="week13-nav-shell max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 bg-white">
+          <nav aria-label="Course Sections and Headings" className="week13-section-nav flex items-center gap-2 overflow-x-auto no-scrollbar">
             <span className="hidden md:inline-flex items-center gap-1 text-xs font-bold text-slate-500 mr-1 shrink-0">
               <Compass className="w-3.5 h-3.5 text-rose-500" />
               Headings:
@@ -2918,7 +2918,7 @@ export default function App() {
       </header>
 
       {/* Main Content Area */}
-      <main id="main-workspace" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+      <main id="main-workspace" className="week13-main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
         {/* Active Workspace View */}
         <section aria-label="Active Learning Module">
           {activeTab === 'homework' && <StudentProfileEditorView theme={currentTheme} />}
