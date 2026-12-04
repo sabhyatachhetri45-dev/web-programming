@@ -1,0 +1,10 @@
+﻿:root {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: #1c1917;
+  background: #fbf9f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select, textarea { font: inherit; }

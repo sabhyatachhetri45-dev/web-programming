@@ -32,6 +32,7 @@ Open [`index.html`](index.html) in a browser, or visit the live site:
 - [Week 11 - Interactive React project gallery](<week11/>)
 - [Week 12 - React exercises and interactive shopping cart](<week12/>)
 - [Week 12.2 — Study Guide and Sprint Quiz inside the Weather Dashboard](<week12/weather/#study-guide>)
+- [Week 13.2 — Sunlit Studio React Router portfolio](<week13-2/rebuild%20portfolio.html>)
 
 Weeks 11 and 12 are React apps built with Vite. To run one locally, open a terminal in `week11` or `week12` and run `npm install` followed by `npm run dev`. The Week 12.2 Study Guide and Sprint Quiz are part of the Weather Dashboard at `/weather/#study-guide`.
 
