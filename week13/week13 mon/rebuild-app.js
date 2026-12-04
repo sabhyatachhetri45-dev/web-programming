@@ -25603,91 +25603,60 @@ const tag = searchParams.get('tag') || 'All';
     )));
   }
   function StudyAndQuizPage() {
-    const [selectedAnswers, setSelectedAnswers] = (0, import_react4.useState)({});
-    const [submittedQuiz, setSubmittedQuiz] = (0, import_react4.useState)(false);
-    const score = (0, import_react4.useMemo)(() => {
-      return routerSprintQuiz.reduce((acc, q) => {
-        return selectedAnswers[q.id] === q.answerIndex ? acc + 1 : acc;
-      }, 0);
-    }, [selectedAnswers]);
+    const [selectedAnswers, setSelectedAnswers] = import_react4.useState({});
+    const [currentQuestionIndex, setCurrentQuestionIndex] = import_react4.useState(0);
+    const [submittedQuiz, setSubmittedQuiz] = import_react4.useState(false);
+    const totalQuestions = routerSprintQuiz.length;
+    const currentQuestion = routerSprintQuiz[currentQuestionIndex];
     const answeredCount = Object.keys(selectedAnswers).length;
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-14" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("div", { className: "inline-flex items-center gap-2 rounded-full bg-amber-100 text-amber-900 px-3.5 py-1 text-xs font-semibold" }, /* @__PURE__ */ import_react4.default.createElement(BookOpen, { className: "w-3.5 h-3.5" }), "Web Programming \xB7 K0126_002 Exam & Lab Companion"), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-3" }, "React Router v6 StudyGuide & SprintQuiz"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-stone-600 mt-2 max-w-2xl" }, "Review the core architectural concepts behind this SPA and test your knowledge with a self-grading 6-question SprintQuiz.")), /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-2xl font-bold text-stone-900 flex items-center gap-2" }, /* @__PURE__ */ import_react4.default.createElement(Layers, { className: "w-5 h-5 text-sky-700" }), "StudyGuide \xB7 Core SPA Patterns"), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-5" }, routerStudyGuide.map((item) => /* @__PURE__ */ import_react4.default.createElement(
-      "div",
-      {
-        key: item.id,
-        className: "rounded-3xl bg-white border border-stone-200/90 p-6 shadow-2xs flex flex-col justify-between space-y-4"
-      },
-      /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-block rounded-full bg-sky-50 text-sky-800 border border-sky-200 px-2.5 py-0.5 text-[11px] font-semibold" }, item.badge), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-lg font-bold text-stone-900 mt-2" }, item.concept), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600 mt-1.5 leading-relaxed" }, item.summary)),
-      /* @__PURE__ */ import_react4.default.createElement("pre", { className: "rounded-2xl bg-stone-900 text-amber-100 p-3.5 text-xs font-mono overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, item.snippet))
-    )))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "rounded-3xl bg-white border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-5" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-2xl font-bold text-stone-900 flex items-center gap-2" }, /* @__PURE__ */ import_react4.default.createElement(Award, { className: "w-6 h-6 text-amber-600" }), "SprintQuiz \xB7 React Router & Controlled Forms"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600 mt-1" }, "Select an answer for each question, then click ", /* @__PURE__ */ import_react4.default.createElement("strong", null, "Grade SprintQuiz"), ".")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "inline-flex items-center gap-2 rounded-full bg-[#fbf9f4] border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-700" }, "Answered: ", answeredCount, " / ", routerSprintQuiz.length)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-6" }, routerSprintQuiz.map((q, qIndex) => {
-      const chosen = selectedAnswers[q.id];
+    const score = import_react4.useMemo(
+      () => routerSprintQuiz.reduce((total, question) => total + (selectedAnswers[question.id] === question.answerIndex ? 1 : 0), 0),
+      [selectedAnswers]
+    );
+    const accuracy = Math.round(score / totalQuestions * 100);
+    const progress = Math.round(answeredCount / totalQuestions * 100);
+    const resetQuiz = () => {
+      setSelectedAnswers({});
+      setCurrentQuestionIndex(0);
+      setSubmittedQuiz(false);
+    };
+    const resultTitle = accuracy >= 85 ? "Excellent work" : accuracy >= 65 ? "Strong progress" : "Keep practicing";
+    const resultMessage = accuracy >= 85 ? "You have a solid grasp of these React Router patterns." : accuracy >= 65 ? "You are close. Review the explanations and try another round." : "Use the study cards below to revisit the key ideas, then try again.";
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-page max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 space-y-12" }, /* @__PURE__ */ import_react4.default.createElement("header", { className: "study-hero" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-hero-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-eyebrow" }, /* @__PURE__ */ import_react4.default.createElement(BookOpen, { className: "w-4 h-4" }), " WEEK 13 \xB7 ROUTER STUDY LAB"), /* @__PURE__ */ import_react4.default.createElement("h1", null, "Learn the route.", /* @__PURE__ */ import_react4.default.createElement("br", null), /* @__PURE__ */ import_react4.default.createElement("span", null, "Own the pattern.")), /* @__PURE__ */ import_react4.default.createElement("p", null, "A focused review of React Router, controlled forms, and the patterns behind this portfolio. Learn a concept, then check your understanding."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-metrics", "aria-label": "Study lab contents" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, routerStudyGuide.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "core patterns")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, totalQuestions), /* @__PURE__ */ import_react4.default.createElement("span", null, "sprint questions")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, lectureConceptQuizzes.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "quick checks")))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-hero-art", "aria-hidden": "true" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-orbit study-orbit-one" }), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-orbit study-orbit-two" }), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-hero-stamp" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "SPRINT"), /* @__PURE__ */ import_react4.default.createElement("strong", null, "13"), /* @__PURE__ */ import_react4.default.createElement("small", null, "REACT ROUTER")), /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-art-label" }, "practice / reflect / repeat"))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "study-guide-section", "aria-labelledby": "study-guide-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-kicker" }, "START WITH THE BASICS"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "study-guide-title" }, "Core patterns")), /* @__PURE__ */ import_react4.default.createElement("p", null, "Short notes and code examples to refresh the ideas before the sprint.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-guide-grid" }, routerStudyGuide.map((item, index) => /* @__PURE__ */ import_react4.default.createElement("article", { key: item.id, className: "study-guide-card" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-guide-card-head" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-card-number" }, String(index + 1).padStart(2, "0")), /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-guide-badge" }, item.badge)), /* @__PURE__ */ import_react4.default.createElement("h3", null, item.concept), /* @__PURE__ */ import_react4.default.createElement("p", null, item.summary), /* @__PURE__ */ import_react4.default.createElement("pre", null, /* @__PURE__ */ import_react4.default.createElement("code", null, item.snippet)))))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "sprint-section", "aria-labelledby": "sprint-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-section-heading sprint-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-kicker" }, "CHECK WHAT YOU KNOW"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "sprint-title" }, "The 12-question sprint")), /* @__PURE__ */ import_react4.default.createElement("p", null, "One question at a time. Your progress saves as you move through the quiz.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-panel" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "YOUR PROGRESS"), /* @__PURE__ */ import_react4.default.createElement("strong", null, answeredCount, " ", /* @__PURE__ */ import_react4.default.createElement("small", null, "/ ", totalQuestions, " answered"))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-track", role: "progressbar", "aria-label": "Quiz completion", "aria-valuemin": 0, "aria-valuemax": totalQuestions, "aria-valuenow": answeredCount }, /* @__PURE__ */ import_react4.default.createElement("span", { style: { width: `${progress}%` } })), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-meta" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "Question ", currentQuestionIndex + 1, " of ", totalQuestions), /* @__PURE__ */ import_react4.default.createElement("span", null, progress, "% complete"))), submittedQuiz && /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result", role: "status" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result-icon" }, /* @__PURE__ */ import_react4.default.createElement(Award, { className: "w-6 h-6" })), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "YOUR RESULT"), /* @__PURE__ */ import_react4.default.createElement("h3", null, resultTitle), /* @__PURE__ */ import_react4.default.createElement("p", null, resultMessage)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result-score" }, /* @__PURE__ */ import_react4.default.createElement("strong", null, score, /* @__PURE__ */ import_react4.default.createElement("small", null, "/", totalQuestions)), /* @__PURE__ */ import_react4.default.createElement("span", null, accuracy, "%"))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-layout" }, /* @__PURE__ */ import_react4.default.createElement("article", { className: "sprint-question-card", "aria-labelledby": `sprint-question-${currentQuestion.id}` }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-question-meta" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "QUESTION ", String(currentQuestionIndex + 1).padStart(2, "0")), /* @__PURE__ */ import_react4.default.createElement("span", null, currentQuestionIndex + 1, " / ", totalQuestions)), /* @__PURE__ */ import_react4.default.createElement("h3", { id: `sprint-question-${currentQuestion.id}` }, currentQuestion.question), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-options", role: "group", "aria-label": `Answers for question ${currentQuestionIndex + 1}` }, currentQuestion.options.map((option, optionIndex) => {
+      const isSelected = selectedAnswers[currentQuestion.id] === optionIndex;
+      const isCorrect = currentQuestion.answerIndex === optionIndex;
+      const stateClass = submittedQuiz ? isCorrect ? "is-correct" : isSelected ? "is-wrong" : "" : isSelected ? "is-selected" : "";
       return /* @__PURE__ */ import_react4.default.createElement(
-        "div",
+        "button",
         {
-          key: q.id,
-          className: "rounded-2xl bg-[#fbf9f4] border border-stone-200/80 p-5 space-y-3"
+          key: option,
+          type: "button",
+          className: `sprint-option ${stateClass}`,
+          "aria-pressed": isSelected,
+          disabled: submittedQuiz,
+          onClick: () => setSelectedAnswers((previous) => ({ ...previous, [currentQuestion.id]: optionIndex }))
         },
-        /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-semibold text-stone-900 text-sm sm:text-base" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-amber-700 font-mono mr-2" }, "Q", qIndex + 1, "."), q.question),
-        /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2" }, q.options.map((opt, optIdx) => {
-          const isSelected = chosen === optIdx;
-          const isCorrect = q.answerIndex === optIdx;
-          let optionStyle = "bg-white border-stone-200 text-stone-700 hover:border-stone-400";
-          if (submittedQuiz) {
-            if (isCorrect) {
-              optionStyle = "bg-emerald-50 border-emerald-500 text-emerald-950 font-medium";
-            } else if (isSelected && !isCorrect) {
-              optionStyle = "bg-rose-50 border-rose-400 text-rose-900";
-            }
-          } else if (isSelected) {
-            optionStyle = "bg-sky-50 border-sky-600 text-sky-950 font-medium";
-          }
-          return /* @__PURE__ */ import_react4.default.createElement(
-            "button",
-            {
-              key: opt,
-              type: "button",
-              onClick: () => {
-                if (!submittedQuiz) {
-                  setSelectedAnswers((prev) => ({ ...prev, [q.id]: optIdx }));
-                }
-              },
-              className: `w-full text-left px-4 py-3 rounded-xl border text-sm transition-all flex items-center justify-between gap-3 ${optionStyle}`
-            },
-            /* @__PURE__ */ import_react4.default.createElement("span", null, opt),
-            submittedQuiz && isCorrect && /* @__PURE__ */ import_react4.default.createElement(Check, { className: "w-4 h-4 text-emerald-600 shrink-0" })
-          );
-        })),
-        submittedQuiz && /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600 bg-white rounded-xl p-3 border border-stone-200/80" }, /* @__PURE__ */ import_react4.default.createElement("strong", { className: "text-stone-900" }, "Explanation:"), " ", q.explanation)
+        /* @__PURE__ */ import_react4.default.createElement("span", { className: "sprint-option-letter" }, String.fromCharCode(65 + optionIndex)),
+        /* @__PURE__ */ import_react4.default.createElement("span", { className: "sprint-option-text" }, option),
+        /* @__PURE__ */ import_react4.default.createElement("span", { className: "sprint-option-mark", "aria-hidden": "true" }, submittedQuiz && isCorrect ? /* @__PURE__ */ import_react4.default.createElement(Check, { className: "w-4 h-4" }) : submittedQuiz && isSelected ? /* @__PURE__ */ import_react4.default.createElement(X, { className: "w-4 h-4" }) : null)
       );
-    })), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pt-2 flex flex-wrap items-center justify-between gap-4" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react4.default.createElement(
-      "button",
-      {
-        type: "button",
-        onClick: () => setSubmittedQuiz(true),
-        className: "inline-flex items-center gap-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 px-6 py-3 text-sm font-semibold transition-colors"
-      },
-      "Grade 12-Question SprintQuiz"
-    ), /* @__PURE__ */ import_react4.default.createElement(
-      "button",
-      {
-        type: "button",
-        onClick: () => {
-          setSelectedAnswers({});
-          setSubmittedQuiz(false);
+    })), submittedQuiz && /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-explanation" }, /* @__PURE__ */ import_react4.default.createElement("strong", null, "Why this is the answer"), /* @__PURE__ */ import_react4.default.createElement("p", null, currentQuestion.explanation)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-question-actions" }, /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "sprint-secondary-button", disabled: currentQuestionIndex === 0, onClick: () => setCurrentQuestionIndex((index) => Math.max(0, index - 1)) }, /* @__PURE__ */ import_react4.default.createElement(ArrowLeft, { className: "w-4 h-4" }), " Previous"), currentQuestionIndex < totalQuestions - 1 && /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "sprint-primary-button", onClick: () => setCurrentQuestionIndex((index) => Math.min(totalQuestions - 1, index + 1)) }, "Next question ", /* @__PURE__ */ import_react4.default.createElement(ArrowRight, { className: "w-4 h-4" })))), /* @__PURE__ */ import_react4.default.createElement("aside", { className: "sprint-question-map", "aria-label": "Quiz question navigator" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-map-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-kicker" }, "NAVIGATE"), /* @__PURE__ */ import_react4.default.createElement("h3", null, "Question map")), /* @__PURE__ */ import_react4.default.createElement("span", null, answeredCount, "/", totalQuestions)), /* @__PURE__ */ import_react4.default.createElement("p", null, "Choose a number to jump to that question."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-number-grid" }, routerSprintQuiz.map((question, index) => {
+      const isAnswered = selectedAnswers[question.id] !== void 0;
+      const isCorrect = submittedQuiz && selectedAnswers[question.id] === question.answerIndex;
+      const isWrong = submittedQuiz && isAnswered && !isCorrect;
+      return /* @__PURE__ */ import_react4.default.createElement(
+        "button",
+        {
+          key: question.id,
+          type: "button",
+          className: `sprint-number ${isAnswered ? "is-answered" : ""} ${currentQuestionIndex === index ? "is-current" : ""} ${isCorrect ? "is-correct" : ""} ${isWrong ? "is-wrong" : ""}`,
+          "aria-label": `Go to question ${index + 1}${isAnswered ? ", answered" : ", unanswered"}`,
+          "aria-current": currentQuestionIndex === index ? "step" : void 0,
+          onClick: () => setCurrentQuestionIndex(index)
         },
-        className: "inline-flex items-center gap-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 px-4 py-3 text-sm font-semibold transition-colors"
-      },
-      /* @__PURE__ */ import_react4.default.createElement(RotateCcw, { className: "w-4 h-4" }),
-      "Reset"
-    )), submittedQuiz && /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-2xl bg-emerald-50 border border-emerald-200 px-5 py-3 text-sm font-bold text-emerald-900" }, "Score: ", score, " / ", routerSprintQuiz.length, " (", Math.round(score / routerSprintQuiz.length * 100), "%)"))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold uppercase tracking-widest text-sky-700" }, "Task 5 \xB7 7 Lecture Concept Quizzes"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-2xl font-bold text-stone-900 mt-1" }, "Lecture Concept Mastery Flash-Checks")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, lectureConceptQuizzes.map((item) => /* @__PURE__ */ import_react4.default.createElement(
-      "details",
-      {
-        key: item.id,
-        className: "group rounded-2xl bg-white border border-stone-200/90 p-5 shadow-2xs"
-      },
-      /* @__PURE__ */ import_react4.default.createElement("summary", { className: "cursor-pointer list-none flex items-start justify-between gap-3" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-[11px] font-semibold text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full" }, item.topic), /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-semibold text-sm text-stone-900 mt-2" }, item.prompt)), /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-semibold text-sky-700 shrink-0 mt-1" }, "Reveal \u25BE")),
-      /* @__PURE__ */ import_react4.default.createElement("p", { className: "mt-3 pt-3 border-t border-stone-100 text-xs text-stone-600 leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("strong", { className: "text-emerald-800" }, "Answer:"), " ", item.answer)
-    )))));
+        index + 1
+      );
+    })), /* @__PURE__ */ import_react4.default.createElement("div", { className: `sprint-ready ${answeredCount === totalQuestions ? "is-ready" : ""}` }, /* @__PURE__ */ import_react4.default.createElement("span", null), answeredCount === totalQuestions ? "All answers complete" : `${totalQuestions - answeredCount} questions remaining`), !submittedQuiz ? /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "sprint-submit-button", disabled: answeredCount !== totalQuestions, onClick: () => setSubmittedQuiz(true) }, /* @__PURE__ */ import_react4.default.createElement(Check, { className: "w-4 h-4" }), " Submit sprint") : /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "sprint-submit-button is-retake", onClick: resetQuiz }, /* @__PURE__ */ import_react4.default.createElement(RotateCcw, { className: "w-4 h-4" }), " Try again"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "sprint-map-note" }, "You can change answers until you submit.")))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "concept-check-section", "aria-labelledby": "concept-check-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-kicker" }, "A QUICK FINAL REVIEW"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "concept-check-title" }, "Lecture concept checks")), /* @__PURE__ */ import_react4.default.createElement("p", null, "Open a card to reveal its answer and explanation.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "concept-check-grid" }, lectureConceptQuizzes.map((item, index) => /* @__PURE__ */ import_react4.default.createElement("details", { key: item.id, className: "concept-check-card" }, /* @__PURE__ */ import_react4.default.createElement("summary", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "concept-check-number" }, String(index + 1).padStart(2, "0")), /* @__PURE__ */ import_react4.default.createElement("span", { className: "concept-check-body" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "concept-check-topic" }, item.topic), /* @__PURE__ */ import_react4.default.createElement("strong", null, item.prompt)), /* @__PURE__ */ import_react4.default.createElement("span", { className: "concept-check-toggle" }, "+")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "concept-check-answer" }, /* @__PURE__ */ import_react4.default.createElement("strong", null, "Answer"), /* @__PURE__ */ import_react4.default.createElement("p", null, item.answer)))))));
   }
   function ContactPage() {
     const [formData, setFormData] = (0, import_react4.useState)({

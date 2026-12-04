@@ -2034,203 +2034,168 @@ function ProjectDetailPage() {
 
 function StudyAndQuizPage() {
   const [selectedAnswers, setSelectedAnswers] = useState({});
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [submittedQuiz, setSubmittedQuiz] = useState(false);
-
-  const score = useMemo(() => {
-    return routerSprintQuiz.reduce((acc, q) => {
-      return selectedAnswers[q.id] === q.answerIndex ? acc + 1 : acc;
-    }, 0);
-  }, [selectedAnswers]);
-
+  const totalQuestions = routerSprintQuiz.length;
+  const currentQuestion = routerSprintQuiz[currentQuestionIndex];
   const answeredCount = Object.keys(selectedAnswers).length;
+  const score = useMemo(
+    () => routerSprintQuiz.reduce((total, question) => total + (selectedAnswers[question.id] === question.answerIndex ? 1 : 0), 0),
+    [selectedAnswers]
+  );
+  const accuracy = Math.round((score / totalQuestions) * 100);
+  const progress = Math.round((answeredCount / totalQuestions) * 100);
+
+  const resetQuiz = () => {
+    setSelectedAnswers({});
+    setCurrentQuestionIndex(0);
+    setSubmittedQuiz(false);
+  };
+
+  const resultTitle = accuracy >= 85 ? 'Excellent work' : accuracy >= 65 ? 'Strong progress' : 'Keep practicing';
+  const resultMessage = accuracy >= 85
+    ? 'You have a solid grasp of these React Router patterns.'
+    : accuracy >= 65
+    ? 'You are close. Review the explanations and try another round.'
+    : 'Use the study cards below to revisit the key ideas, then try again.';
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-14">
-      {/* Header */}
-      <div>
-        <div className="inline-flex items-center gap-2 rounded-full bg-amber-100 text-amber-900 px-3.5 py-1 text-xs font-semibold">
-          <BookOpen className="w-3.5 h-3.5" />
-          Web Programming · K0126_002 Exam &amp; Lab Companion
+    <div className="study-page max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 space-y-12">
+      <header className="study-hero">
+        <div className="study-hero-copy">
+          <span className="study-eyebrow"><BookOpen className="w-4 h-4" /> WEEK 13 · ROUTER STUDY LAB</span>
+          <h1>Learn the route.<br /><span>Own the pattern.</span></h1>
+          <p>A focused review of React Router, controlled forms, and the patterns behind this portfolio. Learn a concept, then check your understanding.</p>
+          <div className="study-metrics" aria-label="Study lab contents">
+            <div><strong>{routerStudyGuide.length}</strong><span>core patterns</span></div>
+            <div><strong>{totalQuestions}</strong><span>sprint questions</span></div>
+            <div><strong>{lectureConceptQuizzes.length}</strong><span>quick checks</span></div>
+          </div>
         </div>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-3">
-          React Router v6 StudyGuide &amp; SprintQuiz
-        </h1>
-        <p className="text-sm sm:text-base text-stone-600 mt-2 max-w-2xl">
-          Review the core architectural concepts behind this SPA and test your knowledge with a
-          self-grading 6-question SprintQuiz.
-        </p>
-      </div>
+        <div className="study-hero-art" aria-hidden="true">
+          <div className="study-orbit study-orbit-one" />
+          <div className="study-orbit study-orbit-two" />
+          <div className="study-hero-stamp"><span>SPRINT</span><strong>13</strong><small>REACT ROUTER</small></div>
+          <span className="study-art-label">practice / reflect / repeat</span>
+        </div>
+      </header>
 
-      {/* StudyGuide Cards */}
-      <section className="space-y-4">
-        <h2 className="font-serif text-2xl font-bold text-stone-900 flex items-center gap-2">
-          <Layers className="w-5 h-5 text-sky-700" />
-          StudyGuide · Core SPA Patterns
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {routerStudyGuide.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-3xl bg-white border border-stone-200/90 p-6 shadow-2xs flex flex-col justify-between space-y-4"
-            >
-              <div>
-                <span className="inline-block rounded-full bg-sky-50 text-sky-800 border border-sky-200 px-2.5 py-0.5 text-[11px] font-semibold">
-                  {item.badge}
-                </span>
-                <h3 className="font-serif text-lg font-bold text-stone-900 mt-2">
-                  {item.concept}
-                </h3>
-                <p className="text-sm text-stone-600 mt-1.5 leading-relaxed">{item.summary}</p>
+      <section className="study-guide-section" aria-labelledby="study-guide-title">
+        <div className="study-section-heading">
+          <div><span className="study-kicker">START WITH THE BASICS</span><h2 id="study-guide-title">Core patterns</h2></div>
+          <p>Short notes and code examples to refresh the ideas before the sprint.</p>
+        </div>
+        <div className="study-guide-grid">
+          {routerStudyGuide.map((item, index) => (
+            <article key={item.id} className="study-guide-card">
+              <div className="study-guide-card-head">
+                <span className="study-card-number">{String(index + 1).padStart(2, '0')}</span>
+                <span className="study-guide-badge">{item.badge}</span>
               </div>
-              <pre className="rounded-2xl bg-stone-900 text-amber-100 p-3.5 text-xs font-mono overflow-x-auto leading-relaxed">
-                <code>{item.snippet}</code>
-              </pre>
-            </div>
+              <h3>{item.concept}</h3>
+              <p>{item.summary}</p>
+              <pre><code>{item.snippet}</code></pre>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* Interactive SprintQuiz */}
-      <section className="rounded-3xl bg-white border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-5">
-          <div>
-            <h2 className="font-serif text-2xl font-bold text-stone-900 flex items-center gap-2">
-              <Award className="w-6 h-6 text-amber-600" />
-              SprintQuiz · React Router &amp; Controlled Forms
-            </h2>
-            <p className="text-sm text-stone-600 mt-1">
-              Select an answer for each question, then click <strong>Grade SprintQuiz</strong>.
-            </p>
-          </div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#fbf9f4] border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-700">
-            Answered: {answeredCount} / {routerSprintQuiz.length}
-          </div>
+      <section className="sprint-section" aria-labelledby="sprint-title">
+        <div className="study-section-heading sprint-heading">
+          <div><span className="study-kicker">CHECK WHAT YOU KNOW</span><h2 id="sprint-title">The 12-question sprint</h2></div>
+          <p>One question at a time. Your progress saves as you move through the quiz.</p>
         </div>
 
-        <div className="space-y-6">
-          {routerSprintQuiz.map((q, qIndex) => {
-            const chosen = selectedAnswers[q.id];
-            return (
-              <div
-                key={q.id}
-                className="rounded-2xl bg-[#fbf9f4] border border-stone-200/80 p-5 space-y-3"
-              >
-                <p className="font-semibold text-stone-900 text-sm sm:text-base">
-                  <span className="text-amber-700 font-mono mr-2">Q{qIndex + 1}.</span>
-                  {q.question}
-                </p>
-
-                <div className="space-y-2">
-                  {q.options.map((opt, optIdx) => {
-                    const isSelected = chosen === optIdx;
-                    const isCorrect = q.answerIndex === optIdx;
-
-                    let optionStyle =
-                      'bg-white border-stone-200 text-stone-700 hover:border-stone-400';
-                    if (submittedQuiz) {
-                      if (isCorrect) {
-                        optionStyle =
-                          'bg-emerald-50 border-emerald-500 text-emerald-950 font-medium';
-                      } else if (isSelected && !isCorrect) {
-                        optionStyle = 'bg-rose-50 border-rose-400 text-rose-900';
-                      }
-                    } else if (isSelected) {
-                      optionStyle = 'bg-sky-50 border-sky-600 text-sky-950 font-medium';
-                    }
-
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => {
-                          if (!submittedQuiz) {
-                            setSelectedAnswers((prev) => ({ ...prev, [q.id]: optIdx }));
-                          }
-                        }}
-                        className={`w-full text-left px-4 py-3 rounded-xl border text-sm transition-all flex items-center justify-between gap-3 ${optionStyle}`}
-                      >
-                        <span>{opt}</span>
-                        {submittedQuiz && isCorrect && (
-                          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {submittedQuiz && (
-                  <p className="text-xs text-stone-600 bg-white rounded-xl p-3 border border-stone-200/80">
-                    <strong className="text-stone-900">Explanation:</strong> {q.explanation}
-                  </p>
-                )}
-              </div>
-            );
-          })}
+        <div className="sprint-progress-panel">
+          <div className="sprint-progress-copy"><span>YOUR PROGRESS</span><strong>{answeredCount} <small>/ {totalQuestions} answered</small></strong></div>
+          <div className="sprint-progress-track" role="progressbar" aria-label="Quiz completion" aria-valuemin={0} aria-valuemax={totalQuestions} aria-valuenow={answeredCount}>
+            <span style={{ width: `${progress}%` }} />
+          </div>
+          <div className="sprint-progress-meta"><span>Question {currentQuestionIndex + 1} of {totalQuestions}</span><span>{progress}% complete</span></div>
         </div>
 
-        <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setSubmittedQuiz(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 px-6 py-3 text-sm font-semibold transition-colors"
-            >
-              Grade 12-Question SprintQuiz
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedAnswers({});
-                setSubmittedQuiz(false);
-              }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 px-4 py-3 text-sm font-semibold transition-colors"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Reset
-            </button>
+        {submittedQuiz && (
+          <div className="sprint-result" role="status">
+            <div className="sprint-result-icon"><Award className="w-6 h-6" /></div>
+            <div className="sprint-result-copy"><span>YOUR RESULT</span><h3>{resultTitle}</h3><p>{resultMessage}</p></div>
+            <div className="sprint-result-score"><strong>{score}<small>/{totalQuestions}</small></strong><span>{accuracy}%</span></div>
           </div>
+        )}
 
-          {submittedQuiz && (
-            <div className="rounded-2xl bg-emerald-50 border border-emerald-200 px-5 py-3 text-sm font-bold text-emerald-900">
-              Score: {score} / {routerSprintQuiz.length} (
-              {Math.round((score / routerSprintQuiz.length) * 100)}%)
+        <div className="sprint-layout">
+          <article className="sprint-question-card" aria-labelledby={`sprint-question-${currentQuestion.id}`}>
+            <div className="sprint-question-meta"><span>QUESTION {String(currentQuestionIndex + 1).padStart(2, '0')}</span><span>{currentQuestionIndex + 1} / {totalQuestions}</span></div>
+            <h3 id={`sprint-question-${currentQuestion.id}`}>{currentQuestion.question}</h3>
+            <div className="sprint-options" role="group" aria-label={`Answers for question ${currentQuestionIndex + 1}`}>
+              {currentQuestion.options.map((option, optionIndex) => {
+                const isSelected = selectedAnswers[currentQuestion.id] === optionIndex;
+                const isCorrect = currentQuestion.answerIndex === optionIndex;
+                const stateClass = submittedQuiz
+                  ? isCorrect ? 'is-correct' : isSelected ? 'is-wrong' : ''
+                  : isSelected ? 'is-selected' : '';
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    className={`sprint-option ${stateClass}`}
+                    aria-pressed={isSelected}
+                    disabled={submittedQuiz}
+                    onClick={() => setSelectedAnswers((previous) => ({ ...previous, [currentQuestion.id]: optionIndex }))}
+                  >
+                    <span className="sprint-option-letter">{String.fromCharCode(65 + optionIndex)}</span>
+                    <span className="sprint-option-text">{option}</span>
+                    <span className="sprint-option-mark" aria-hidden="true">{submittedQuiz && isCorrect ? <Check className="w-4 h-4" /> : submittedQuiz && isSelected ? <X className="w-4 h-4" /> : null}</span>
+                  </button>
+                );
+              })}
             </div>
-          )}
+            {submittedQuiz && (
+              <div className="sprint-explanation"><strong>Why this is the answer</strong><p>{currentQuestion.explanation}</p></div>
+            )}
+            <div className="sprint-question-actions">
+              <button type="button" className="sprint-secondary-button" disabled={currentQuestionIndex === 0} onClick={() => setCurrentQuestionIndex((index) => Math.max(0, index - 1))}><ArrowLeft className="w-4 h-4" /> Previous</button>
+              {currentQuestionIndex < totalQuestions - 1 && <button type="button" className="sprint-primary-button" onClick={() => setCurrentQuestionIndex((index) => Math.min(totalQuestions - 1, index + 1))}>Next question <ArrowRight className="w-4 h-4" /></button>}
+            </div>
+          </article>
+
+          <aside className="sprint-question-map" aria-label="Quiz question navigator">
+            <div className="sprint-map-heading"><div><span className="study-kicker">NAVIGATE</span><h3>Question map</h3></div><span>{answeredCount}/{totalQuestions}</span></div>
+            <p>Choose a number to jump to that question.</p>
+            <div className="sprint-number-grid">
+              {routerSprintQuiz.map((question, index) => {
+                const isAnswered = selectedAnswers[question.id] !== undefined;
+                const isCorrect = submittedQuiz && selectedAnswers[question.id] === question.answerIndex;
+                const isWrong = submittedQuiz && isAnswered && !isCorrect;
+                return (
+                  <button
+                    key={question.id}
+                    type="button"
+                    className={`sprint-number ${isAnswered ? 'is-answered' : ''} ${currentQuestionIndex === index ? 'is-current' : ''} ${isCorrect ? 'is-correct' : ''} ${isWrong ? 'is-wrong' : ''}`}
+                    aria-label={`Go to question ${index + 1}${isAnswered ? ', answered' : ', unanswered'}`}
+                    aria-current={currentQuestionIndex === index ? 'step' : undefined}
+                    onClick={() => setCurrentQuestionIndex(index)}
+                  >{index + 1}</button>
+                );
+              })}
+            </div>
+            <div className={`sprint-ready ${answeredCount === totalQuestions ? 'is-ready' : ''}`}><span />{answeredCount === totalQuestions ? 'All answers complete' : `${totalQuestions - answeredCount} questions remaining`}</div>
+            {!submittedQuiz ? (
+              <button type="button" className="sprint-submit-button" disabled={answeredCount !== totalQuestions} onClick={() => setSubmittedQuiz(true)}><Check className="w-4 h-4" /> Submit sprint</button>
+            ) : (
+              <button type="button" className="sprint-submit-button is-retake" onClick={resetQuiz}><RotateCcw className="w-4 h-4" /> Try again</button>
+            )}
+            <p className="sprint-map-note">You can change answers until you submit.</p>
+          </aside>
         </div>
       </section>
 
-      {/* 7 Lecture Concept Quick-Check Cards (Task 5 Companion) */}
-      <section className="space-y-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-sky-700">
-            Task 5 · 7 Lecture Concept Quizzes
-          </p>
-          <h2 className="font-serif text-2xl font-bold text-stone-900 mt-1">
-            Lecture Concept Mastery Flash-Checks
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {lectureConceptQuizzes.map((item) => (
-            <details
-              key={item.id}
-              className="group rounded-2xl bg-white border border-stone-200/90 p-5 shadow-2xs"
-            >
-              <summary className="cursor-pointer list-none flex items-start justify-between gap-3">
-                <div>
-                  <span className="text-[11px] font-semibold text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full">
-                    {item.topic}
-                  </span>
-                  <p className="font-semibold text-sm text-stone-900 mt-2">{item.prompt}</p>
-                </div>
-                <span className="text-xs font-semibold text-sky-700 shrink-0 mt-1">
-                  Reveal ▾
-                </span>
-              </summary>
-              <p className="mt-3 pt-3 border-t border-stone-100 text-xs text-stone-600 leading-relaxed">
-                <strong className="text-emerald-800">Answer:</strong> {item.answer}
-              </p>
+      <section className="concept-check-section" aria-labelledby="concept-check-title">
+        <div className="study-section-heading"><div><span className="study-kicker">A QUICK FINAL REVIEW</span><h2 id="concept-check-title">Lecture concept checks</h2></div><p>Open a card to reveal its answer and explanation.</p></div>
+        <div className="concept-check-grid">
+          {lectureConceptQuizzes.map((item, index) => (
+            <details key={item.id} className="concept-check-card">
+              <summary><span className="concept-check-number">{String(index + 1).padStart(2, '0')}</span><span className="concept-check-body"><span className="concept-check-topic">{item.topic}</span><strong>{item.prompt}</strong></span><span className="concept-check-toggle">+</span></summary>
+              <div className="concept-check-answer"><strong>Answer</strong><p>{item.answer}</p></div>
             </details>
           ))}
         </div>
@@ -2238,13 +2203,6 @@ function StudyAndQuizPage() {
     </div>
   );
 }
-
-/**
- * ============================================================================
- * PAGE 6: REACT-CONTROLLED CONTACT PAGE (`/contact`) (W13 MON)
- * ============================================================================
- */
-
 function ContactPage() {
   const [formData, setFormData] = useState({
     name: '',
