@@ -25355,99 +25355,19 @@ const tag = searchParams.get('tag') || 'All';
     )));
   }
   function HomePage() {
-    const featuredProjects = projectsData.filter((p) => p.featured);
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-20" }, /* @__PURE__ */ import_react4.default.createElement("section", { className: "grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-7 space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "inline-flex items-center gap-2 rounded-full bg-amber-100/80 border border-amber-200 px-3.5 py-1.5 text-xs font-semibold text-amber-900" }, /* @__PURE__ */ import_react4.default.createElement(Palette, { className: "w-3.5 h-3.5 text-amber-600" }), "Sunlit Studio & Code Gallery \xB7 React Router v6 SPA"), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-stone-900 leading-[1.12]" }, "Painting clean interfaces with", " ", /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-sky-700 underline decoration-amber-400 decoration-4 underline-offset-4" }, "React & Semantic Web"), "."), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl" }, "Hello! I'm ", /* @__PURE__ */ import_react4.default.createElement("strong", { className: "text-stone-900" }, studentProfile.name), " (ID:", " ", /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-sm bg-stone-100 px-1.5 py-0.5 rounded" }, studentProfile.studentId), "), a Computer Science student at ", studentProfile.university, ". Explore my 13-week", " ", /* @__PURE__ */ import_react4.default.createElement("em", null, "Web Programming"), " journey\u2014from accessible HTML & APIs to dynamic", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "text-xs font-mono bg-amber-100/80 text-amber-900 px-1.5 py-0.5 rounded" }, "/projects/:id"), " ", "case studies and controlled forms."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-3 pt-1" }, /* @__PURE__ */ import_react4.default.createElement(
+    const featuredProjects = projectsData.filter((project) => project.featured);
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-page max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 space-y-16" }, /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-hero", "aria-labelledby": "home-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-hero-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-eyebrow" }, /* @__PURE__ */ import_react4.default.createElement(Palette, { className: "w-4 h-4" }), " WEEK 13 \xB7 SUNLIT STUDIO"), /* @__PURE__ */ import_react4.default.createElement("h1", { id: "home-title" }, "Thoughtful work.", /* @__PURE__ */ import_react4.default.createElement("br", null), /* @__PURE__ */ import_react4.default.createElement("span", null, "Clear interfaces.")), /* @__PURE__ */ import_react4.default.createElement("p", null, "I'm ", /* @__PURE__ */ import_react4.default.createElement("strong", null, studentProfile.name), ", a Computer Science student at ", studentProfile.university, ". This studio brings together my web programming projects, React Router labs, and the ideas behind them."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-actions" }, /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/projects", className: "home-button home-button-primary" }, "Explore projects ", /* @__PURE__ */ import_react4.default.createElement(ArrowRight, { className: "w-4 h-4" })), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/study", className: "home-button home-button-secondary" }, /* @__PURE__ */ import_react4.default.createElement(BookOpen, { className: "w-4 h-4" }), " Study & quiz"), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/contact", className: "home-button home-button-text" }, /* @__PURE__ */ import_react4.default.createElement(Mail, { className: "w-4 h-4" }), " Contact")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-stats", "aria-label": "Portfolio at a glance" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, "13"), /* @__PURE__ */ import_react4.default.createElement("span", null, "weeks of work")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, projectsData.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "project studies")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, week13TasksHub.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "interactive labs")))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-hero-art" }, /* @__PURE__ */ import_react4.default.createElement(StudioPortraitCard, null))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-section", "aria-labelledby": "featured-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-section-kicker" }, "SELECTED WORK"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "featured-title" }, "Projects from the studio")), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/projects", className: "home-section-link" }, "View all ", projectsData.length, " projects ", /* @__PURE__ */ import_react4.default.createElement(ChevronRight, { className: "w-4 h-4" }))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-project-grid" }, featuredProjects.map((project) => /* @__PURE__ */ import_react4.default.createElement(ProjectCard, { key: project.id, project })))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-section", "aria-labelledby": "labs-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-section-kicker" }, "LEARN BY DOING"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "labs-title" }, "Interactive labs")), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/tasks", className: "home-section-link" }, "Open workbench ", /* @__PURE__ */ import_react4.default.createElement(ChevronRight, { className: "w-4 h-4" }))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-task-grid" }, week13TasksHub.map((task, index) => /* @__PURE__ */ import_react4.default.createElement(
       Link,
-      {
-        to: "/projects",
-        className: "inline-flex items-center gap-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 px-6 py-3.5 text-sm font-semibold shadow-sm transition-all"
-      },
-      "Explore All ",
-      projectsData.length,
-      " Projects",
-      /* @__PURE__ */ import_react4.default.createElement(ArrowRight, { className: "w-4 h-4" })
-    ), /* @__PURE__ */ import_react4.default.createElement(
-      Link,
-      {
-        to: "/study",
-        className: "inline-flex items-center gap-2 rounded-full bg-white hover:bg-amber-50 text-stone-900 border border-stone-300 px-5 py-3.5 text-sm font-semibold transition-colors"
-      },
-      /* @__PURE__ */ import_react4.default.createElement(BookOpen, { className: "w-4 h-4 text-amber-600" }),
-      "StudyGuide & SprintQuiz"
-    ), /* @__PURE__ */ import_react4.default.createElement(
-      Link,
-      {
-        to: "/contact",
-        className: "inline-flex items-center gap-2 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 px-5 py-3.5 text-sm font-semibold transition-colors"
-      },
-      /* @__PURE__ */ import_react4.default.createElement(Mail, { className: "w-4 h-4" }),
-      "Contact Form"
-    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pt-4 flex flex-wrap items-center gap-3" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-semibold uppercase tracking-wider text-stone-400" }, "Studio Palette:"), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-2" }, studentProfile.studioPalette.map((swatch) => /* @__PURE__ */ import_react4.default.createElement(
-      "div",
-      {
-        key: swatch.name,
-        className: "inline-flex items-center gap-1.5 rounded-full bg-white border border-stone-200 px-2.5 py-1 text-[11px] text-stone-600 shadow-2xs"
-      },
-      /* @__PURE__ */ import_react4.default.createElement(
-        "span",
-        {
-          className: "w-3 h-3 rounded-full border border-stone-300",
-          style: { backgroundColor: swatch.hex }
-        }
-      ),
-      swatch.name
-    ))))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-5" }, /* @__PURE__ */ import_react4.default.createElement(StudioPortraitCard, null))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-col sm:flex-row sm:items-end justify-between gap-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold uppercase tracking-widest text-amber-700" }, "Curated Exhibition"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-3xl font-bold text-stone-900 mt-1" }, "Featured Studio & Course Projects")), /* @__PURE__ */ import_react4.default.createElement(
-      Link,
-      {
-        to: "/projects",
-        className: "inline-flex items-center gap-1.5 text-sm font-semibold text-sky-800 hover:text-sky-950"
-      },
-      "Browse full archive (",
-      projectsData.length,
-      ")",
-      /* @__PURE__ */ import_react4.default.createElement(ChevronRight, { className: "w-4 h-4" })
-    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-6" }, featuredProjects.map((project) => /* @__PURE__ */ import_react4.default.createElement(ProjectCard, { key: project.id, project })))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-col sm:flex-row sm:items-end justify-between gap-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold uppercase tracking-widest text-sky-700" }, "Week 13.2 \xB7 React Router & Navigation Suite"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-3xl font-bold text-stone-900 mt-1" }, "Coursework Tasks & Interactive Labs (01\u201305)")), /* @__PURE__ */ import_react4.default.createElement(
-      Link,
-      {
-        to: "/tasks",
-        className: "inline-flex items-center gap-1.5 text-sm font-semibold text-amber-800 hover:text-amber-950"
-      },
-      "Launch Interactive Workbench",
-      /* @__PURE__ */ import_react4.default.createElement(ChevronRight, { className: "w-4 h-4" })
-    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" }, week13TasksHub.map((task) => /* @__PURE__ */ import_react4.default.createElement(
-      "div",
       {
         key: task.id,
-        className: "rounded-3xl bg-white border border-stone-200/90 p-6 shadow-2xs flex flex-col justify-between space-y-5 hover:shadow-md transition-shadow"
+        to: task.routeTarget ? task.routeTarget : `/tasks?tab=${task.workbenchTab || "task1"}`,
+        className: "home-task-card"
       },
-      /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2.5" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-block rounded-full bg-amber-100/90 text-amber-900 px-3 py-1 text-[11px] font-semibold" }, task.badge), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-xl font-bold text-stone-900" }, task.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600 leading-relaxed" }, task.summary)),
-      /* @__PURE__ */ import_react4.default.createElement("div", { className: "pt-2 border-t border-stone-100 flex items-center justify-between" }, /* @__PURE__ */ import_react4.default.createElement(
-        Link,
-        {
-          to: task.routeTarget ? task.routeTarget : `/tasks?tab=${task.workbenchTab || "task1"}`,
-          className: "inline-flex items-center gap-1.5 text-sm font-semibold text-sky-800 hover:text-sky-950"
-        },
-        task.ctaLabel,
-        " \u2197"
-      ))
-    )))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "rounded-3xl bg-white border border-stone-200/90 p-6 sm:p-8 shadow-sm" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-2xl font-bold text-stone-900" }, "13-Week Web Programming Progression"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600 mt-1" }, "From foundational HTML tags to stateful React Router v6 applications.")), /* @__PURE__ */ import_react4.default.createElement(
-      "a",
-      {
-        href: studentProfile.liveGardenUrl,
-        target: "_blank",
-        rel: "noreferrer",
-        className: "inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-4 py-2 text-xs font-semibold transition-colors"
-      },
-      "Open Original Semester Garden",
-      /* @__PURE__ */ import_react4.default.createElement(ExternalLink, { className: "w-3.5 h-3.5" })
-    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" }, weeklyMilestones.map((step, idx) => /* @__PURE__ */ import_react4.default.createElement(
-      "div",
-      {
-        key: step.weeks,
-        className: "rounded-2xl bg-[#fbf9f4] border border-stone-200/80 p-4 flex flex-col justify-between"
-      },
-      /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-block font-mono text-[11px] font-semibold text-sky-800 bg-sky-100/80 px-2 py-0.5 rounded-md" }, "0", idx + 1, " \xB7 ", step.weeks), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-base font-bold text-stone-900 mt-2.5" }, step.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600 mt-1.5 leading-relaxed" }, step.detail))
-    )))));
+      /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-task-meta" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-task-number" }, String(index + 1).padStart(2, "0")), /* @__PURE__ */ import_react4.default.createElement("span", null, task.badge)),
+      /* @__PURE__ */ import_react4.default.createElement("h3", null, task.title),
+      /* @__PURE__ */ import_react4.default.createElement("p", null, task.summary),
+      /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-card-link" }, task.ctaLabel, " ", /* @__PURE__ */ import_react4.default.createElement(ArrowRight, { className: "w-4 h-4" }))
+    )))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-journey", "aria-labelledby": "journey-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-section-kicker" }, "THE FULL COURSE"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "journey-title" }, "A 13-week progression"), /* @__PURE__ */ import_react4.default.createElement("p", null, "From the first HTML tags to a complete React Router application.")), /* @__PURE__ */ import_react4.default.createElement("a", { href: studentProfile.liveGardenUrl, target: "_blank", rel: "noreferrer", className: "home-section-link" }, "Open semester archive ", /* @__PURE__ */ import_react4.default.createElement(ExternalLink, { className: "w-3.5 h-3.5" }))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-journey-track" }, weeklyMilestones.map((step, index) => /* @__PURE__ */ import_react4.default.createElement("article", { key: step.weeks, className: "home-journey-stop" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-journey-number" }, String(index + 1).padStart(2, "0"), " ", /* @__PURE__ */ import_react4.default.createElement("i", null), " ", step.weeks), /* @__PURE__ */ import_react4.default.createElement("h3", null, step.title), /* @__PURE__ */ import_react4.default.createElement("p", null, step.detail))))));
   }
   function AboutPage() {
     return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-14" }, /* @__PURE__ */ import_react4.default.createElement("section", { className: "grid grid-cols-1 lg:grid-cols-12 gap-10 items-center" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-7 space-y-5" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "inline-flex items-center gap-2 rounded-full bg-sky-50 border border-sky-200 px-3.5 py-1 text-xs font-semibold text-sky-900" }, /* @__PURE__ */ import_react4.default.createElement(GraduationCap, { className: "w-3.5 h-3.5 text-sky-700" }), studentProfile.university, " \xB7 Student ID ", studentProfile.studentId), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "font-serif text-3xl sm:text-4xl font-bold text-stone-900 leading-tight" }, "Where Fine-Art Composition Meets Component Engineering"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-base text-stone-600 leading-relaxed" }, studentProfile.bio), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-stone-600 leading-relaxed" }, "Just like layering cerulean sky tones onto a studio canvas, building a modern web application starts with semantic structure, balanced visual rhythm, and clean unidirectional data flow in React."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-3 pt-2 text-xs text-stone-600" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-flex items-center gap-1.5 rounded-full bg-white border border-stone-200 px-3.5 py-2" }, /* @__PURE__ */ import_react4.default.createElement(MapPin, { className: "w-3.5 h-3.5 text-amber-600" }), studentProfile.location), /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-flex items-center gap-1.5 rounded-full bg-white border border-stone-200 px-3.5 py-2" }, /* @__PURE__ */ import_react4.default.createElement(CodeXml, { className: "w-3.5 h-3.5 text-sky-700" }), studentProfile.course))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-5" }, /* @__PURE__ */ import_react4.default.createElement(StudioPortraitCard, { compact: true }))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-5" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold uppercase tracking-widest text-amber-700" }, "Academic Foundation"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1" }, "Computer Science & Web Coursework")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-5" }, studentProfile.coursework.map((course) => /* @__PURE__ */ import_react4.default.createElement(

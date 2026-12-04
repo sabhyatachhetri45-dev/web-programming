@@ -1443,217 +1443,78 @@ function ProjectCard({ project }) {
  */
 
 function HomePage() {
-  const featuredProjects = projectsData.filter((p) => p.featured);
+  const featuredProjects = projectsData.filter((project) => project.featured);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-20">
-      {/* Hero Section: Editorial Typography + Studio Portrait */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-amber-100/80 border border-amber-200 px-3.5 py-1.5 text-xs font-semibold text-amber-900">
-            <Palette className="w-3.5 h-3.5 text-amber-600" />
-            Sunlit Studio &amp; Code Gallery · React Router v6 SPA
+    <div className="home-page max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 space-y-16">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="home-hero-copy">
+          <span className="home-eyebrow"><Palette className="w-4 h-4" /> WEEK 13 · SUNLIT STUDIO</span>
+          <h1 id="home-title">Thoughtful work.<br /><span>Clear interfaces.</span></h1>
+          <p>I&apos;m <strong>{studentProfile.name}</strong>, a Computer Science student at {studentProfile.university}. This studio brings together my web programming projects, React Router labs, and the ideas behind them.</p>
+          <div className="home-actions">
+            <Link to="/projects" className="home-button home-button-primary">Explore projects <ArrowRight className="w-4 h-4" /></Link>
+            <Link to="/study" className="home-button home-button-secondary"><BookOpen className="w-4 h-4" /> Study &amp; quiz</Link>
+            <Link to="/contact" className="home-button home-button-text"><Mail className="w-4 h-4" /> Contact</Link>
           </div>
-
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-stone-900 leading-[1.12]">
-            Painting clean interfaces with{' '}
-            <span className="text-sky-700 underline decoration-amber-400 decoration-4 underline-offset-4">
-              React &amp; Semantic Web
-            </span>
-            .
-          </h1>
-
-          <p className="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl">
-            Hello! I&apos;m <strong className="text-stone-900">{studentProfile.name}</strong> (ID:{' '}
-            <span className="font-mono text-sm bg-stone-100 px-1.5 py-0.5 rounded">
-              {studentProfile.studentId}
-            </span>
-            ), a Computer Science student at {studentProfile.university}. Explore my 13-week{' '}
-            <em>Web Programming</em> journey—from accessible HTML &amp; APIs to dynamic{' '}
-            <code className="text-xs font-mono bg-amber-100/80 text-amber-900 px-1.5 py-0.5 rounded">
-              /projects/:id
-            </code>{' '}
-            case studies and controlled forms.
-          </p>
-
-          {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 px-6 py-3.5 text-sm font-semibold shadow-sm transition-all"
-            >
-              Explore All {projectsData.length} Projects
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-
-            <Link
-              to="/study"
-              className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-amber-50 text-stone-900 border border-stone-300 px-5 py-3.5 text-sm font-semibold transition-colors"
-            >
-              <BookOpen className="w-4 h-4 text-amber-600" />
-              StudyGuide &amp; SprintQuiz
-            </Link>
-
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 px-5 py-3.5 text-sm font-semibold transition-colors"
-            >
-              <Mail className="w-4 h-4" />
-              Contact Form
-            </Link>
-          </div>
-
-          {/* Studio Color Palette Bar */}
-          <div className="pt-4 flex flex-wrap items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-stone-400">
-              Studio Palette:
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              {studentProfile.studioPalette.map((swatch) => (
-                <div
-                  key={swatch.name}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white border border-stone-200 px-2.5 py-1 text-[11px] text-stone-600 shadow-2xs"
-                >
-                  <span
-                    className="w-3 h-3 rounded-full border border-stone-300"
-                    style={{ backgroundColor: swatch.hex }}
-                  />
-                  {swatch.name}
-                </div>
-              ))}
-            </div>
+          <div className="home-stats" aria-label="Portfolio at a glance">
+            <div><strong>13</strong><span>weeks of work</span></div>
+            <div><strong>{projectsData.length}</strong><span>project studies</span></div>
+            <div><strong>{week13TasksHub.length}</strong><span>interactive labs</span></div>
           </div>
         </div>
+        <div className="home-hero-art"><StudioPortraitCard /></div>
+      </section>
 
-        {/* Right Column: Studio Portrait Showcase */}
-        <div className="lg:col-span-5">
-          <StudioPortraitCard />
+      <section className="home-section" aria-labelledby="featured-title">
+        <div className="home-section-heading">
+          <div><span className="home-section-kicker">SELECTED WORK</span><h2 id="featured-title">Projects from the studio</h2></div>
+          <Link to="/projects" className="home-section-link">View all {projectsData.length} projects <ChevronRight className="w-4 h-4" /></Link>
+        </div>
+        <div className="home-project-grid">
+          {featuredProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
         </div>
       </section>
 
-      {/* Featured Works Exhibition */}
-      <section className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-amber-700">
-              Curated Exhibition
-            </p>
-            <h2 className="font-serif text-3xl font-bold text-stone-900 mt-1">
-              Featured Studio &amp; Course Projects
-            </h2>
-          </div>
-          <Link
-            to="/projects"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-800 hover:text-sky-950"
-          >
-            Browse full archive ({projectsData.length})
-            <ChevronRight className="w-4 h-4" />
-          </Link>
+      <section className="home-section" aria-labelledby="labs-title">
+        <div className="home-section-heading">
+          <div><span className="home-section-kicker">LEARN BY DOING</span><h2 id="labs-title">Interactive labs</h2></div>
+          <Link to="/tasks" className="home-section-link">Open workbench <ChevronRight className="w-4 h-4" /></Link>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-      </section>
-
-      {/* Week 13.2 React Router Tasks 1–5 Showcase Grid */}
-      <section className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-sky-700">
-              Week 13.2 · React Router &amp; Navigation Suite
-            </p>
-            <h2 className="font-serif text-3xl font-bold text-stone-900 mt-1">
-              Coursework Tasks &amp; Interactive Labs (01–05)
-            </h2>
-          </div>
-          <Link
-            to="/tasks"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-800 hover:text-amber-950"
-          >
-            Launch Interactive Workbench
-            <ChevronRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {week13TasksHub.map((task) => (
-            <div
+        <div className="home-task-grid">
+          {week13TasksHub.map((task, index) => (
+            <Link
               key={task.id}
-              className="rounded-3xl bg-white border border-stone-200/90 p-6 shadow-2xs flex flex-col justify-between space-y-5 hover:shadow-md transition-shadow"
+              to={task.routeTarget ? task.routeTarget : `/tasks?tab=${task.workbenchTab || 'task1'}`}
+              className="home-task-card"
             >
-              <div className="space-y-2.5">
-                <span className="inline-block rounded-full bg-amber-100/90 text-amber-900 px-3 py-1 text-[11px] font-semibold">
-                  {task.badge}
-                </span>
-                <h3 className="font-serif text-xl font-bold text-stone-900">{task.title}</h3>
-                <p className="text-sm text-stone-600 leading-relaxed">{task.summary}</p>
-              </div>
-
-              <div className="pt-2 border-t border-stone-100 flex items-center justify-between">
-                <Link
-                  to={
-                    task.routeTarget
-                      ? task.routeTarget
-                      : `/tasks?tab=${task.workbenchTab || 'task1'}`
-                  }
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-800 hover:text-sky-950"
-                >
-                  {task.ctaLabel} ↗
-                </Link>
-              </div>
-            </div>
+              <div className="home-task-meta"><span className="home-task-number">{String(index + 1).padStart(2, '0')}</span><span>{task.badge}</span></div>
+              <h3>{task.title}</h3>
+              <p>{task.summary}</p>
+              <span className="home-card-link">{task.ctaLabel} <ArrowRight className="w-4 h-4" /></span>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* 13-Week Semester Growth Strip */}
-      <section className="rounded-3xl bg-white border border-stone-200/90 p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-          <div>
-            <h2 className="font-serif text-2xl font-bold text-stone-900">
-              13-Week Web Programming Progression
-            </h2>
-            <p className="text-sm text-stone-600 mt-1">
-              From foundational HTML tags to stateful React Router v6 applications.
-            </p>
-          </div>
-          <a
-            href={studentProfile.liveGardenUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-4 py-2 text-xs font-semibold transition-colors"
-          >
-            Open Original Semester Garden
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+      <section className="home-journey" aria-labelledby="journey-title">
+        <div className="home-section-heading">
+          <div><span className="home-section-kicker">THE FULL COURSE</span><h2 id="journey-title">A 13-week progression</h2><p>From the first HTML tags to a complete React Router application.</p></div>
+          <a href={studentProfile.liveGardenUrl} target="_blank" rel="noreferrer" className="home-section-link">Open semester archive <ExternalLink className="w-3.5 h-3.5" /></a>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {weeklyMilestones.map((step, idx) => (
-            <div
-              key={step.weeks}
-              className="rounded-2xl bg-[#fbf9f4] border border-stone-200/80 p-4 flex flex-col justify-between"
-            >
-              <div>
-                <span className="inline-block font-mono text-[11px] font-semibold text-sky-800 bg-sky-100/80 px-2 py-0.5 rounded-md">
-                  0{idx + 1} · {step.weeks}
-                </span>
-                <h3 className="font-serif text-base font-bold text-stone-900 mt-2.5">
-                  {step.title}
-                </h3>
-                <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">{step.detail}</p>
-              </div>
-            </div>
+        <div className="home-journey-track">
+          {weeklyMilestones.map((step, index) => (
+            <article key={step.weeks} className="home-journey-stop">
+              <span className="home-journey-number">{String(index + 1).padStart(2, '0')} <i /> {step.weeks}</span>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </article>
           ))}
         </div>
       </section>
     </div>
   );
 }
-
 /**
  * ============================================================================
  * PAGE 2: ABOUT PAGE (`/about`)
