@@ -2785,7 +2785,7 @@ export default function App() {
   ];
 
   return (
-    <div className="week13-app min-h-screen bg-gradient-to-b from-rose-50/40 via-[#F8FAFC] to-indigo-50/30 text-slate-900 font-sans selection:bg-rose-500/20 selection:text-rose-900">
+    <div data-accent={accentKey} className="week13-app min-h-screen bg-gradient-to-b from-rose-50/40 via-[#F8FAFC] to-indigo-50/30 text-slate-900 font-sans selection:bg-rose-500/20 selection:text-rose-900">
       {/* Skip to Main Content Accessibility Link */}
       <a
         href="#main-workspace"
