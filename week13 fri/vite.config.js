@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/web-programming/week13/' : '/',
+  base: command === 'build' ? '/web-programming/week13%20fri/' : '/',
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {

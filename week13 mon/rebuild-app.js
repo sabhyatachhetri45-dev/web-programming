@@ -24305,7 +24305,7 @@
       summary: "A hands-on React workspace featuring a live student profile editor, accessible form validation rules, course feedback capture, and code inspection.",
       description: "Created during Week 13 to master controlled React components. Every input is bound to single-source-of-truth React state with real-time validation hints, error summaries, and structured payload logging.",
       techStack: ["React", "Controlled Inputs", "Form Validation", "Tailwind CSS"],
-      liveUrl: "https://sabhyatachhetri45-dev.github.io/web-programming/week13/fri.html",
+      liveUrl: "https://sabhyatachhetri45-dev.github.io/web-programming/week13%20fri/fri.html",
       repoUrl: "https://github.com/sabhyatachhetri45-dev/web-programming",
       accent: "#d97706",
       highlights: [

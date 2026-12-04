@@ -45,13 +45,13 @@ jobs:
           rm -rf week12/dist
           rm -rf week12/node_modules
 
-      - name: Build Week 13 React forms hub
+      - name: Build Week 13 Friday React forms hub
         run: |
-          npm ci --prefix week13
-          npm run build --prefix week13
-          cp -R week13/dist/. week13/
-          rm -rf week13/dist
-          rm -rf week13/node_modules
+          npm ci --prefix "week13 fri"
+          npm run build --prefix "week13 fri"
+          cp -R "week13 fri/dist/." "week13 fri/"
+          rm -rf "week13 fri/dist"
+          rm -rf "week13 fri/node_modules"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
