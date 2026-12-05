@@ -34,8 +34,9 @@ Open [`index.html`](index.html) in a browser, or visit the live site:
 - [Week 12.2 — Study Guide and Sprint Quiz inside the Weather Dashboard](<week12/weather/#study-guide>)
 - [Week 13 Friday — React Forms Hub](<week13/week13%20fri/fri.html>)
 - [Week 13 Monday — Sunlit Studio portfolio](<week13/week13%20mon/rebuild%20portfolio.html>)
+- [Week 14 — GitHub Developer Portfolio](<week14/dist/index.html>)
 
-Weeks 11, 12, and 13 are React apps built with Vite. To run one locally, open a terminal in the matching folder and run `npm install` followed by `npm run dev`. The Week 12.2 Study Guide and Sprint Quiz are part of the Weather Dashboard at `/weather/#study-guide`.
+Weeks 11 through 14 are React apps built with Vite. To run one locally, open a terminal in the matching folder and run `npm install` followed by `npm run dev`. The Week 12.2 Study Guide and Sprint Quiz are part of the Weather Dashboard at `/weather/#study-guide`.
 
 ## Built with
 

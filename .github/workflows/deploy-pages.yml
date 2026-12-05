@@ -53,6 +53,12 @@ jobs:
           rm -rf "week13/week13 fri/dist"
           rm -rf "week13/week13 fri/node_modules"
 
+      - name: Build Week 14 GitHub portfolio
+        run: |
+          npm ci --prefix week14
+          npm run build --prefix week14
+          rm -rf week14/node_modules
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
