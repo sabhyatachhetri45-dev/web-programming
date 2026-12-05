@@ -1,21 +1,40 @@
-import { useEffect, useState } from 'react';
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
-import Navbar from './components/Navbar.jsx';
-import ProjectsPage from './pages/ProjectsPage.jsx';
-import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
-import AboutPage from './pages/AboutPage.jsx';
-import './App.css';
+import { useState } from 'react';
+import { HashRouter, Route, Routes } from 'react-router-dom';
+import Header from './components/Header.jsx';
+import RepoCommitsPage from './pages/RepoCommitsPage.jsx';
+import ExplorerPage from './pages/ExplorerPage.jsx';
+import AboutProfilePage from './pages/AboutProfilePage.jsx';
+import ExercisesLab from './pages/ExercisesLab.jsx';
+import './styles.css';
 
-const DEFAULT_USERNAME = 'roziboyahmadaliyev1310-sy';
+const DEFAULT_USERNAME = 'sabhyatachhetri45-dev';
 
 export default function App() {
-  const [username, setUsername] = useState(() => {
+  const [activeUser, setActiveUser] = useState(() => {
     try { return localStorage.getItem('gh_portfolio_user') || DEFAULT_USERNAME; }
     catch { return DEFAULT_USERNAME; }
   });
-  useEffect(() => {
-    try { localStorage.setItem('gh_portfolio_user', username); } catch { /* Storage may be unavailable in private browsing. */ }
-  }, [username]);
 
-  return <HashRouter><div className="app-shell"><Navbar username={username} onUsernameChange={setUsername} /><main className="main-content"><Routes><Route path="/" element={<ProjectsPage username={username} />} /><Route path="/projects/:name" element={<ProjectDetailPage username={username} />} /><Route path="/about" element={<AboutPage username={username} />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes></main></div></HashRouter>;
+  function updateUser(username) {
+    setActiveUser(username);
+    try { localStorage.setItem('gh_portfolio_user', username); } catch { /* Storage can be disabled by the browser. */ }
+  }
+
+  return (
+    <HashRouter>
+      <div className="page-wrapper">
+        <Header />
+        <main>
+          <Routes>
+            <Route path="/" element={<ExplorerPage activeUser={activeUser} onUserSubmit={updateUser} />} />
+            <Route path="/projects/:name" element={<RepoCommitsPage activeUser={activeUser} />} />
+            <Route path="/about" element={<AboutProfilePage activeUser={activeUser} />} />
+            <Route path="/exercises" element={<ExercisesLab />} />
+            <Route path="*" element={<ExplorerPage activeUser={activeUser} onUserSubmit={updateUser} />} />
+          </Routes>
+        </main>
+        <footer className="site-footer"><div className="container">Built by Sabhyata Chhetri · Web Programming Portfolio</div></footer>
+      </div>
+    </HashRouter>
+  );
 }

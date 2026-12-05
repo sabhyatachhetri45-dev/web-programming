@@ -43,5 +43,5 @@ export function useFetch(url) {
     return () => controller.abort();
   }, [url]);
 
-  return { data, loading, error };
+  return { data, isLoading: loading, errorMsg: error };
 }
