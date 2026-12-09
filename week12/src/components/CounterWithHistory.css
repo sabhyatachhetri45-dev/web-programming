@@ -12,9 +12,9 @@
 
 .state-counter-value {
   margin-bottom: 1.25rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(3rem, 10vw, 4.25rem);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   transition: color 150ms ease;

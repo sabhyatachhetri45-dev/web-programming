@@ -6,7 +6,11 @@
   var __getProtoOf = Object.getPrototypeOf;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
   var __commonJS = (cb, mod) => function __require() {
-    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    try {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
@@ -25,9 +29,9 @@
     mod
   ));
 
-  // week13/node_modules/react/cjs/react.development.js
+  // week13/week13 mon/node_modules/react/cjs/react.development.js
   var require_react_development = __commonJS({
-    "week13/node_modules/react/cjs/react.development.js"(exports, module) {
+    "week13/week13 mon/node_modules/react/cjs/react.development.js"(exports, module) {
       "use strict";
       if (true) {
         (function() {
@@ -36,19 +40,19 @@
             __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(new Error());
           }
           var ReactVersion = "18.3.1";
-          var REACT_ELEMENT_TYPE = Symbol.for("react.element");
-          var REACT_PORTAL_TYPE = Symbol.for("react.portal");
-          var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
-          var REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode");
-          var REACT_PROFILER_TYPE = Symbol.for("react.profiler");
-          var REACT_PROVIDER_TYPE = Symbol.for("react.provider");
-          var REACT_CONTEXT_TYPE = Symbol.for("react.context");
-          var REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref");
-          var REACT_SUSPENSE_TYPE = Symbol.for("react.suspense");
-          var REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list");
-          var REACT_MEMO_TYPE = Symbol.for("react.memo");
-          var REACT_LAZY_TYPE = Symbol.for("react.lazy");
-          var REACT_OFFSCREEN_TYPE = Symbol.for("react.offscreen");
+          var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element");
+          var REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal");
+          var REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment");
+          var REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode");
+          var REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler");
+          var REACT_PROVIDER_TYPE = /* @__PURE__ */ Symbol.for("react.provider");
+          var REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context");
+          var REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref");
+          var REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense");
+          var REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list");
+          var REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo");
+          var REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
+          var REACT_OFFSCREEN_TYPE = /* @__PURE__ */ Symbol.for("react.offscreen");
           var MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
           var FAUX_ITERATOR_SYMBOL = "@@iterator";
           function getIteratorFn(maybeIterable) {
@@ -1012,7 +1016,7 @@
           }
           var REACT_MODULE_REFERENCE;
           {
-            REACT_MODULE_REFERENCE = Symbol.for("react.module.reference");
+            REACT_MODULE_REFERENCE = /* @__PURE__ */ Symbol.for("react.module.reference");
           }
           function isValidElementType(type) {
             if (typeof type === "string" || typeof type === "function") {
@@ -1899,9 +1903,9 @@
     }
   });
 
-  // week13/node_modules/react/index.js
+  // week13/week13 mon/node_modules/react/index.js
   var require_react = __commonJS({
-    "week13/node_modules/react/index.js"(exports, module) {
+    "week13/week13 mon/node_modules/react/index.js"(exports, module) {
       "use strict";
       if (false) {
         module.exports = null;
@@ -1911,9 +1915,9 @@
     }
   });
 
-  // week13/node_modules/scheduler/cjs/scheduler.development.js
+  // week13/week13 mon/node_modules/scheduler/cjs/scheduler.development.js
   var require_scheduler_development = __commonJS({
-    "week13/node_modules/scheduler/cjs/scheduler.development.js"(exports) {
+    "week13/week13 mon/node_modules/scheduler/cjs/scheduler.development.js"(exports) {
       "use strict";
       if (true) {
         (function() {
@@ -2361,9 +2365,9 @@
     }
   });
 
-  // week13/node_modules/scheduler/index.js
+  // week13/week13 mon/node_modules/scheduler/index.js
   var require_scheduler = __commonJS({
-    "week13/node_modules/scheduler/index.js"(exports, module) {
+    "week13/week13 mon/node_modules/scheduler/index.js"(exports, module) {
       "use strict";
       if (false) {
         module.exports = null;
@@ -2373,9 +2377,9 @@
     }
   });
 
-  // week13/node_modules/react-dom/cjs/react-dom.development.js
+  // week13/week13 mon/node_modules/react-dom/cjs/react-dom.development.js
   var require_react_dom_development = __commonJS({
-    "week13/node_modules/react-dom/cjs/react-dom.development.js"(exports) {
+    "week13/week13 mon/node_modules/react-dom/cjs/react-dom.development.js"(exports) {
       "use strict";
       if (true) {
         (function() {
@@ -2605,6 +2609,7 @@
             }
             switch (typeof value) {
               case "function":
+              // $FlowIssue symbol is perfectly valid here
               case "symbol":
                 return true;
               case "boolean": {
@@ -3177,24 +3182,24 @@
               }
             }
           }
-          var REACT_ELEMENT_TYPE = Symbol.for("react.element");
-          var REACT_PORTAL_TYPE = Symbol.for("react.portal");
-          var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
-          var REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode");
-          var REACT_PROFILER_TYPE = Symbol.for("react.profiler");
-          var REACT_PROVIDER_TYPE = Symbol.for("react.provider");
-          var REACT_CONTEXT_TYPE = Symbol.for("react.context");
-          var REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref");
-          var REACT_SUSPENSE_TYPE = Symbol.for("react.suspense");
-          var REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list");
-          var REACT_MEMO_TYPE = Symbol.for("react.memo");
-          var REACT_LAZY_TYPE = Symbol.for("react.lazy");
-          var REACT_SCOPE_TYPE = Symbol.for("react.scope");
-          var REACT_DEBUG_TRACING_MODE_TYPE = Symbol.for("react.debug_trace_mode");
-          var REACT_OFFSCREEN_TYPE = Symbol.for("react.offscreen");
-          var REACT_LEGACY_HIDDEN_TYPE = Symbol.for("react.legacy_hidden");
-          var REACT_CACHE_TYPE = Symbol.for("react.cache");
-          var REACT_TRACING_MARKER_TYPE = Symbol.for("react.tracing_marker");
+          var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element");
+          var REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal");
+          var REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment");
+          var REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode");
+          var REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler");
+          var REACT_PROVIDER_TYPE = /* @__PURE__ */ Symbol.for("react.provider");
+          var REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context");
+          var REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref");
+          var REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense");
+          var REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list");
+          var REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo");
+          var REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
+          var REACT_SCOPE_TYPE = /* @__PURE__ */ Symbol.for("react.scope");
+          var REACT_DEBUG_TRACING_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.debug_trace_mode");
+          var REACT_OFFSCREEN_TYPE = /* @__PURE__ */ Symbol.for("react.offscreen");
+          var REACT_LEGACY_HIDDEN_TYPE = /* @__PURE__ */ Symbol.for("react.legacy_hidden");
+          var REACT_CACHE_TYPE = /* @__PURE__ */ Symbol.for("react.cache");
+          var REACT_TRACING_MARKER_TYPE = /* @__PURE__ */ Symbol.for("react.tracing_marker");
           var MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
           var FAUX_ITERATOR_SYMBOL = "@@iterator";
           function getIteratorFn(maybeIterable) {
@@ -3619,6 +3624,7 @@
                 return "SuspenseList";
               case TracingMarkerComponent:
                 return "TracingMarker";
+              // The display name for this tags come from the user-provided type:
               case ClassComponent:
               case FunctionComponent:
               case IncompleteClassComponent:
@@ -4616,6 +4622,10 @@
               return typeof props.is === "string";
             }
             switch (tagName) {
+              // These are reserved SVG and MathML elements.
+              // We don't mind this list too much because we expect it to never grow.
+              // The alternative is to track the namespace in a few places which is convoluted.
+              // https://w3c.github.io/webcomponents/spec/custom/#custom-elements-core-concepts
               case "annotation-xml":
               case "color-profile":
               case "font-face":
@@ -7445,6 +7455,7 @@
           }
           function getEventPriority(domEventName) {
             switch (domEventName) {
+              // Used by SimpleEventPlugin:
               case "cancel":
               case "click":
               case "close":
@@ -7480,14 +7491,20 @@
               case "touchend":
               case "touchstart":
               case "volumechange":
+              // Used by polyfills:
+              // eslint-disable-next-line no-fallthrough
               case "change":
               case "selectionchange":
               case "textInput":
               case "compositionstart":
               case "compositionend":
               case "compositionupdate":
+              // Only enableCreateEventHandleAPI:
+              // eslint-disable-next-line no-fallthrough
               case "beforeblur":
               case "afterblur":
+              // Not used by React but could be by user code:
+              // eslint-disable-next-line no-fallthrough
               case "beforeinput":
               case "blur":
               case "fullscreenchange":
@@ -7512,6 +7529,8 @@
               case "toggle":
               case "touchmove":
               case "wheel":
+              // Not used by React but could be by user code:
+              // eslint-disable-next-line no-fallthrough
               case "mouseenter":
               case "mouseleave":
               case "pointerenter":
@@ -8697,6 +8716,7 @@
           function extractEvents$3(dispatchQueue, domEventName, targetInst, nativeEvent, nativeEventTarget, eventSystemFlags, targetContainer) {
             var targetNode = targetInst ? getNodeFromInstance(targetInst) : window;
             switch (domEventName) {
+              // Track the input node that has focus.
               case "focusin":
                 if (isTextInputElement(targetNode) || targetNode.contentEditable === "true") {
                   activeElement$1 = targetNode;
@@ -8709,6 +8729,8 @@
                 activeElementInst$1 = null;
                 lastSelection = null;
                 break;
+              // Don't fire the event while the user is dragging. This matches the
+              // semantics of the native select event.
               case "mousedown":
                 mouseDown = true;
                 break;
@@ -8718,10 +8740,20 @@
                 mouseDown = false;
                 constructSelectEvent(dispatchQueue, nativeEvent, nativeEventTarget);
                 break;
+              // Chrome and IE fire non-standard event when selection is changed (and
+              // sometimes when it hasn't). IE's event fires out of order with respect
+              // to key and input events on deletion, so we discard it.
+              //
+              // Firefox doesn't support selectionchange, so check selection status
+              // after each key entry. The selection changes after keydown and before
+              // keyup, but we check on keydown as well in the case of holding down a
+              // key, when multiple keydown events are fired but only one keyup is.
+              // This is also our approach for IE handling, for the reason above.
               case "selectionchange":
                 if (skipSelectionChangeEvent) {
                   break;
                 }
+              // falls through
               case "keydown":
               case "keyup":
                 constructSelectEvent(dispatchQueue, nativeEvent, nativeEventTarget);
@@ -8804,6 +8836,7 @@
                 if (getEventCharCode(nativeEvent) === 0) {
                   return;
                 }
+              /* falls through */
               case "keydown":
               case "keyup":
                 SyntheticEventCtor = SyntheticKeyboardEvent;
@@ -8824,11 +8857,14 @@
                 if (nativeEvent.button === 2) {
                   return;
                 }
+              /* falls through */
               case "auxclick":
               case "dblclick":
               case "mousedown":
               case "mousemove":
               case "mouseup":
+              // TODO: Disabled elements should not respond to mouse events
+              /* falls through */
               case "mouseout":
               case "mouseover":
               case "contextmenu":
@@ -9742,6 +9778,8 @@
               for (var _i = 0; _i < attributes.length; _i++) {
                 var name = attributes[_i].name.toLowerCase();
                 switch (name) {
+                  // Controlled attributes are not validated
+                  // TODO: Only ignore them on controlled tags.
                   case "value":
                     break;
                   case "checked":
@@ -10009,24 +10047,37 @@
             };
             var isTagValidWithParent = function(tag, parentTag) {
               switch (parentTag) {
+                // https://html.spec.whatwg.org/multipage/syntax.html#parsing-main-inselect
                 case "select":
                   return tag === "option" || tag === "optgroup" || tag === "#text";
                 case "optgroup":
                   return tag === "option" || tag === "#text";
+                // Strictly speaking, seeing an <option> doesn't mean we're in a <select>
+                // but
                 case "option":
                   return tag === "#text";
+                // https://html.spec.whatwg.org/multipage/syntax.html#parsing-main-intd
+                // https://html.spec.whatwg.org/multipage/syntax.html#parsing-main-incaption
+                // No special behavior since these rules fall back to "in body" mode for
+                // all except special table nodes which cause bad parsing behavior anyway.
+                // https://html.spec.whatwg.org/multipage/syntax.html#parsing-main-intr
                 case "tr":
                   return tag === "th" || tag === "td" || tag === "style" || tag === "script" || tag === "template";
+                // https://html.spec.whatwg.org/multipage/syntax.html#parsing-main-intbody
                 case "tbody":
                 case "thead":
                 case "tfoot":
                   return tag === "tr" || tag === "style" || tag === "script" || tag === "template";
+                // https://html.spec.whatwg.org/multipage/syntax.html#parsing-main-incolgroup
                 case "colgroup":
                   return tag === "col" || tag === "template";
+                // https://html.spec.whatwg.org/multipage/syntax.html#parsing-main-intable
                 case "table":
                   return tag === "caption" || tag === "colgroup" || tag === "tbody" || tag === "tfoot" || tag === "thead" || tag === "style" || tag === "script" || tag === "template";
+                // https://html.spec.whatwg.org/multipage/syntax.html#parsing-main-inhead
                 case "head":
                   return tag === "base" || tag === "basefont" || tag === "bgsound" || tag === "link" || tag === "meta" || tag === "title" || tag === "noscript" || tag === "noframes" || tag === "style" || tag === "script" || tag === "template";
+                // https://html.spec.whatwg.org/multipage/semantics.html#the-html-element
                 case "html":
                   return tag === "head" || tag === "body" || tag === "frameset";
                 case "frameset":
@@ -12985,6 +13036,7 @@
               case CaptureUpdate: {
                 workInProgress2.flags = workInProgress2.flags & ~ShouldCapture | DidCapture;
               }
+              // Intentional fallthrough
               case UpdateState: {
                 var _payload = update.payload;
                 var partialState;
@@ -19302,6 +19354,7 @@
                 insertOrAppendPlacementNodeIntoContainer(finishedWork, _before, _parent);
                 break;
               }
+              // eslint-disable-next-line-no-fallthrough
               default:
                 throw new Error("Invalid host parent fiber. This error is likely caused by a bug in React. Please file an issue.");
             }
@@ -19401,6 +19454,7 @@
                   safelyDetachRef(deletedFiber, nearestMountedAncestor);
                 }
               }
+              // eslint-disable-next-line-no-fallthrough
               case HostText: {
                 {
                   var prevHostParent = hostParent;
@@ -20662,6 +20716,9 @@
               case RootFatalErrored: {
                 throw new Error("Root did not complete. This is a bug in React.");
               }
+              // Flow knows about invariant, so it complains if I add a break
+              // statement, but eslint doesn't know about invariant, so it complains
+              // if I do. eslint-disable-next-line no-fallthrough
               case RootErrored: {
                 commitRoot(root2, workInProgressRootRecoverableErrors, workInProgressTransitions);
                 break;
@@ -22307,10 +22364,15 @@
                 case REACT_OFFSCREEN_TYPE:
                   return createFiberFromOffscreen(pendingProps, mode, lanes, key);
                 case REACT_LEGACY_HIDDEN_TYPE:
+                // eslint-disable-next-line no-fallthrough
                 case REACT_SCOPE_TYPE:
+                // eslint-disable-next-line no-fallthrough
                 case REACT_CACHE_TYPE:
+                // eslint-disable-next-line no-fallthrough
                 case REACT_TRACING_MARKER_TYPE:
+                // eslint-disable-next-line no-fallthrough
                 case REACT_DEBUG_TRACING_MODE_TYPE:
+                // eslint-disable-next-line no-fallthrough
                 default: {
                   if (typeof type === "object" && type !== null) {
                     switch (type.$$typeof) {
@@ -23479,9 +23541,9 @@
     }
   });
 
-  // week13/node_modules/react-dom/index.js
+  // week13/week13 mon/node_modules/react-dom/index.js
   var require_react_dom = __commonJS({
-    "week13/node_modules/react-dom/index.js"(exports, module) {
+    "week13/week13 mon/node_modules/react-dom/index.js"(exports, module) {
       "use strict";
       if (false) {
         checkDCE();
@@ -23492,9 +23554,9 @@
     }
   });
 
-  // week13/node_modules/react-dom/client.js
+  // week13/week13 mon/node_modules/react-dom/client.js
   var require_client = __commonJS({
-    "week13/node_modules/react-dom/client.js"(exports) {
+    "week13/week13 mon/node_modules/react-dom/client.js"(exports) {
       "use strict";
       var m = require_react_dom();
       if (false) {
@@ -23523,20 +23585,20 @@
     }
   });
 
-  // week13/src/rebuild-static-main.jsx
-  var import_react5 = __toESM(require_react(), 1);
-  var import_client = __toESM(require_client(), 1);
+  // week13/week13 mon/src/main.jsx
+  var import_react5 = __toESM(require_react());
+  var import_client = __toESM(require_client());
 
-  // week13/src/RebuildPortfolio.jsx
-  var import_react4 = __toESM(require_react(), 1);
+  // week13/week13 mon/src/App.jsx
+  var import_react4 = __toESM(require_react());
 
-  // week13/node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/createLucideIcon.mjs
   var import_react3 = __toESM(require_react(), 1);
 
-  // week13/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
   var toKebabCase = (value) => (value.match(/\d+[xX]\d+|[A-Z]?[a-z]+|[A-Z]|\d+/g) ?? []).join("-").toLowerCase();
 
-  // week13/node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
   function toLucideIconData(iconName, iconNode, aliases = []) {
     if (iconNode == null) {
       throw new Error("[lucide]: iconNode is required when icon name is used");
@@ -23549,7 +23611,7 @@
     };
   }
 
-  // week13/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
   var toCamelCase = (string) => {
     let out = "";
     let upperNext = false;
@@ -23568,16 +23630,16 @@
     return out;
   };
 
-  // week13/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
   var toPascalCase = (string) => {
     const camelCase = toCamelCase(string);
     return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
   };
 
-  // week13/node_modules/lucide-react/dist/esm/Icon.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/Icon.mjs
   var import_react2 = __toESM(require_react(), 1);
 
-  // week13/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
   var mergeClasses = (...classes) => {
     const tokens = /* @__PURE__ */ new Set();
     for (const cls of classes) {
@@ -23589,7 +23651,7 @@
     return [...tokens].join(" ");
   };
 
-  // week13/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
   var defaultAttributes = {
     xmlns: "http://www.w3.org/2000/svg",
     width: 24,
@@ -23602,7 +23664,7 @@
     "stroke-linejoin": "round"
   };
 
-  // week13/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
   function isDefined(value) {
     return value !== null && value !== void 0;
   }
@@ -23659,7 +23721,7 @@
     ];
   }
 
-  // week13/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
   function buildLucideIconForReact(icon, params = {}) {
     return buildLucideIconNode(icon, {
       ...params,
@@ -23674,7 +23736,7 @@
     });
   }
 
-  // week13/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
   var hasA11yProp = (props) => {
     if (props == null || typeof props !== "object") {
       return false;
@@ -23687,12 +23749,12 @@
     return false;
   };
 
-  // week13/node_modules/lucide-react/dist/esm/context.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/context.mjs
   var import_react = __toESM(require_react(), 1);
   var LucideContext = (0, import_react.createContext)({});
   var useLucideContext = () => (0, import_react.useContext)(LucideContext);
 
-  // week13/node_modules/lucide-react/dist/esm/Icon.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/Icon.mjs
   var Icon = (0, import_react2.forwardRef)(
     ({
       color,
@@ -23746,7 +23808,7 @@
     }
   );
 
-  // week13/node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/createLucideIcon.mjs
   function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
     const iconData = typeof iconDataOrName === "string" ? toLucideIconData(iconDataOrName, iconNode, aliases) : iconDataOrName;
     const Component = (0, import_react3.forwardRef)(
@@ -23763,7 +23825,7 @@
     return Component;
   }
 
-  // week13/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
   var __iconData = {
     name: "arrow-left",
     size: 24,
@@ -23775,7 +23837,7 @@
   __iconData.node;
   var ArrowLeft = createLucideIcon(__iconData);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
   var __iconData2 = {
     name: "arrow-right",
     size: 24,
@@ -23787,7 +23849,7 @@
   __iconData2.node;
   var ArrowRight = createLucideIcon(__iconData2);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/award.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/award.mjs
   var __iconData3 = {
     name: "award",
     size: 24,
@@ -23805,7 +23867,7 @@
   __iconData3.node;
   var Award = createLucideIcon(__iconData3);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/book-open.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/book-open.mjs
   var __iconData4 = {
     name: "book-open",
     size: 24,
@@ -23823,7 +23885,7 @@
   __iconData4.node;
   var BookOpen = createLucideIcon(__iconData4);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/calendar.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/calendar.mjs
   var __iconData5 = {
     name: "calendar",
     size: 24,
@@ -23837,7 +23899,7 @@
   __iconData5.node;
   var Calendar = createLucideIcon(__iconData5);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/camera.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/camera.mjs
   var __iconData6 = {
     name: "camera",
     size: 24,
@@ -23855,7 +23917,7 @@
   __iconData6.node;
   var Camera = createLucideIcon(__iconData6);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/check.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/check.mjs
   var __iconData7 = {
     name: "check",
     size: 24,
@@ -23864,7 +23926,7 @@
   __iconData7.node;
   var Check = createLucideIcon(__iconData7);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
   var __iconData8 = {
     name: "chevron-right",
     size: 24,
@@ -23873,7 +23935,7 @@
   __iconData8.node;
   var ChevronRight = createLucideIcon(__iconData8);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/circle-check.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/circle-check.mjs
   var __iconData9 = {
     name: "circle-check",
     size: 24,
@@ -23886,7 +23948,7 @@
   __iconData9.node;
   var CircleCheck = createLucideIcon(__iconData9);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/circle-exclamation-point.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/circle-exclamation-point.mjs
   var __iconData10 = {
     name: "circle-exclamation-point",
     size: 24,
@@ -23900,7 +23962,7 @@
   __iconData10.node;
   var CircleExclamationPoint = createLucideIcon(__iconData10);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
   var __iconData11 = {
     name: "code-xml",
     size: 24,
@@ -23914,7 +23976,7 @@
   __iconData11.node;
   var CodeXml = createLucideIcon(__iconData11);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/external-link.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/external-link.mjs
   var __iconData12 = {
     name: "external-link",
     size: 24,
@@ -23927,7 +23989,7 @@
   __iconData12.node;
   var ExternalLink = createLucideIcon(__iconData12);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/folder-git-2.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/folder-git-2.mjs
   var __iconData13 = {
     name: "folder-git-2",
     size: 24,
@@ -23947,7 +24009,7 @@
   __iconData13.node;
   var FolderGit2 = createLucideIcon(__iconData13);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/git-fork.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/git-fork.mjs
   var __iconData14 = {
     name: "git-fork",
     size: 24,
@@ -23962,7 +24024,7 @@
   __iconData14.node;
   var GitFork = createLucideIcon(__iconData14);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/graduation-cap.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/graduation-cap.mjs
   var __iconData15 = {
     name: "graduation-cap",
     size: 24,
@@ -23981,7 +24043,7 @@
   __iconData15.node;
   var GraduationCap = createLucideIcon(__iconData15);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/house.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/house.mjs
   var __iconData16 = {
     name: "house",
     size: 24,
@@ -24000,40 +24062,8 @@
   __iconData16.node;
   var House = createLucideIcon(__iconData16);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/layers.mjs
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/list-checks.mjs
   var __iconData17 = {
-    name: "layers",
-    size: 24,
-    node: [
-      [
-        "path",
-        {
-          d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z",
-          key: "zw3jo"
-        }
-      ],
-      [
-        "path",
-        {
-          d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12",
-          key: "1wduqc"
-        }
-      ],
-      [
-        "path",
-        {
-          d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
-          key: "kqbvx6"
-        }
-      ]
-    ],
-    aliases: ["layers-3"]
-  };
-  __iconData17.node;
-  var Layers = createLucideIcon(__iconData17);
-
-  // week13/node_modules/lucide-react/dist/esm/icons/list-checks.mjs
-  var __iconData18 = {
     name: "list-checks",
     size: 24,
     node: [
@@ -24044,11 +24074,11 @@
       ["path", { d: "m3 7 2 2 4-4", key: "1obspn" }]
     ]
   };
-  __iconData18.node;
-  var ListChecks = createLucideIcon(__iconData18);
+  __iconData17.node;
+  var ListChecks = createLucideIcon(__iconData17);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/lock-open.mjs
-  var __iconData19 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/lock-open.mjs
+  var __iconData18 = {
     name: "lock-open",
     size: 24,
     node: [
@@ -24057,11 +24087,11 @@
     ],
     aliases: ["unlock"]
   };
-  __iconData19.node;
-  var LockOpen = createLucideIcon(__iconData19);
+  __iconData18.node;
+  var LockOpen = createLucideIcon(__iconData18);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/lock.mjs
-  var __iconData20 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/lock.mjs
+  var __iconData19 = {
     name: "lock",
     size: 24,
     node: [
@@ -24069,11 +24099,11 @@
       ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
     ]
   };
-  __iconData20.node;
-  var Lock = createLucideIcon(__iconData20);
+  __iconData19.node;
+  var Lock = createLucideIcon(__iconData19);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/mail.mjs
-  var __iconData21 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/mail.mjs
+  var __iconData20 = {
     name: "mail",
     size: 24,
     node: [
@@ -24081,11 +24111,11 @@
       ["rect", { x: "2", y: "4", width: "20", height: "16", rx: "2", key: "izxlao" }]
     ]
   };
-  __iconData21.node;
-  var Mail = createLucideIcon(__iconData21);
+  __iconData20.node;
+  var Mail = createLucideIcon(__iconData20);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/map-pin.mjs
-  var __iconData22 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/map-pin.mjs
+  var __iconData21 = {
     name: "map-pin",
     size: 24,
     node: [
@@ -24099,11 +24129,11 @@
       ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
     ]
   };
-  __iconData22.node;
-  var MapPin = createLucideIcon(__iconData22);
+  __iconData21.node;
+  var MapPin = createLucideIcon(__iconData21);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/menu.mjs
-  var __iconData23 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/menu.mjs
+  var __iconData22 = {
     name: "menu",
     size: 24,
     node: [
@@ -24112,11 +24142,11 @@
       ["path", { d: "M4 19h16", key: "1djgab" }]
     ]
   };
-  __iconData23.node;
-  var Menu = createLucideIcon(__iconData23);
+  __iconData22.node;
+  var Menu = createLucideIcon(__iconData22);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/palette.mjs
-  var __iconData24 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/palette.mjs
+  var __iconData23 = {
     name: "palette",
     size: 24,
     node: [
@@ -24133,11 +24163,11 @@
       ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }]
     ]
   };
-  __iconData24.node;
-  var Palette = createLucideIcon(__iconData24);
+  __iconData23.node;
+  var Palette = createLucideIcon(__iconData23);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
-  var __iconData25 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
+  var __iconData24 = {
     name: "rotate-ccw",
     size: 24,
     node: [
@@ -24145,11 +24175,11 @@
       ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
     ]
   };
-  __iconData25.node;
-  var RotateCcw = createLucideIcon(__iconData25);
+  __iconData24.node;
+  var RotateCcw = createLucideIcon(__iconData24);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/search.mjs
-  var __iconData26 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/search.mjs
+  var __iconData25 = {
     name: "search",
     size: 24,
     node: [
@@ -24157,11 +24187,11 @@
       ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
     ]
   };
-  __iconData26.node;
-  var Search = createLucideIcon(__iconData26);
+  __iconData25.node;
+  var Search = createLucideIcon(__iconData25);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/send.mjs
-  var __iconData27 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/send.mjs
+  var __iconData26 = {
     name: "send",
     size: 24,
     node: [
@@ -24175,11 +24205,11 @@
       ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
     ]
   };
-  __iconData27.node;
-  var Send = createLucideIcon(__iconData27);
+  __iconData26.node;
+  var Send = createLucideIcon(__iconData26);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
-  var __iconData28 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
+  var __iconData27 = {
     name: "sparkles",
     size: 24,
     node: [
@@ -24196,11 +24226,11 @@
     ],
     aliases: ["stars"]
   };
-  __iconData28.node;
-  var Sparkles = createLucideIcon(__iconData28);
+  __iconData27.node;
+  var Sparkles = createLucideIcon(__iconData27);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/terminal.mjs
-  var __iconData29 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/terminal.mjs
+  var __iconData28 = {
     name: "terminal",
     size: 24,
     node: [
@@ -24208,11 +24238,11 @@
       ["path", { d: "m4 17 6-6-6-6", key: "1yngyt" }]
     ]
   };
-  __iconData29.node;
-  var Terminal = createLucideIcon(__iconData29);
+  __iconData28.node;
+  var Terminal = createLucideIcon(__iconData28);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/user.mjs
-  var __iconData30 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/user.mjs
+  var __iconData29 = {
     name: "user",
     size: 24,
     node: [
@@ -24220,11 +24250,11 @@
       ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
     ]
   };
-  __iconData30.node;
-  var User = createLucideIcon(__iconData30);
+  __iconData29.node;
+  var User = createLucideIcon(__iconData29);
 
-  // week13/node_modules/lucide-react/dist/esm/icons/x.mjs
-  var __iconData31 = {
+  // week13/week13 mon/node_modules/lucide-react/dist/esm/icons/x.mjs
+  var __iconData30 = {
     name: "x",
     size: 24,
     node: [
@@ -24232,10 +24262,10 @@
       ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
     ]
   };
-  __iconData31.node;
-  var X = createLucideIcon(__iconData31);
+  __iconData30.node;
+  var X = createLucideIcon(__iconData30);
 
-  // week13/src/RebuildPortfolio.jsx
+  // week13/week13 mon/src/App.jsx
   var STUDIO_PORTRAIT_SRC = "painting.jpg";
   var studentProfile = {
     name: "Sabhyata Chhetri",
@@ -25140,6 +25170,11 @@ const tag = searchParams.get('tag') || 'All';
       }
     );
   }
+  var FRAME_OPTIONS = [
+    { id: "gallery", label: "Gallery Mat" },
+    { id: "arch", label: "Arch Window" },
+    { id: "polaroid", label: "Polaroid" }
+  ];
   function StudioPortraitCard({ compact = false }) {
     const {
       photoSrc,
@@ -25150,41 +25185,29 @@ const tag = searchParams.get('tag') || 'All';
       isCustomPhoto
     } = (0, import_react4.useContext)(PhotoContext);
     const fileInputRef = (0, import_react4.useRef)(null);
-    const frameWrapperClasses = {
-      gallery: "rounded-3xl p-3 bg-white border border-stone-200/90 shadow-[0_20px_50px_rgba(28,25,23,0.08)]",
-      arch: "rounded-t-[160px] rounded-b-3xl p-3 bg-gradient-to-b from-amber-50 to-white border-2 border-amber-300/80 shadow-[0_20px_50px_rgba(217,119,6,0.12)]",
-      polaroid: "rounded-2xl p-3.5 pb-7 bg-white border border-stone-200 shadow-[0_22px_55px_rgba(28,25,23,0.11)] -rotate-1 hover:rotate-0 transition-transform duration-300"
-    };
-    const innerImageClasses = {
-      gallery: "rounded-2xl",
-      arch: "rounded-t-[148px] rounded-b-2xl",
-      polaroid: "rounded-lg"
-    };
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "w-full max-w-md mx-auto" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: frameWrapperClasses[frameStyle] || frameWrapperClasses.gallery }, /* @__PURE__ */ import_react4.default.createElement(
+    const frame = FRAME_OPTIONS.some((option) => option.id === frameStyle) ? frameStyle : "gallery";
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "w-full max-w-md mx-auto" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: `photo-frame photo-frame--${frame}` }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "tape tape--left", "aria-hidden": "true" }), /* @__PURE__ */ import_react4.default.createElement("span", { className: "tape tape--right", "aria-hidden": "true" }), /* @__PURE__ */ import_react4.default.createElement(
       "div",
       {
-        className: `relative overflow-hidden bg-amber-50/70 ${compact ? "aspect-[4/4.3]" : "aspect-[4/4.8]"} ${innerImageClasses[frameStyle] || innerImageClasses.gallery}`
+        className: `photo-frame-window relative overflow-hidden bg-ink-100 ${compact ? "aspect-square" : "aspect-[5/6]"}`
       },
       /* @__PURE__ */ import_react4.default.createElement(
         StudioImage,
         {
           src: photoSrc,
           alt: "Sabhyata Chhetri painting a cerulean sky on an easel in a sunlit art studio",
-          className: "h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
+          className: "h-full w-full object-cover object-center"
         }
       ),
-      /* @__PURE__ */ import_react4.default.createElement("div", { className: "absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-2xl bg-white/92 backdrop-blur-md px-3.5 py-2.5 border border-stone-200/80 shadow-sm" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold text-stone-900 tracking-tight" }, studentProfile.name), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-[11px] text-stone-500 flex items-center gap-1" }, /* @__PURE__ */ import_react4.default.createElement(Palette, { className: "w-3 h-3 text-amber-600" }), "Seongnam Studio \xB7 Canvas & Code")), /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-flex items-center gap-1 rounded-full bg-amber-100/90 px-2.5 py-1 text-[11px] font-medium text-amber-900 border border-amber-200" }, "ID ", studentProfile.studentId))
-    ), /* @__PURE__ */ import_react4.default.createElement("div", { className: "mt-3 pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 px-1" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-1", role: "group", "aria-label": "Portrait frame style" }, [
-      { id: "gallery", label: "Gallery Mat" },
-      { id: "arch", label: "Arch Window" },
-      { id: "polaroid", label: "Polaroid" }
-    ].map((item) => /* @__PURE__ */ import_react4.default.createElement(
+      /* @__PURE__ */ import_react4.default.createElement("div", { className: "photo-label absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2.5" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold text-ink-900" }, studentProfile.name), /* @__PURE__ */ import_react4.default.createElement("p", { className: "flex items-center gap-1 text-2xs text-ink-600" }, /* @__PURE__ */ import_react4.default.createElement(Palette, { className: "w-3 h-3 text-coral-600" }), "Seongnam Studio \xB7 Canvas & Code")), /* @__PURE__ */ import_react4.default.createElement("span", { className: "photo-label-id shrink-0 px-2 py-0.5 font-mono text-2xs font-semibold text-coral-800" }, "ID ", studentProfile.studentId))
+    ), /* @__PURE__ */ import_react4.default.createElement("div", { className: "photo-controls mt-3 pt-3 flex flex-wrap items-center justify-between gap-2" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-1", role: "group", "aria-label": "Portrait frame style" }, FRAME_OPTIONS.map((item) => /* @__PURE__ */ import_react4.default.createElement(
       "button",
       {
         key: item.id,
         type: "button",
         onClick: () => setFrameStyle(item.id),
-        className: `px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${frameStyle === item.id ? "bg-stone-900 text-amber-50" : "bg-stone-100 text-stone-600 hover:bg-stone-200/80"}`
+        "aria-pressed": frame === item.id,
+        className: `photo-chip px-2.5 py-1 text-2xs font-semibold ${frame === item.id ? "bg-ink-900 text-paper" : "bg-ink-100 text-ink-700 hover:bg-ink-200"}`
       },
       item.label
     ))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react4.default.createElement(
@@ -25204,7 +25227,7 @@ const tag = searchParams.get('tag') || 'All';
       {
         type: "button",
         onClick: () => fileInputRef.current?.click(),
-        className: "inline-flex items-center gap-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-2.5 py-1 text-[11px] font-medium transition-colors",
+        className: "photo-chip inline-flex items-center gap-1 border border-sea-200 bg-sea-50 px-2.5 py-1 text-2xs font-semibold text-sea-800 hover:bg-sea-100",
         title: "Preview another portrait photo"
       },
       /* @__PURE__ */ import_react4.default.createElement(Camera, { className: "w-3 h-3" }),
@@ -25214,41 +25237,46 @@ const tag = searchParams.get('tag') || 'All';
       {
         type: "button",
         onClick: resetToStudioPhoto,
-        className: "inline-flex items-center gap-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1 text-[11px] font-medium transition-colors",
+        className: "photo-chip inline-flex items-center gap-1 border border-coral-200 bg-coral-50 px-2.5 py-1 text-2xs font-semibold text-coral-800 hover:bg-coral-100",
         title: "Restore studio painting portrait"
       },
       /* @__PURE__ */ import_react4.default.createElement(RotateCcw, { className: "w-3 h-3" }),
       "Reset"
     )))));
   }
+  var NAV_ITEMS = [
+    { to: "/", label: "Home", end: true, icon: House, section: "home" },
+    { to: "/about", label: "About", icon: User, section: "about" },
+    { to: "/projects", label: "Projects", icon: FolderGit2, section: "projects" },
+    { to: "/tasks", label: "Tasks 1\u20135 Hub", icon: ListChecks, section: "tasks" },
+    { to: "/study", label: "Study & Quiz", icon: BookOpen, section: "study" },
+    { to: "/contact", label: "Contact", icon: Mail, section: "contact" }
+  ];
+  function sectionForPath(pathname) {
+    if (pathname === "/") return "home";
+    const match = NAV_ITEMS.find((item) => item.to !== "/" && (pathname === item.to || pathname.startsWith(`${item.to}/`)));
+    return match ? match.section : "lost";
+  }
   function Layout({ children, onOpenCheatSheet }) {
     const { pathname } = useLocation();
     const { photoSrc } = (0, import_react4.useContext)(PhotoContext);
     const [mobileMenuOpen, setMobileMenuOpen] = (0, import_react4.useState)(false);
-    const navItems = [
-      { to: "/", label: "Home", end: true, icon: House },
-      { to: "/about", label: "About", icon: User },
-      { to: "/projects", label: "Projects", icon: FolderGit2 },
-      { to: "/tasks", label: "Tasks 1\u20135 Hub", icon: ListChecks },
-      { to: "/study", label: "Study & Quiz", icon: BookOpen },
-      { to: "/contact", label: "Contact", icon: Mail }
-    ];
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "min-h-screen flex flex-col bg-[#fbf9f4] text-stone-900 selection:bg-amber-200 selection:text-stone-900" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "bg-gradient-to-r from-amber-100/90 via-[#fef6e4] to-sky-100/90 border-b border-amber-200/70 px-4 py-2 text-xs text-stone-700" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-flex items-center gap-1 rounded-full bg-amber-600 text-white px-2.5 py-0.5 text-[11px] font-semibold tracking-wide" }, /* @__PURE__ */ import_react4.default.createElement(Sparkles, { className: "w-3 h-3" }), "W13.2 SPA"), /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-medium text-stone-800" }, studentProfile.course, " \xB7 Sunlit Studio Portfolio")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] bg-white/80 px-2.5 py-0.5 rounded-full border border-stone-200/80 text-stone-600" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" }), "route: ", pathname), /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "journal min-h-screen flex flex-col text-ink-900", "data-section": sectionForPath(pathname) }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "journal-strap px-4 py-2 text-xs" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-2" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "strap-tag inline-flex items-center gap-1 px-2.5 py-0.5 text-2xs font-bold tracking-wide" }, /* @__PURE__ */ import_react4.default.createElement(Sparkles, { className: "w-3 h-3" }), "W13.2 SPA"), /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-medium" }, studentProfile.course, " \xB7 Sunlit Studio Portfolio")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "strap-route hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 font-mono text-2xs" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "strap-route-dot w-1.5 h-1.5 rounded-full", "aria-hidden": "true" }), "route: ", pathname), /* @__PURE__ */ import_react4.default.createElement(
       "button",
       {
         type: "button",
         onClick: onOpenCheatSheet,
-        className: "inline-flex items-center gap-1 font-semibold text-sky-800 hover:text-sky-950 underline decoration-sky-400 underline-offset-2"
+        className: "strap-notes inline-flex items-center gap-1 font-semibold underline underline-offset-4"
       },
       "Router v6 Notes"
-    )))), /* @__PURE__ */ import_react4.default.createElement("header", { className: "sticky top-0 z-40 bg-[#fbf9f4]/90 backdrop-blur-md border-b border-stone-200/80" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4" }, /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/", className: "flex items-center gap-3 group" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "w-10 h-10 rounded-full overflow-hidden border-2 border-amber-400 shadow-sm bg-amber-100 shrink-0 group-hover:scale-105 transition-transform" }, /* @__PURE__ */ import_react4.default.createElement(
+    )))), /* @__PURE__ */ import_react4.default.createElement("header", { className: "journal-cover sticky top-0 z-40" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 pt-3 flex items-end justify-between gap-4" }, /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/", className: "journal-brand flex items-center gap-3 pb-3" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "journal-avatar w-11 h-11 shrink-0 overflow-hidden rounded-full bg-ink-100" }, /* @__PURE__ */ import_react4.default.createElement(
       StudioImage,
       {
         src: photoSrc,
         alt: "Sabhyata Chhetri",
         className: "w-full h-full object-cover"
       }
-    )), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-serif text-lg font-bold tracking-tight text-stone-900" }, studentProfile.name)), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-[11px] text-stone-500 leading-none" }, "Gachon CS \xB7 Frontend & React SPA"))), /* @__PURE__ */ import_react4.default.createElement("nav", { className: "hidden md:flex items-center gap-1.5", "aria-label": "Primary Navigation" }, navItems.map((item) => {
+    )), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "block font-display text-2xl font-bold leading-none text-ink-900" }, studentProfile.name), /* @__PURE__ */ import_react4.default.createElement("p", { className: "mt-1 text-2xs leading-none text-ink-700" }, "Gachon CS \xB7 Frontend & React SPA"))), /* @__PURE__ */ import_react4.default.createElement("nav", { className: "hidden lg:flex items-end gap-1", "aria-label": "Primary Navigation" }, NAV_ITEMS.map((item) => {
       const Icon2 = item.icon;
       return /* @__PURE__ */ import_react4.default.createElement(
         NavLink,
@@ -25256,7 +25284,7 @@ const tag = searchParams.get('tag') || 'All';
           key: item.to,
           to: item.to,
           end: item.end,
-          className: ({ isActive }) => `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium transition-all ${isActive ? "bg-stone-900 text-amber-50 shadow-sm" : "text-stone-600 hover:text-stone-900 hover:bg-amber-100/60"}`
+          className: `divider-tab divider-tab--${item.section} inline-flex items-center gap-1.5 px-3.5 text-sm font-semibold`
         },
         /* @__PURE__ */ import_react4.default.createElement(Icon2, { className: "w-4 h-4" }),
         item.label
@@ -25266,12 +25294,12 @@ const tag = searchParams.get('tag') || 'All';
       {
         type: "button",
         onClick: () => setMobileMenuOpen((prev) => !prev),
-        className: "md:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
+        className: "journal-menu-button lg:hidden mb-3 inline-flex items-center justify-center p-2.5 text-ink-900",
         "aria-label": mobileMenuOpen ? "Close menu" : "Open menu",
         "aria-expanded": mobileMenuOpen
       },
       mobileMenuOpen ? /* @__PURE__ */ import_react4.default.createElement(X, { className: "w-5 h-5" }) : /* @__PURE__ */ import_react4.default.createElement(Menu, { className: "w-5 h-5" })
-    )), mobileMenuOpen && /* @__PURE__ */ import_react4.default.createElement("div", { className: "md:hidden border-t border-stone-200 bg-white px-4 py-3 space-y-1.5 shadow-lg" }, navItems.map((item) => {
+    )), mobileMenuOpen && /* @__PURE__ */ import_react4.default.createElement("nav", { className: "journal-drawer lg:hidden px-4 py-3", "aria-label": "Primary Navigation" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2" }, NAV_ITEMS.map((item) => {
       const Icon2 = item.icon;
       return /* @__PURE__ */ import_react4.default.createElement(
         NavLink,
@@ -25280,18 +25308,18 @@ const tag = searchParams.get('tag') || 'All';
           to: item.to,
           end: item.end,
           onClick: () => setMobileMenuOpen(false),
-          className: ({ isActive }) => `flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-medium ${isActive ? "bg-stone-900 text-amber-50" : "text-stone-700 hover:bg-amber-50"}`
+          className: `drawer-tab divider-tab--${item.section} flex items-center gap-2.5 px-4 py-3 text-sm font-semibold`
         },
         /* @__PURE__ */ import_react4.default.createElement(Icon2, { className: "w-4 h-4" }),
         item.label
       );
-    }))), /* @__PURE__ */ import_react4.default.createElement("main", { className: "flex-1" }, children), /* @__PURE__ */ import_react4.default.createElement("footer", { className: "border-t border-stone-200/90 bg-white mt-16" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-serif text-base font-bold text-stone-900" }, studentProfile.name, " \xB7 Sunlit Studio & Code Gallery"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-500 mt-1" }, studentProfile.university, " \xB7 Student ID ", studentProfile.studentId, " \xB7", " ", studentProfile.course)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-4 text-xs font-medium" }, /* @__PURE__ */ import_react4.default.createElement(
+    })))), /* @__PURE__ */ import_react4.default.createElement("main", { className: "journal-page flex-1" }, children), /* @__PURE__ */ import_react4.default.createElement("footer", { className: "journal-back" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-display text-2xl font-bold text-ink-900" }, studentProfile.name, " \xB7 Sunlit Studio & Code Gallery"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "mt-1 text-xs text-ink-800" }, studentProfile.university, " \xB7 Student ID ", studentProfile.studentId, " \xB7", " ", studentProfile.course)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-4 text-xs font-semibold" }, /* @__PURE__ */ import_react4.default.createElement(
       "a",
       {
         href: studentProfile.liveGardenUrl,
         target: "_blank",
         rel: "noreferrer",
-        className: "inline-flex items-center gap-1.5 text-stone-600 hover:text-amber-700 transition-colors"
+        className: "journal-back-link inline-flex items-center gap-1.5 px-3 py-2 text-ink-900"
       },
       "Semester Garden Archive",
       /* @__PURE__ */ import_react4.default.createElement(ExternalLink, { className: "w-3.5 h-3.5" })
@@ -25301,62 +25329,45 @@ const tag = searchParams.get('tag') || 'All';
         href: studentProfile.githubUrl,
         target: "_blank",
         rel: "noreferrer",
-        className: "inline-flex items-center gap-1.5 text-stone-600 hover:text-sky-700 transition-colors"
+        className: "journal-back-link inline-flex items-center gap-1.5 px-3 py-2 text-ink-900"
       },
       /* @__PURE__ */ import_react4.default.createElement(GitFork, { className: "w-3.5 h-3.5" }),
       "GitHub Profile"
     )))));
   }
+  var CATEGORY_TONE = {
+    "React & SPA": "sea",
+    "APIs & Data": "sky",
+    "Web Design": "coral",
+    "JS & Games": "sun"
+  };
   function ProjectCard({ project }) {
-    return /* @__PURE__ */ import_react4.default.createElement("article", { className: "group flex flex-col justify-between rounded-3xl bg-white border border-stone-200/90 p-6 shadow-sm hover:shadow-[0_18px_40px_rgba(28,25,23,0.07)] hover:-translate-y-0.5 transition-all duration-300" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center justify-between gap-2 mb-4" }, /* @__PURE__ */ import_react4.default.createElement(
-      "span",
-      {
-        className: "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold",
-        style: {
-          backgroundColor: `${project.accent}14`,
-          color: project.accent
-        }
-      },
-      /* @__PURE__ */ import_react4.default.createElement(
-        "span",
-        {
-          className: "w-2 h-2 rounded-full",
-          style: { backgroundColor: project.accent }
-        }
-      ),
-      project.week,
-      " \xB7 ",
-      project.category
-    ), project.featured && /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-flex items-center gap-1 rounded-full bg-amber-100 text-amber-900 px-2.5 py-0.5 text-[11px] font-semibold" }, /* @__PURE__ */ import_react4.default.createElement(Sparkles, { className: "w-3 h-3 text-amber-600" }), "Featured")), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-xl font-bold text-stone-900 group-hover:text-sky-800 transition-colors" }, /* @__PURE__ */ import_react4.default.createElement(Link, { to: `/projects/${project.id}` }, project.title)), /* @__PURE__ */ import_react4.default.createElement("p", { className: "mt-2.5 text-sm text-stone-600 leading-relaxed" }, project.summary), /* @__PURE__ */ import_react4.default.createElement("div", { className: "mt-4 flex flex-wrap gap-1.5" }, project.techStack.map((tech) => /* @__PURE__ */ import_react4.default.createElement(
-      "span",
-      {
-        key: tech,
-        className: "rounded-lg bg-stone-100 text-stone-700 px-2.5 py-1 text-xs font-medium"
-      },
-      tech
-    )))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-3" }, /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react4.default.createElement("article", { className: `ticket ticket--${CATEGORY_TONE[project.category] || "sea"} group flex flex-col` }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "ticket-head flex items-center justify-between gap-2 px-5 py-2.5" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-flex items-center gap-1.5 text-xs font-bold" }, /* @__PURE__ */ import_react4.default.createElement(AccentDot, { color: project.accent }), project.week, " \xB7 ", project.category), project.featured && /* @__PURE__ */ import_react4.default.createElement("span", { className: "ticket-featured inline-flex items-center gap-1 px-2 py-0.5 text-2xs font-bold" }, /* @__PURE__ */ import_react4.default.createElement(Sparkles, { className: "w-3 h-3" }), "Featured")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex-1 px-5 pt-4 pb-5" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold leading-tight text-ink-900" }, /* @__PURE__ */ import_react4.default.createElement(Link, { to: `/projects/${project.id}`, className: "ticket-title-link" }, project.title)), /* @__PURE__ */ import_react4.default.createElement("p", { className: "mt-2 text-sm leading-relaxed text-ink-600" }, project.summary), /* @__PURE__ */ import_react4.default.createElement("div", { className: "mt-4 flex flex-wrap gap-1.5" }, project.techStack.map((tech) => /* @__PURE__ */ import_react4.default.createElement("span", { key: tech, className: "tag-chip px-2 py-0.5 text-xs font-medium text-ink-700" }, tech)))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "ticket-stub flex items-center justify-between gap-3 px-5 py-3" }, /* @__PURE__ */ import_react4.default.createElement(
       Link,
       {
         to: `/projects/${project.id}`,
-        className: "inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900 hover:text-amber-700 transition-colors"
+        className: "inline-flex items-center gap-1.5 text-sm font-bold text-ink-900 hover:text-coral-700"
       },
       "View Case Study",
-      /* @__PURE__ */ import_react4.default.createElement(ArrowRight, { className: "w-4 h-4 transition-transform group-hover:translate-x-0.5" })
+      /* @__PURE__ */ import_react4.default.createElement(ArrowRight, { className: "w-4 h-4" })
     ), /* @__PURE__ */ import_react4.default.createElement(
       "a",
       {
         href: project.liveUrl,
         target: "_blank",
         rel: "noreferrer",
-        className: "inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:text-sky-900"
+        className: "inline-flex items-center gap-1 text-xs font-semibold text-sea-800 hover:text-sea-900 hover:underline"
       },
       "Live Demo",
       /* @__PURE__ */ import_react4.default.createElement(ExternalLink, { className: "w-3.5 h-3.5" })
     )));
   }
+  function AccentDot({ color }) {
+    return /* @__PURE__ */ import_react4.default.createElement("svg", { viewBox: "0 0 10 10", className: "w-2.5 h-2.5 shrink-0", "aria-hidden": "true" }, /* @__PURE__ */ import_react4.default.createElement("circle", { cx: "5", cy: "5", r: "4", fill: color, stroke: "currentColor", strokeWidth: "1" }));
+  }
   function HomePage() {
     const featuredProjects = projectsData.filter((project) => project.featured);
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-page max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 space-y-16" }, /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-hero", "aria-labelledby": "home-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-hero-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-eyebrow" }, /* @__PURE__ */ import_react4.default.createElement(Palette, { className: "w-4 h-4" }), " WEEK 13 \xB7 SUNLIT STUDIO"), /* @__PURE__ */ import_react4.default.createElement("h1", { id: "home-title" }, "Thoughtful work.", /* @__PURE__ */ import_react4.default.createElement("br", null), /* @__PURE__ */ import_react4.default.createElement("span", null, "Clear interfaces.")), /* @__PURE__ */ import_react4.default.createElement("p", null, "I'm ", /* @__PURE__ */ import_react4.default.createElement("strong", null, studentProfile.name), ", a Computer Science student at ", studentProfile.university, ". This studio brings together my web programming projects, React Router labs, and the ideas behind them."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-actions" }, /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/projects", className: "home-button home-button-primary" }, "Explore projects ", /* @__PURE__ */ import_react4.default.createElement(ArrowRight, { className: "w-4 h-4" })), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/study", className: "home-button home-button-secondary" }, /* @__PURE__ */ import_react4.default.createElement(BookOpen, { className: "w-4 h-4" }), " Study & quiz"), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/contact", className: "home-button home-button-text" }, /* @__PURE__ */ import_react4.default.createElement(Mail, { className: "w-4 h-4" }), " Contact")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-stats", "aria-label": "Portfolio at a glance" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, "13"), /* @__PURE__ */ import_react4.default.createElement("span", null, "weeks of work")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, projectsData.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "project studies")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, week13TasksHub.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "interactive labs")))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-hero-art" }, /* @__PURE__ */ import_react4.default.createElement(StudioPortraitCard, null))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-section", "aria-labelledby": "featured-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-section-kicker" }, "SELECTED WORK"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "featured-title" }, "Projects from the studio")), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/projects", className: "home-section-link" }, "View all ", projectsData.length, " projects ", /* @__PURE__ */ import_react4.default.createElement(ChevronRight, { className: "w-4 h-4" }))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-project-grid" }, featuredProjects.map((project) => /* @__PURE__ */ import_react4.default.createElement(ProjectCard, { key: project.id, project })))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-section", "aria-labelledby": "labs-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-section-kicker" }, "LEARN BY DOING"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "labs-title" }, "Interactive labs")), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/tasks", className: "home-section-link" }, "Open workbench ", /* @__PURE__ */ import_react4.default.createElement(ChevronRight, { className: "w-4 h-4" }))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-task-grid" }, week13TasksHub.map((task, index) => /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-page max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 space-y-16" }, /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-hero spread", "aria-labelledby": "home-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-hero-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-eyebrow" }, /* @__PURE__ */ import_react4.default.createElement(Palette, { className: "w-4 h-4" }), " WEEK 13 \xB7 SUNLIT STUDIO"), /* @__PURE__ */ import_react4.default.createElement("h1", { id: "home-title" }, "Thoughtful work.", /* @__PURE__ */ import_react4.default.createElement("br", null), /* @__PURE__ */ import_react4.default.createElement("span", null, "Clear interfaces.")), /* @__PURE__ */ import_react4.default.createElement("p", null, "I'm ", /* @__PURE__ */ import_react4.default.createElement("strong", null, studentProfile.name), ", a Computer Science student at ", studentProfile.university, ". This studio brings together my web programming projects, React Router labs, and the ideas behind them."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-actions" }, /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/projects", className: "home-button home-button-primary" }, "Explore projects ", /* @__PURE__ */ import_react4.default.createElement(ArrowRight, { className: "w-4 h-4" })), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/study", className: "home-button home-button-secondary" }, /* @__PURE__ */ import_react4.default.createElement(BookOpen, { className: "w-4 h-4" }), " Study & quiz"), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/contact", className: "home-button home-button-text" }, /* @__PURE__ */ import_react4.default.createElement(Mail, { className: "w-4 h-4" }), " Contact")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-stats", "aria-label": "Portfolio at a glance" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, "13"), /* @__PURE__ */ import_react4.default.createElement("span", null, "weeks of work")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, projectsData.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "project studies")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, week13TasksHub.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "interactive labs")))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-hero-art" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "postmark", "aria-hidden": "true" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "SEONGNAM"), /* @__PURE__ */ import_react4.default.createElement("strong", null, "W13"), /* @__PURE__ */ import_react4.default.createElement("span", null, "2026")), /* @__PURE__ */ import_react4.default.createElement(StudioPortraitCard, null), /* @__PURE__ */ import_react4.default.createElement("p", { className: "hand-caption" }, "me at the easel, Seongnam \u273F"))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-section", "aria-labelledby": "featured-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-section-kicker" }, "SELECTED WORK"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "featured-title" }, "Projects from the studio")), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/projects", className: "home-section-link" }, "View all ", projectsData.length, " projects ", /* @__PURE__ */ import_react4.default.createElement(ChevronRight, { className: "w-4 h-4" }))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-project-grid" }, featuredProjects.map((project) => /* @__PURE__ */ import_react4.default.createElement(ProjectCard, { key: project.id, project })))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-section", "aria-labelledby": "labs-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-section-kicker" }, "LEARN BY DOING"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "labs-title" }, "Interactive labs")), /* @__PURE__ */ import_react4.default.createElement(Link, { to: "/tasks", className: "home-section-link" }, "Open workbench ", /* @__PURE__ */ import_react4.default.createElement(ChevronRight, { className: "w-4 h-4" }))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-task-grid" }, week13TasksHub.map((task, index) => /* @__PURE__ */ import_react4.default.createElement(
       Link,
       {
         key: task.id,
@@ -25367,18 +25378,18 @@ const tag = searchParams.get('tag') || 'All';
       /* @__PURE__ */ import_react4.default.createElement("h3", null, task.title),
       /* @__PURE__ */ import_react4.default.createElement("p", null, task.summary),
       /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-card-link" }, task.ctaLabel, " ", /* @__PURE__ */ import_react4.default.createElement(ArrowRight, { className: "w-4 h-4" }))
-    )))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-journey", "aria-labelledby": "journey-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-section-kicker" }, "THE FULL COURSE"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "journey-title" }, "A 13-week progression"), /* @__PURE__ */ import_react4.default.createElement("p", null, "From the first HTML tags to a complete React Router application.")), /* @__PURE__ */ import_react4.default.createElement("a", { href: studentProfile.liveGardenUrl, target: "_blank", rel: "noreferrer", className: "home-section-link" }, "Open semester archive ", /* @__PURE__ */ import_react4.default.createElement(ExternalLink, { className: "w-3.5 h-3.5" }))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-journey-track" }, weeklyMilestones.map((step, index) => /* @__PURE__ */ import_react4.default.createElement("article", { key: step.weeks, className: "home-journey-stop" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-journey-number" }, String(index + 1).padStart(2, "0"), " ", /* @__PURE__ */ import_react4.default.createElement("i", null), " ", step.weeks), /* @__PURE__ */ import_react4.default.createElement("h3", null, step.title), /* @__PURE__ */ import_react4.default.createElement("p", null, step.detail))))));
+    )))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "home-journey", "aria-labelledby": "journey-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "home-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-section-kicker" }, "THE FULL COURSE"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "journey-title" }, "A 13-week progression"), /* @__PURE__ */ import_react4.default.createElement("p", null, "From the first HTML tags to a complete React Router application.")), /* @__PURE__ */ import_react4.default.createElement("a", { href: studentProfile.liveGardenUrl, target: "_blank", rel: "noreferrer", className: "home-section-link" }, "Open semester archive ", /* @__PURE__ */ import_react4.default.createElement(ExternalLink, { className: "w-3.5 h-3.5" }))), /* @__PURE__ */ import_react4.default.createElement("ol", { className: "home-journey-track" }, weeklyMilestones.map((step, index) => /* @__PURE__ */ import_react4.default.createElement("li", { key: step.weeks, className: "home-journey-stop" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "home-journey-number" }, String(index + 1).padStart(2, "0"), " ", /* @__PURE__ */ import_react4.default.createElement("i", null), " ", step.weeks), /* @__PURE__ */ import_react4.default.createElement("h3", null, step.title), /* @__PURE__ */ import_react4.default.createElement("p", null, step.detail))))));
   }
   function AboutPage() {
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-14" }, /* @__PURE__ */ import_react4.default.createElement("section", { className: "grid grid-cols-1 lg:grid-cols-12 gap-10 items-center" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-7 space-y-5" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "inline-flex items-center gap-2 rounded-full bg-sky-50 border border-sky-200 px-3.5 py-1 text-xs font-semibold text-sky-900" }, /* @__PURE__ */ import_react4.default.createElement(GraduationCap, { className: "w-3.5 h-3.5 text-sky-700" }), studentProfile.university, " \xB7 Student ID ", studentProfile.studentId), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "font-serif text-3xl sm:text-4xl font-bold text-stone-900 leading-tight" }, "Where Fine-Art Composition Meets Component Engineering"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-base text-stone-600 leading-relaxed" }, studentProfile.bio), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-stone-600 leading-relaxed" }, "Just like layering cerulean sky tones onto a studio canvas, building a modern web application starts with semantic structure, balanced visual rhythm, and clean unidirectional data flow in React."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-3 pt-2 text-xs text-stone-600" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-flex items-center gap-1.5 rounded-full bg-white border border-stone-200 px-3.5 py-2" }, /* @__PURE__ */ import_react4.default.createElement(MapPin, { className: "w-3.5 h-3.5 text-amber-600" }), studentProfile.location), /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-flex items-center gap-1.5 rounded-full bg-white border border-stone-200 px-3.5 py-2" }, /* @__PURE__ */ import_react4.default.createElement(CodeXml, { className: "w-3.5 h-3.5 text-sky-700" }), studentProfile.course))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-5" }, /* @__PURE__ */ import_react4.default.createElement(StudioPortraitCard, { compact: true }))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-5" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold uppercase tracking-widest text-amber-700" }, "Academic Foundation"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1" }, "Computer Science & Web Coursework")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-5" }, studentProfile.coursework.map((course) => /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-14" }, /* @__PURE__ */ import_react4.default.createElement("section", { className: "grid grid-cols-1 lg:grid-cols-12 gap-10 items-center" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-7 space-y-5" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "page-label" }, /* @__PURE__ */ import_react4.default.createElement(GraduationCap, { className: "w-3.5 h-3.5" }), studentProfile.university, " \xB7 Student ID ", studentProfile.studentId), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "page-title" }, "Where Fine-Art Composition Meets Component Engineering"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-base text-ink-600 leading-relaxed" }, studentProfile.bio), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-ink-600 leading-relaxed" }, "Just like layering cerulean sky tones onto a studio canvas, building a modern web application starts with semantic structure, balanced visual rhythm, and clean unidirectional data flow in React."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-3 pt-2 text-xs text-ink-600" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "paper-chip inline-flex items-center gap-1.5 px-3.5 py-2" }, /* @__PURE__ */ import_react4.default.createElement(MapPin, { className: "w-3.5 h-3.5 text-coral-600" }), studentProfile.location), /* @__PURE__ */ import_react4.default.createElement("span", { className: "paper-chip inline-flex items-center gap-1.5 px-3.5 py-2" }, /* @__PURE__ */ import_react4.default.createElement(CodeXml, { className: "w-3.5 h-3.5 text-sea-700" }), studentProfile.course))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-5" }, /* @__PURE__ */ import_react4.default.createElement(StudioPortraitCard, { compact: true }))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-5" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "section-kicker" }, "Academic Foundation"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "section-title mt-2" }, "Computer Science & Web Coursework")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-5" }, studentProfile.coursework.map((course) => /* @__PURE__ */ import_react4.default.createElement(
       "div",
       {
         key: course.code,
-        className: "rounded-3xl bg-white border border-stone-200/90 p-6 shadow-2xs space-y-2"
+        className: "visa-card p-6 space-y-2"
       },
-      /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-block font-mono text-xs font-bold text-sky-800 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-md" }, course.code),
-      /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-xl font-bold text-stone-900" }, course.title),
-      /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600 leading-relaxed" }, course.focus)
+      /* @__PURE__ */ import_react4.default.createElement("span", { className: "visa-stamp inline-block px-2.5 py-0.5 font-mono text-xs font-bold" }, course.code),
+      /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold text-ink-900" }, course.title),
+      /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-ink-600 leading-relaxed" }, course.focus)
     )))));
   }
   function ProjectsPage() {
@@ -25400,16 +25411,17 @@ const tag = searchParams.get('tag') || 'All';
         return matchesCategory && matchesSearch;
       });
     }, [selectedCategory, searchQuery]);
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-8" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold uppercase tracking-widest text-amber-700" }, "Externalized Data Module (`projectsData`) + `useSearchParams()`"), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1" }, "Projects & Semester Works"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-stone-600 mt-2 max-w-2xl" }, "Filters synchronize live with URL query parameters via", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded" }, "useSearchParams()"), ", and every card routes dynamically to", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded" }, "/projects/:id"), ".")), /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-semibold text-stone-500 bg-white border border-stone-200 px-3.5 py-2 rounded-full self-start md:self-auto" }, "Showing ", filteredProjects.length, " of ", projectsData.length, " projects")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-2xl bg-white border border-stone-200 p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-1.5" }, categories.map((cat) => /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-8" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "page-label" }, "Externalized Data Module (`projectsData`) + `useSearchParams()`"), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "page-title mt-3" }, "Projects & Semester Works"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-ink-600 mt-2 max-w-2xl" }, "Filters synchronize live with URL query parameters via", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded" }, "useSearchParams()"), ", and every card routes dynamically to", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded" }, "/projects/:id"), ".")), /* @__PURE__ */ import_react4.default.createElement("span", { className: "paper-chip self-start md:self-auto px-3.5 py-2 text-xs font-semibold text-ink-700" }, "Showing ", filteredProjects.length, " of ", projectsData.length, " projects")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "paper-card p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-1.5" }, categories.map((cat) => /* @__PURE__ */ import_react4.default.createElement(
       "button",
       {
         key: cat,
         type: "button",
         onClick: () => handleCategoryChange(cat),
-        className: `px-3.5 py-2 rounded-full text-xs font-semibold transition-colors ${selectedCategory === cat ? "bg-stone-900 text-amber-50" : "bg-stone-100 text-stone-600 hover:bg-amber-100/70 hover:text-stone-900"}`
+        "aria-pressed": selectedCategory === cat,
+        className: `filter-chip px-3.5 py-2 text-xs font-semibold ${selectedCategory === cat ? "bg-ink-900 text-paper" : "bg-ink-100 text-ink-700 hover:bg-coral-100 hover:text-ink-900"}`
       },
       cat
-    ))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "relative w-full md:w-72" }, /* @__PURE__ */ import_react4.default.createElement(Search, { className: "w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ import_react4.default.createElement(
+    ))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "relative w-full md:w-72" }, /* @__PURE__ */ import_react4.default.createElement(Search, { className: "w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ import_react4.default.createElement(
       "input",
       {
         type: "text",
@@ -25417,14 +25429,14 @@ const tag = searchParams.get('tag') || 'All';
         onChange: (e) => handleSearchChange(e.target.value),
         placeholder: "Search React, API, SeoulMate...",
         "aria-label": "Search projects",
-        className: "w-full pl-9 pr-4 py-2 rounded-full bg-[#fbf9f4] border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-sky-600"
+        className: "journal-field w-full pl-9 pr-4 py-2 text-sm text-ink-900 placeholder:text-ink-500"
       }
-    ))), filteredProjects.length === 0 ? /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-3xl bg-white border border-stone-200 p-12 text-center space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-serif text-xl font-bold text-stone-900" }, "No matching sprouts found"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600" }, "Try clearing your search keyword or switching back to \u201CAll\u201D categories."), /* @__PURE__ */ import_react4.default.createElement(
+    ))), filteredProjects.length === 0 ? /* @__PURE__ */ import_react4.default.createElement("div", { className: "paper-card p-12 text-center space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-display text-2xl font-bold text-ink-900" }, "No matching sprouts found"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-ink-600" }, "Try clearing your search keyword or switching back to \u201CAll\u201D categories."), /* @__PURE__ */ import_react4.default.createElement(
       "button",
       {
         type: "button",
         onClick: () => setSearchParams({ category: "All", q: "" }),
-        className: "inline-flex items-center gap-1.5 rounded-full bg-stone-900 text-white px-4 py-2 text-xs font-semibold"
+        className: "journal-button inline-flex items-center gap-1.5 bg-ink-900 text-paper px-4 py-2 text-xs font-semibold hover:bg-ink-800"
       },
       "Reset Filters"
     )) : /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" }, filteredProjects.map((project) => /* @__PURE__ */ import_react4.default.createElement(ProjectCard, { key: project.id, project }))));
@@ -25435,12 +25447,12 @@ const tag = searchParams.get('tag') || 'All';
     const currentIndex = projectsData.findIndex((p) => p.id === id);
     const project = currentIndex !== -1 ? projectsData[currentIndex] : null;
     if (!project) {
-      return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center space-y-5" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100 text-amber-800" }, /* @__PURE__ */ import_react4.default.createElement(CircleExclamationPoint, { className: "w-7 h-7" })), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "font-serif text-3xl font-bold text-stone-900" }, "Project Not Found"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-stone-600" }, "No project matched the route parameter", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono bg-stone-100 px-2 py-0.5 rounded text-stone-900" }, "/projects/", id), "."), /* @__PURE__ */ import_react4.default.createElement(
+      return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center space-y-5" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "lost-stamp mx-auto inline-flex items-center justify-center w-16 h-16 text-stamp-700" }, /* @__PURE__ */ import_react4.default.createElement(CircleExclamationPoint, { className: "w-7 h-7" })), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "page-title" }, "Project Not Found"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-ink-600" }, "No project matched the route parameter", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono bg-ink-100 px-2 py-0.5 rounded text-ink-900" }, "/projects/", id), "."), /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "button",
           onClick: () => navigate("/projects"),
-          className: "inline-flex items-center gap-2 rounded-full bg-stone-900 text-amber-50 px-5 py-3 text-sm font-semibold"
+          className: "journal-button inline-flex items-center gap-2 bg-ink-900 text-paper px-5 py-3 text-sm font-semibold hover:bg-ink-800"
         },
         /* @__PURE__ */ import_react4.default.createElement(ArrowLeft, { className: "w-4 h-4" }),
         "Back to All Projects"
@@ -25453,7 +25465,7 @@ const tag = searchParams.get('tag') || 'All';
       {
         type: "button",
         onClick: () => navigate(-1),
-        className: "inline-flex items-center gap-2 rounded-full bg-white border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-amber-50 transition-colors"
+        className: "paper-chip inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-ink-800 hover:bg-coral-50"
       },
       /* @__PURE__ */ import_react4.default.createElement(ArrowLeft, { className: "w-3.5 h-3.5" }),
       "navigate(-1) Back"
@@ -25461,36 +25473,23 @@ const tag = searchParams.get('tag') || 'All';
       Link,
       {
         to: "/projects",
-        className: "text-xs font-semibold text-sky-800 hover:underline"
+        className: "text-xs font-semibold text-sea-800 hover:underline"
       },
       "All Projects"
-    )), /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-xs text-stone-500 bg-white border border-stone-200 px-3 py-1 rounded-full" }, 'useParams().id = "', project.id, '"')), /* @__PURE__ */ import_react4.default.createElement("article", { className: "rounded-3xl bg-white border border-stone-200/90 p-6 sm:p-10 shadow-sm space-y-8" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-2" }, /* @__PURE__ */ import_react4.default.createElement(
-      "span",
-      {
-        className: "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold",
-        style: {
-          backgroundColor: `${project.accent}15`,
-          color: project.accent
-        }
-      },
-      /* @__PURE__ */ import_react4.default.createElement(Calendar, { className: "w-3.5 h-3.5" }),
-      project.week,
-      " \xB7 ",
-      project.category
-    )), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "font-serif text-3xl sm:text-4xl font-bold text-stone-900" }, project.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-base sm:text-lg text-stone-600 leading-relaxed" }, project.description)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-2xl bg-[#fbf9f4] border border-stone-200/80 p-6 space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-lg font-bold text-stone-900" }, "Engineering & Design Highlights"), /* @__PURE__ */ import_react4.default.createElement("ul", { className: "space-y-2.5" }, project.highlights.map((point) => /* @__PURE__ */ import_react4.default.createElement("li", { key: point, className: "flex items-start gap-2.5 text-sm text-stone-700" }, /* @__PURE__ */ import_react4.default.createElement(CircleCheck, { className: "w-4 h-4 text-emerald-600 shrink-0 mt-0.5" }), /* @__PURE__ */ import_react4.default.createElement("span", null, point))))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2.5" }, /* @__PURE__ */ import_react4.default.createElement("h2", { className: "text-xs font-semibold uppercase tracking-wider text-stone-400" }, "Technologies & Concepts Used"), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2" }, project.techStack.map((tech) => /* @__PURE__ */ import_react4.default.createElement(
+    )), /* @__PURE__ */ import_react4.default.createElement("span", { className: "paper-chip px-3 py-1 font-mono text-xs text-ink-700" }, 'useParams().id = "', project.id, '"')), /* @__PURE__ */ import_react4.default.createElement("article", { className: `ticket ticket--${CATEGORY_TONE[project.category] || "sea"} ticket--large` }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "ticket-head flex flex-wrap items-center justify-between gap-2 px-6 sm:px-10 py-3" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-flex items-center gap-1.5 text-xs font-bold" }, /* @__PURE__ */ import_react4.default.createElement(Calendar, { className: "w-3.5 h-3.5" }), project.week, " \xB7 ", project.category), /* @__PURE__ */ import_react4.default.createElement(AccentDot, { color: project.accent })), /* @__PURE__ */ import_react4.default.createElement("div", { className: "p-6 sm:p-10 space-y-8" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("h1", { className: "page-title" }, project.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-base sm:text-lg text-ink-600 leading-relaxed" }, project.description)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "note-card p-6 space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-display text-2xl font-bold text-ink-900" }, "Engineering & Design Highlights"), /* @__PURE__ */ import_react4.default.createElement("ul", { className: "space-y-2.5" }, project.highlights.map((point) => /* @__PURE__ */ import_react4.default.createElement("li", { key: point, className: "flex items-start gap-2.5 text-sm text-ink-700" }, /* @__PURE__ */ import_react4.default.createElement(CircleCheck, { className: "w-4 h-4 text-moss-600 shrink-0 mt-0.5" }), /* @__PURE__ */ import_react4.default.createElement("span", null, point))))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2.5" }, /* @__PURE__ */ import_react4.default.createElement("h2", { className: "text-xs font-semibold uppercase tracking-wider text-ink-600" }, "Technologies & Concepts Used"), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2" }, project.techStack.map((tech) => /* @__PURE__ */ import_react4.default.createElement(
       "span",
       {
         key: tech,
-        className: "rounded-xl bg-stone-100 text-stone-800 px-3 py-1.5 text-xs font-semibold"
+        className: "tag-chip px-3 py-1.5 text-xs font-semibold text-ink-800"
       },
       tech
-    )))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pt-4 border-t border-stone-100 flex flex-wrap items-center gap-3" }, /* @__PURE__ */ import_react4.default.createElement(
+    )))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "ticket-stub -mx-6 sm:-mx-10 -mb-6 sm:-mb-10 px-6 sm:px-10 py-5 flex flex-wrap items-center gap-3" }, /* @__PURE__ */ import_react4.default.createElement(
       "a",
       {
         href: project.liveUrl,
         target: "_blank",
         rel: "noreferrer",
-        className: "inline-flex items-center gap-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 px-5 py-3 text-sm font-semibold transition-colors"
+        className: "journal-button inline-flex items-center gap-2 bg-ink-900 hover:bg-ink-800 text-paper px-5 py-3 text-sm font-semibold"
       },
       "Open Live Deployment",
       /* @__PURE__ */ import_react4.default.createElement(ExternalLink, { className: "w-4 h-4" })
@@ -25500,36 +25499,36 @@ const tag = searchParams.get('tag') || 'All';
         href: project.repoUrl,
         target: "_blank",
         rel: "noreferrer",
-        className: "inline-flex items-center gap-2 rounded-full bg-white hover:bg-stone-50 text-stone-800 border border-stone-300 px-5 py-3 text-sm font-semibold transition-colors"
+        className: "journal-button inline-flex items-center gap-2 bg-paper hover:bg-ink-100 text-ink-900 border border-ink-900 px-5 py-3 text-sm font-semibold"
       },
       /* @__PURE__ */ import_react4.default.createElement(GitFork, { className: "w-4 h-4" }),
       "View GitHub Repository"
-    ))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react4.default.createElement(
+    )))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react4.default.createElement(
       Link,
       {
         to: `/projects/${prevProject.id}`,
-        className: "rounded-2xl bg-white border border-stone-200 p-4 hover:border-amber-400 transition-colors"
+        className: "paper-card paper-card--link p-4"
       },
-      /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-[11px] font-semibold uppercase tracking-wider text-stone-400" }, "\u2190 Previous Project"),
-      /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-serif text-base font-bold text-stone-900 mt-1" }, prevProject.title)
+      /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-2xs font-semibold uppercase tracking-wider text-ink-600" }, "\u2190 Previous Project"),
+      /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-display text-2xl font-bold text-ink-900 mt-1" }, prevProject.title)
     ), /* @__PURE__ */ import_react4.default.createElement(
       Link,
       {
         to: `/projects/${nextProject.id}`,
-        className: "rounded-2xl bg-white border border-stone-200 p-4 text-right hover:border-sky-400 transition-colors"
+        className: "paper-card paper-card--link p-4 text-right"
       },
-      /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-[11px] font-semibold uppercase tracking-wider text-stone-400" }, "Next Project \u2192"),
-      /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-serif text-base font-bold text-stone-900 mt-1" }, nextProject.title)
+      /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-2xs font-semibold uppercase tracking-wider text-ink-600" }, "Next Project \u2192"),
+      /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-display text-2xl font-bold text-ink-900 mt-1" }, nextProject.title)
     )));
   }
   function StudyAndQuizPage() {
-    const [selectedAnswers, setSelectedAnswers] = import_react4.useState({});
-    const [currentQuestionIndex, setCurrentQuestionIndex] = import_react4.useState(0);
-    const [submittedQuiz, setSubmittedQuiz] = import_react4.useState(false);
+    const [selectedAnswers, setSelectedAnswers] = (0, import_react4.useState)({});
+    const [currentQuestionIndex, setCurrentQuestionIndex] = (0, import_react4.useState)(0);
+    const [submittedQuiz, setSubmittedQuiz] = (0, import_react4.useState)(false);
     const totalQuestions = routerSprintQuiz.length;
     const currentQuestion = routerSprintQuiz[currentQuestionIndex];
     const answeredCount = Object.keys(selectedAnswers).length;
-    const score = import_react4.useMemo(
+    const score = (0, import_react4.useMemo)(
       () => routerSprintQuiz.reduce((total, question) => total + (selectedAnswers[question.id] === question.answerIndex ? 1 : 0), 0),
       [selectedAnswers]
     );
@@ -25542,7 +25541,7 @@ const tag = searchParams.get('tag') || 'All';
     };
     const resultTitle = accuracy >= 85 ? "Excellent work" : accuracy >= 65 ? "Strong progress" : "Keep practicing";
     const resultMessage = accuracy >= 85 ? "You have a solid grasp of these React Router patterns." : accuracy >= 65 ? "You are close. Review the explanations and try another round." : "Use the study cards below to revisit the key ideas, then try again.";
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-page max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 space-y-12" }, /* @__PURE__ */ import_react4.default.createElement("header", { className: "study-hero" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-hero-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-eyebrow" }, /* @__PURE__ */ import_react4.default.createElement(BookOpen, { className: "w-4 h-4" }), " WEEK 13 \xB7 ROUTER STUDY LAB"), /* @__PURE__ */ import_react4.default.createElement("h1", null, "Learn the route.", /* @__PURE__ */ import_react4.default.createElement("br", null), /* @__PURE__ */ import_react4.default.createElement("span", null, "Own the pattern.")), /* @__PURE__ */ import_react4.default.createElement("p", null, "A focused review of React Router, controlled forms, and the patterns behind this portfolio. Learn a concept, then check your understanding."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-metrics", "aria-label": "Study lab contents" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, routerStudyGuide.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "core patterns")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, totalQuestions), /* @__PURE__ */ import_react4.default.createElement("span", null, "sprint questions")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, lectureConceptQuizzes.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "quick checks")))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-hero-art", "aria-hidden": "true" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-orbit study-orbit-one" }), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-orbit study-orbit-two" }), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-hero-stamp" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "SPRINT"), /* @__PURE__ */ import_react4.default.createElement("strong", null, "13"), /* @__PURE__ */ import_react4.default.createElement("small", null, "REACT ROUTER")), /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-art-label" }, "practice / reflect / repeat"))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "study-guide-section", "aria-labelledby": "study-guide-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-kicker" }, "START WITH THE BASICS"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "study-guide-title" }, "Core patterns")), /* @__PURE__ */ import_react4.default.createElement("p", null, "Short notes and code examples to refresh the ideas before the sprint.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-guide-grid" }, routerStudyGuide.map((item, index) => /* @__PURE__ */ import_react4.default.createElement("article", { key: item.id, className: "study-guide-card" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-guide-card-head" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-card-number" }, String(index + 1).padStart(2, "0")), /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-guide-badge" }, item.badge)), /* @__PURE__ */ import_react4.default.createElement("h3", null, item.concept), /* @__PURE__ */ import_react4.default.createElement("p", null, item.summary), /* @__PURE__ */ import_react4.default.createElement("pre", null, /* @__PURE__ */ import_react4.default.createElement("code", null, item.snippet)))))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "sprint-section", "aria-labelledby": "sprint-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-section-heading sprint-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-kicker" }, "CHECK WHAT YOU KNOW"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "sprint-title" }, "The 12-question sprint")), /* @__PURE__ */ import_react4.default.createElement("p", null, "One question at a time. Your progress saves as you move through the quiz.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-panel" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "YOUR PROGRESS"), /* @__PURE__ */ import_react4.default.createElement("strong", null, answeredCount, " ", /* @__PURE__ */ import_react4.default.createElement("small", null, "/ ", totalQuestions, " answered"))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-track", role: "progressbar", "aria-label": "Quiz completion", "aria-valuemin": 0, "aria-valuemax": totalQuestions, "aria-valuenow": answeredCount }, /* @__PURE__ */ import_react4.default.createElement("span", { style: { width: `${progress}%` } })), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-meta" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "Question ", currentQuestionIndex + 1, " of ", totalQuestions), /* @__PURE__ */ import_react4.default.createElement("span", null, progress, "% complete"))), submittedQuiz && /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result", role: "status" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result-icon" }, /* @__PURE__ */ import_react4.default.createElement(Award, { className: "w-6 h-6" })), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "YOUR RESULT"), /* @__PURE__ */ import_react4.default.createElement("h3", null, resultTitle), /* @__PURE__ */ import_react4.default.createElement("p", null, resultMessage)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result-score" }, /* @__PURE__ */ import_react4.default.createElement("strong", null, score, /* @__PURE__ */ import_react4.default.createElement("small", null, "/", totalQuestions)), /* @__PURE__ */ import_react4.default.createElement("span", null, accuracy, "%"))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-layout" }, /* @__PURE__ */ import_react4.default.createElement("article", { className: "sprint-question-card", "aria-labelledby": `sprint-question-${currentQuestion.id}` }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-question-meta" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "QUESTION ", String(currentQuestionIndex + 1).padStart(2, "0")), /* @__PURE__ */ import_react4.default.createElement("span", null, currentQuestionIndex + 1, " / ", totalQuestions)), /* @__PURE__ */ import_react4.default.createElement("h3", { id: `sprint-question-${currentQuestion.id}` }, currentQuestion.question), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-options", role: "group", "aria-label": `Answers for question ${currentQuestionIndex + 1}` }, currentQuestion.options.map((option, optionIndex) => {
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-page max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 space-y-12" }, /* @__PURE__ */ import_react4.default.createElement("header", { className: "study-hero" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-hero-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-eyebrow" }, /* @__PURE__ */ import_react4.default.createElement(BookOpen, { className: "w-4 h-4" }), " WEEK 13 \xB7 ROUTER STUDY LAB"), /* @__PURE__ */ import_react4.default.createElement("h1", null, "Learn the route.", /* @__PURE__ */ import_react4.default.createElement("br", null), /* @__PURE__ */ import_react4.default.createElement("span", null, "Own the pattern.")), /* @__PURE__ */ import_react4.default.createElement("p", null, "A focused review of React Router, controlled forms, and the patterns behind this portfolio. Learn a concept, then check your understanding."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-metrics", "aria-label": "Study lab contents" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, routerStudyGuide.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "core patterns")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, totalQuestions), /* @__PURE__ */ import_react4.default.createElement("span", null, "sprint questions")), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, lectureConceptQuizzes.length), /* @__PURE__ */ import_react4.default.createElement("span", null, "quick checks")))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-hero-art", "aria-hidden": "true" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-orbit study-orbit-one" }), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-orbit study-orbit-two" }), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-hero-stamp" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "SPRINT"), /* @__PURE__ */ import_react4.default.createElement("strong", null, "13"), /* @__PURE__ */ import_react4.default.createElement("small", null, "REACT ROUTER")), /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-art-label" }, "practice / reflect / repeat"))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "study-guide-section", "aria-labelledby": "study-guide-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-section-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-kicker" }, "START WITH THE BASICS"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "study-guide-title" }, "Core patterns")), /* @__PURE__ */ import_react4.default.createElement("p", null, "Short notes and code examples to refresh the ideas before the sprint.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-guide-grid" }, routerStudyGuide.map((item, index) => /* @__PURE__ */ import_react4.default.createElement("article", { key: item.id, className: "study-guide-card" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-guide-card-head" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-card-number" }, String(index + 1).padStart(2, "0")), /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-guide-badge" }, item.badge)), /* @__PURE__ */ import_react4.default.createElement("h3", null, item.concept), /* @__PURE__ */ import_react4.default.createElement("p", null, item.summary), /* @__PURE__ */ import_react4.default.createElement("pre", null, /* @__PURE__ */ import_react4.default.createElement("code", null, item.snippet)))))), /* @__PURE__ */ import_react4.default.createElement("section", { className: "sprint-section", "aria-labelledby": "sprint-title" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "study-section-heading sprint-heading" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "study-kicker" }, "CHECK WHAT YOU KNOW"), /* @__PURE__ */ import_react4.default.createElement("h2", { id: "sprint-title" }, "The 12-question sprint")), /* @__PURE__ */ import_react4.default.createElement("p", null, "One question at a time. Your progress saves as you move through the quiz.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-panel" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "YOUR PROGRESS"), /* @__PURE__ */ import_react4.default.createElement("strong", null, answeredCount, " ", /* @__PURE__ */ import_react4.default.createElement("small", null, "/ ", totalQuestions, " answered"))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-track", role: "progressbar", "aria-label": "Quiz completion", "aria-valuemin": 0, "aria-valuemax": totalQuestions, "aria-valuenow": answeredCount }, /* @__PURE__ */ import_react4.default.createElement("svg", { viewBox: "0 0 100 10", preserveAspectRatio: "none", "aria-hidden": "true" }, /* @__PURE__ */ import_react4.default.createElement("rect", { width: progress, height: "10" }))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-progress-meta" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "Question ", currentQuestionIndex + 1, " of ", totalQuestions), /* @__PURE__ */ import_react4.default.createElement("span", null, progress, "% complete"))), submittedQuiz && /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result", role: "status" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result-icon" }, /* @__PURE__ */ import_react4.default.createElement(Award, { className: "w-6 h-6" })), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result-copy" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "YOUR RESULT"), /* @__PURE__ */ import_react4.default.createElement("h3", null, resultTitle), /* @__PURE__ */ import_react4.default.createElement("p", null, resultMessage)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-result-score" }, /* @__PURE__ */ import_react4.default.createElement("strong", null, score, /* @__PURE__ */ import_react4.default.createElement("small", null, "/", totalQuestions)), /* @__PURE__ */ import_react4.default.createElement("span", null, accuracy, "%"))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-layout" }, /* @__PURE__ */ import_react4.default.createElement("article", { className: "sprint-question-card", "aria-labelledby": `sprint-question-${currentQuestion.id}` }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-question-meta" }, /* @__PURE__ */ import_react4.default.createElement("span", null, "QUESTION ", String(currentQuestionIndex + 1).padStart(2, "0")), /* @__PURE__ */ import_react4.default.createElement("span", null, currentQuestionIndex + 1, " / ", totalQuestions)), /* @__PURE__ */ import_react4.default.createElement("h3", { id: `sprint-question-${currentQuestion.id}` }, currentQuestion.question), /* @__PURE__ */ import_react4.default.createElement("div", { className: "sprint-options", role: "group", "aria-label": `Answers for question ${currentQuestionIndex + 1}` }, currentQuestion.options.map((option, optionIndex) => {
       const isSelected = selectedAnswers[currentQuestion.id] === optionIndex;
       const isCorrect = currentQuestion.answerIndex === optionIndex;
       const stateClass = submittedQuiz ? isCorrect ? "is-correct" : isSelected ? "is-wrong" : "" : isSelected ? "is-selected" : "";
@@ -25625,14 +25624,14 @@ const tag = searchParams.get('tag') || 'All';
       console.log("[Sabhyata Portfolio \xB7 Controlled Contact Submission]", payload);
       setSubmittedPayload(payload);
     };
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-8" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("div", { className: "inline-flex items-center gap-2 rounded-full bg-sky-50 border border-sky-200 px-3.5 py-1 text-xs font-semibold text-sky-900" }, /* @__PURE__ */ import_react4.default.createElement(Terminal, { className: "w-3.5 h-3.5 text-sky-700" }), "Week 13 Monday \xB7 React-Controlled Form & Console Logger"), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-3" }, "Get in Touch with ", studentProfile.name), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-stone-600 mt-2 max-w-2xl" }, "Every field below is bound to React state (", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded" }, "value"), " +", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded" }, "onChange"), "). Submitting validates inputs, prevents full-page reload, and logs the payload via", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded" }, "console.log()"), ".")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" }, /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-8" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("div", { className: "page-label" }, /* @__PURE__ */ import_react4.default.createElement(Terminal, { className: "w-3.5 h-3.5" }), "Week 13 Monday \xB7 React-Controlled Form & Console Logger"), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "page-title mt-3" }, "Get in Touch with ", studentProfile.name), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-ink-600 mt-2 max-w-2xl" }, "Every field below is bound to React state (", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded" }, "value"), " +", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded" }, "onChange"), "). Submitting validates inputs, prevents full-page reload, and logs the payload via", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded" }, "console.log()"), ".")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" }, /* @__PURE__ */ import_react4.default.createElement(
       "form",
       {
         onSubmit: handleSubmit,
         noValidate: true,
-        className: "lg:col-span-7 rounded-3xl bg-white border border-stone-200 p-6 sm:p-8 shadow-sm space-y-5"
+        className: "postcard lg:col-span-7 p-6 sm:p-8 space-y-5"
       },
-      /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("label", { htmlFor: "contact-name", className: "block text-xs font-semibold text-stone-700 mb-1.5" }, "Your Name *"), /* @__PURE__ */ import_react4.default.createElement(
+      /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("label", { htmlFor: "contact-name", className: "block text-xs font-semibold text-ink-700 mb-1.5" }, "Your Name *"), /* @__PURE__ */ import_react4.default.createElement(
         "input",
         {
           id: "contact-name",
@@ -25641,9 +25640,9 @@ const tag = searchParams.get('tag') || 'All';
           value: formData.name,
           onChange: handleChange,
           placeholder: "e.g., Sabhyata Chhetri",
-          className: "w-full rounded-xl bg-[#fbf9f4] border border-stone-200 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-sky-600"
+          className: "w-full journal-field px-3.5 py-2.5 text-sm text-ink-900"
         }
-      ), errors.name && /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-rose-600 mt-1" }, errors.name)), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("label", { htmlFor: "contact-email", className: "block text-xs font-semibold text-stone-700 mb-1.5" }, "Email Address *"), /* @__PURE__ */ import_react4.default.createElement(
+      ), errors.name && /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold text-stamp-700 mt-1" }, errors.name)), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("label", { htmlFor: "contact-email", className: "block text-xs font-semibold text-ink-700 mb-1.5" }, "Email Address *"), /* @__PURE__ */ import_react4.default.createElement(
         "input",
         {
           id: "contact-email",
@@ -25652,10 +25651,10 @@ const tag = searchParams.get('tag') || 'All';
           value: formData.email,
           onChange: handleChange,
           placeholder: "you@gachon.ac.kr",
-          className: "w-full rounded-xl bg-[#fbf9f4] border border-stone-200 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-sky-600"
+          className: "w-full journal-field px-3.5 py-2.5 text-sm text-ink-900"
         }
-      ), errors.email && /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-rose-600 mt-1" }, errors.email))),
-      /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("label", { htmlFor: "contact-sid", className: "block text-xs font-semibold text-stone-700 mb-1.5" }, "Student ID (Optional)"), /* @__PURE__ */ import_react4.default.createElement(
+      ), errors.email && /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold text-stamp-700 mt-1" }, errors.email))),
+      /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("label", { htmlFor: "contact-sid", className: "block text-xs font-semibold text-ink-700 mb-1.5" }, "Student ID (Optional)"), /* @__PURE__ */ import_react4.default.createElement(
         "input",
         {
           id: "contact-sid",
@@ -25664,22 +25663,22 @@ const tag = searchParams.get('tag') || 'All';
           value: formData.studentId,
           onChange: handleChange,
           placeholder: "202539478",
-          className: "w-full rounded-xl bg-[#fbf9f4] border border-stone-200 px-3.5 py-2.5 text-sm font-mono text-stone-900 focus:outline-none focus:border-sky-600"
+          className: "w-full journal-field px-3.5 py-2.5 text-sm font-mono text-ink-900"
         }
-      )), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("label", { htmlFor: "contact-topic", className: "block text-xs font-semibold text-stone-700 mb-1.5" }, "Subject / Topic"), /* @__PURE__ */ import_react4.default.createElement(
+      )), /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("label", { htmlFor: "contact-topic", className: "block text-xs font-semibold text-ink-700 mb-1.5" }, "Subject / Topic"), /* @__PURE__ */ import_react4.default.createElement(
         "select",
         {
           id: "contact-topic",
           name: "topic",
           value: formData.topic,
           onChange: handleChange,
-          className: "w-full rounded-xl bg-[#fbf9f4] border border-stone-200 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-sky-600"
+          className: "w-full journal-field px-3.5 py-2.5 text-sm text-ink-900"
         },
         /* @__PURE__ */ import_react4.default.createElement("option", { value: "Web Programming \xB7 K0126_002" }, "Web Programming \xB7 K0126_002"),
         /* @__PURE__ */ import_react4.default.createElement("option", { value: "React Router SPA Collaboration" }, "React Router SPA Collaboration"),
         /* @__PURE__ */ import_react4.default.createElement("option", { value: "Frontend / UI Design Feedback" }, "Frontend / UI Design Feedback")
       ))),
-      /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("label", { htmlFor: "contact-message", className: "block text-xs font-semibold text-stone-700 mb-1.5" }, "Message *"), /* @__PURE__ */ import_react4.default.createElement(
+      /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("label", { htmlFor: "contact-message", className: "block text-xs font-semibold text-ink-700 mb-1.5" }, "Message *"), /* @__PURE__ */ import_react4.default.createElement(
         "textarea",
         {
           id: "contact-message",
@@ -25688,24 +25687,24 @@ const tag = searchParams.get('tag') || 'All';
           value: formData.message,
           onChange: handleChange,
           placeholder: "Write a note about React Router v6, SeoulMate, or studio design...",
-          className: "w-full rounded-xl bg-[#fbf9f4] border border-stone-200 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-sky-600"
+          className: "w-full journal-field px-3.5 py-2.5 text-sm text-ink-900"
         }
-      ), errors.message && /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-rose-600 mt-1" }, errors.message)),
-      /* @__PURE__ */ import_react4.default.createElement("label", { className: "flex items-center gap-2.5 text-xs text-stone-600 cursor-pointer select-none" }, /* @__PURE__ */ import_react4.default.createElement(
+      ), errors.message && /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold text-stamp-700 mt-1" }, errors.message)),
+      /* @__PURE__ */ import_react4.default.createElement("label", { className: "flex items-center gap-2.5 text-xs text-ink-600 cursor-pointer select-none" }, /* @__PURE__ */ import_react4.default.createElement(
         "input",
         {
           type: "checkbox",
           name: "newsletter",
           checked: formData.newsletter,
           onChange: handleChange,
-          className: "rounded border-stone-300 text-sky-700 focus:ring-sky-600"
+          className: "journal-check"
         }
       ), "Include controlled boolean state flag (`newsletter: ", String(formData.newsletter), "`)"),
       /* @__PURE__ */ import_react4.default.createElement("div", { className: "pt-2 flex flex-wrap items-center gap-3" }, /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "submit",
-          className: "inline-flex items-center gap-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 px-6 py-3 text-sm font-semibold transition-colors"
+          className: "journal-button inline-flex items-center gap-2 bg-ink-900 hover:bg-ink-800 text-paper px-6 py-3 text-sm font-semibold"
         },
         /* @__PURE__ */ import_react4.default.createElement(Send, { className: "w-4 h-4" }),
         "Submit & Log to Console"
@@ -25725,7 +25724,7 @@ const tag = searchParams.get('tag') || 'All';
             setErrors({});
             setSubmittedPayload(null);
           },
-          className: "rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 px-4 py-3 text-xs font-semibold"
+          className: "journal-button bg-ink-100 hover:bg-ink-200 text-ink-800 px-4 py-3 text-xs font-semibold"
         },
         "Clear Form"
       )),
@@ -25733,12 +25732,12 @@ const tag = searchParams.get('tag') || 'All';
         "div",
         {
           role: "status",
-          className: "rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs text-emerald-950 flex items-start gap-2.5"
+          className: "rounded-lg bg-moss-50 border border-moss-200 p-4 text-xs text-moss-950 flex items-start gap-2.5"
         },
-        /* @__PURE__ */ import_react4.default.createElement(CircleCheck, { className: "w-4 h-4 text-emerald-600 shrink-0 mt-0.5" }),
-        /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-bold" }, "Payload logged to browser DevTools console!"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "mt-0.5 text-emerald-800" }, "Open DevTools (", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono" }, "F12 \u2192 Console"), ") or inspect the live JSON monitor on the right."))
+        /* @__PURE__ */ import_react4.default.createElement(CircleCheck, { className: "w-4 h-4 text-moss-600 shrink-0 mt-0.5" }),
+        /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-bold" }, "Payload logged to browser DevTools console!"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "mt-0.5 text-moss-800" }, "Open DevTools (", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono" }, "F12 \u2192 Console"), ") or inspect the live JSON monitor on the right."))
       )
-    ), /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-5 rounded-3xl bg-stone-900 text-amber-100 p-6 space-y-4 shadow-md" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center justify-between border-b border-stone-800 pb-3" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-xs font-semibold text-amber-300 flex items-center gap-2" }, /* @__PURE__ */ import_react4.default.createElement(Terminal, { className: "w-4 h-4" }), "Live React Controlled State"), /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-[11px] font-mono text-stone-400" }, "console.log()")), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "text-xs font-mono overflow-x-auto leading-relaxed text-emerald-300" }, /* @__PURE__ */ import_react4.default.createElement("code", null, JSON.stringify(submittedPayload || formData, null, 2))))));
+    ), /* @__PURE__ */ import_react4.default.createElement("div", { className: "luggage-tag lg:col-span-5 bg-ink-900 text-paper p-6 pr-12 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center justify-between border-b border-dashed border-ink-600 pb-3" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-xs font-semibold text-sun-300 flex items-center gap-2" }, /* @__PURE__ */ import_react4.default.createElement(Terminal, { className: "w-4 h-4" }), "Live React Controlled State"), /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-2xs font-mono text-ink-200" }, "console.log()")), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "text-xs font-mono overflow-x-auto leading-relaxed text-sea-100" }, /* @__PURE__ */ import_react4.default.createElement("code", null, JSON.stringify(submittedPayload || formData, null, 2))))));
   }
   function formatLogTime() {
     const now = /* @__PURE__ */ new Date();
@@ -25820,23 +25819,23 @@ const tag = searchParams.get('tag') || 'All';
     onSelectRoute,
     children
   }) {
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-2xl border border-stone-300 bg-white overflow-hidden shadow-xs" }, quickRoutes.length > 0 && /* @__PURE__ */ import_react4.default.createElement("div", { className: "bg-[#fbf9f4] border-b border-stone-200 px-3.5 py-2 flex flex-wrap items-center gap-1.5" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-[11px] font-semibold text-stone-500 mr-1" }, "Open at:"), quickRoutes.map((route) => /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "demo-browser overflow-hidden" }, quickRoutes.length > 0 && /* @__PURE__ */ import_react4.default.createElement("div", { className: "bg-paper border-b border-ink-200 px-3.5 py-2 flex flex-wrap items-center gap-1.5" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-2xs font-semibold text-ink-500 mr-1" }, "Open at:"), quickRoutes.map((route) => /* @__PURE__ */ import_react4.default.createElement(
       "button",
       {
         key: route,
         type: "button",
         onClick: () => onSelectRoute(route),
-        className: `font-mono text-[11px] px-2.5 py-0.5 rounded-full border transition-colors ${url === route ? "bg-stone-900 text-amber-100 border-stone-900 font-semibold" : "bg-white text-stone-700 border-stone-200 hover:border-amber-400"}`
+        className: `font-mono text-2xs px-2.5 py-0.5 rounded-full border transition-colors ${url === route ? "bg-ink-900 text-paper border-ink-900 font-semibold" : "bg-paper text-ink-700 border-ink-300 hover:border-coral-500"}`
       },
       route
-    ))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center gap-2" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-1" }, /* @__PURE__ */ import_react4.default.createElement(
+    ))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "bg-ink-100 border-b border-ink-200 px-3 py-2 flex items-center gap-2" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-1" }, /* @__PURE__ */ import_react4.default.createElement(
       "button",
       {
         type: "button",
         onClick: onBack,
         disabled: !canGoBack,
         "aria-label": "Demo browser back",
-        className: "px-2 py-1 rounded-lg bg-white border border-stone-200 text-xs font-bold text-stone-700 disabled:opacity-35 hover:bg-stone-50"
+        className: "px-2 py-1 rounded-md bg-paper border border-ink-300 text-xs font-bold text-ink-800 disabled:opacity-40 hover:bg-ink-100"
       },
       "\u2190"
     ), /* @__PURE__ */ import_react4.default.createElement(
@@ -25846,21 +25845,21 @@ const tag = searchParams.get('tag') || 'All';
         onClick: onForward,
         disabled: !canGoForward,
         "aria-label": "Demo browser forward",
-        className: "px-2 py-1 rounded-lg bg-white border border-stone-200 text-xs font-bold text-stone-700 disabled:opacity-35 hover:bg-stone-50"
+        className: "px-2 py-1 rounded-md bg-paper border border-ink-300 text-xs font-bold text-ink-800 disabled:opacity-40 hover:bg-ink-100"
       },
       "\u2192"
-    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex-1 rounded-lg bg-white border border-stone-200 px-3 py-1 font-mono text-xs text-stone-800 truncate" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-stone-400" }, domain), /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-semibold text-sky-800" }, url))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "p-4 sm:p-5 bg-white" }, children));
+    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex-1 rounded-md bg-paper border border-ink-300 px-3 py-1 font-mono text-xs text-ink-800 truncate" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-ink-500" }, domain), /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-semibold text-sea-800" }, url))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "demo-browser-view p-4 sm:p-5" }, children));
   }
   function ConsoleEventDrawer({ logs, onClear }) {
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-2xl bg-stone-950 text-stone-200 border border-stone-800 overflow-hidden" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "px-4 py-2.5 bg-stone-900 border-b border-stone-800 flex items-center justify-between" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-xs font-semibold text-amber-300 flex items-center gap-2" }, /* @__PURE__ */ import_react4.default.createElement(Terminal, { className: "w-3.5 h-3.5" }), "Console Event Log"), /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "console-drawer rounded-xl bg-ink-950 text-ink-100 overflow-hidden" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "px-4 py-2.5 bg-ink-900 border-b border-ink-800 flex items-center justify-between" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-xs font-semibold text-sun-300 flex items-center gap-2" }, /* @__PURE__ */ import_react4.default.createElement(Terminal, { className: "w-3.5 h-3.5" }), "Console Event Log"), /* @__PURE__ */ import_react4.default.createElement(
       "button",
       {
         type: "button",
         onClick: onClear,
-        className: "text-[11px] font-mono px-2.5 py-1 rounded bg-stone-800 hover:bg-stone-700 text-stone-300"
+        className: "text-2xs font-mono px-2.5 py-1 rounded bg-ink-800 hover:bg-ink-700 text-ink-100"
       },
       "Clear Console"
-    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "p-3.5 max-h-36 overflow-y-auto space-y-1 font-mono text-xs" }, logs.length === 0 ? /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-stone-500 italic" }, "Console cleared. Interact with the demo above.") : logs.map((entry) => /* @__PURE__ */ import_react4.default.createElement("div", { key: entry.id, className: "text-emerald-300/95" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-stone-500" }, "[", entry.time, "]"), " ", entry.text))));
+    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "p-3.5 max-h-36 overflow-y-auto space-y-1 font-mono text-xs" }, logs.length === 0 ? /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-ink-300 italic" }, "Console cleared. Interact with the demo above.") : logs.map((entry) => /* @__PURE__ */ import_react4.default.createElement("div", { key: entry.id, className: "text-moss-200" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-ink-300" }, "[", entry.time, "]"), " ", entry.text))));
   }
   function TasksWorkbenchPage() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -25892,7 +25891,7 @@ const tag = searchParams.get('tag') || 'All';
       setSelectedPatternId(pat.id);
       labBrowser.navigate(pat.defaultPath, { label: `${pat.id} POP` });
     };
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-10" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("div", { className: "inline-flex items-center gap-2 rounded-full bg-amber-100 text-amber-900 px-3.5 py-1 text-xs font-semibold" }, /* @__PURE__ */ import_react4.default.createElement(ListChecks, { className: "w-3.5 h-3.5" }), "Week 13.2 \xB7 Tasks 1\u20135 Interactive Router Workbench"), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-3" }, "React Router v6 Tasks & Live Demo Browsers"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-stone-600 mt-2 max-w-2xl" }, "Every task runs inside its own simulated ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded" }, "sabhyata.dev"), " browser with", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded" }, "\u2190 \u2192"), " history buttons, side-by-side pattern source code, and a live Console Event Log.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4" }, [
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-10" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("div", { className: "page-label" }, /* @__PURE__ */ import_react4.default.createElement(ListChecks, { className: "w-3.5 h-3.5" }), "Week 13.2 \xB7 Tasks 1\u20135 Interactive Router Workbench"), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "page-title mt-3" }, "React Router v6 Tasks & Live Demo Browsers"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-ink-600 mt-2 max-w-2xl" }, "Every task runs inside its own simulated ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded" }, "sabhyata.dev"), " browser with", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded" }, "\u2190 \u2192"), " history buttons, side-by-side pattern source code, and a live Console Event Log.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "task-dividers flex flex-wrap items-end gap-1.5", role: "group", "aria-label": "Choose a task" }, [
       { id: "task1", label: "Task 1 \xB7 Live 4-Page Portfolio" },
       { id: "task2", label: "Task 2 \xB7 Course Catalog Router" },
       { id: "task3", label: "Task 3 \xB7 Study Guide Exercises (1\u20134)" },
@@ -25903,17 +25902,18 @@ const tag = searchParams.get('tag') || 'All';
         key: tab.id,
         type: "button",
         onClick: () => setSearchParams({ tab: tab.id }),
-        className: `px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors ${activeTab === tab.id ? "bg-stone-900 text-amber-50 shadow-xs" : "bg-white border border-stone-200 text-stone-700 hover:bg-amber-50"}`
+        "aria-pressed": activeTab === tab.id,
+        className: `task-divider px-4 py-2.5 text-xs sm:text-sm font-semibold ${activeTab === tab.id ? "is-open" : ""}`
       },
       tab.label
     )), /* @__PURE__ */ import_react4.default.createElement(
       Link,
       {
         to: "/study",
-        className: "px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-100/90 text-amber-950 border border-amber-200 hover:bg-amber-200/80 transition-colors"
+        className: "task-divider task-divider--quiz px-4 py-2.5 text-xs sm:text-sm font-semibold"
       },
       "Task 5 \xB7 12-Q Sprint Quiz \u2197"
-    )), activeTab === "task1" && /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full" }, "Homework & Challenge \xB7 Slide 28/39"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2" }, "Live Portfolio"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600 mt-1" }, "This runs inside its own router, so the address bar below is the demo's URL. Use the links, the filters and the ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "\u2190 \u2192"), " buttons.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-7 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement(
+    )), activeTab === "task1" && /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-coral-800 bg-coral-100 px-3 py-1 rounded-full" }, "Homework & Challenge \xB7 Slide 28/39"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "section-title mt-3" }, "Live Portfolio"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-ink-600 mt-1" }, "This runs inside its own router, so the address bar below is the demo's URL. Use the links, the filters and the ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "\u2190 \u2192"), " buttons.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-7 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement(
       DemoBrowserFrame,
       {
         domain: "sabhyata.dev",
@@ -25932,7 +25932,7 @@ const tag = searchParams.get('tag') || 'All';
         ],
         onSelectRoute: (r) => task1Browser.navigate(r)
       },
-      /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-stone-200" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-serif font-bold text-base text-stone-900" }, "SC."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-1.5 text-xs" }, [
+      /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-ink-200" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-display font-bold text-lg text-ink-900" }, "SC."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center gap-1.5 text-xs" }, [
         { path: "/", label: "Home" },
         { path: "/about", label: "About" },
         { path: "/projects", label: "Projects" },
@@ -25945,17 +25945,17 @@ const tag = searchParams.get('tag') || 'All';
             key: nav.path,
             type: "button",
             onClick: () => task1Browser.navigate(nav.path),
-            className: `px-2.5 py-1 rounded-full font-semibold ${active ? "bg-stone-900 text-amber-50" : "text-stone-600 hover:bg-stone-100"}`
+            className: `px-2.5 py-1 rounded-full font-semibold ${active ? "bg-ink-900 text-paper" : "text-ink-600 hover:bg-ink-100"}`
           },
           nav.label
         );
       }))),
-      task1Browser.currentUrl === "/" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3 py-2" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-500" }, "Hello, I'm"), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-2xl font-bold text-stone-900" }, studentProfile.name), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600" }, "A web programming student who builds accessible, interactive pages with HTML, CSS, JavaScript and React."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2 pt-1" }, /* @__PURE__ */ import_react4.default.createElement(
+      task1Browser.currentUrl === "/" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3 py-2" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-500" }, "Hello, I'm"), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold text-ink-900" }, studentProfile.name), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-ink-600" }, "A web programming student who builds accessible, interactive pages with HTML, CSS, JavaScript and React."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2 pt-1" }, /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "button",
           onClick: () => task1Browser.navigate("/projects"),
-          className: "rounded-full bg-stone-900 text-amber-50 px-4 py-2 text-xs font-semibold"
+          className: "rounded-full bg-ink-900 text-paper px-4 py-2 text-xs font-semibold"
         },
         "See my projects"
       ), /* @__PURE__ */ import_react4.default.createElement(
@@ -25963,11 +25963,11 @@ const tag = searchParams.get('tag') || 'All';
         {
           type: "button",
           onClick: () => task1Browser.navigate("/contact"),
-          className: "rounded-full bg-stone-100 text-stone-900 px-4 py-2 text-xs font-semibold"
+          className: "rounded-full bg-ink-100 text-ink-900 px-4 py-2 text-xs font-semibold"
         },
         "Contact me"
       ))),
-      task1Browser.currentUrl === "/about" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2 py-2" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-xl font-bold text-stone-900" }, "About ", studentProfile.name), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600 leading-relaxed" }, "Student ID ", studentProfile.studentId, " at ", studentProfile.university, ". Specializing in accessible frontend architecture, React state, and client-side routing.")),
+      task1Browser.currentUrl === "/about" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2 py-2" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold text-ink-900" }, "About ", studentProfile.name), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600 leading-relaxed" }, "Student ID ", studentProfile.studentId, " at ", studentProfile.university, ". Specializing in accessible frontend architecture, React state, and client-side routing.")),
       task1Browser.currentUrl.startsWith("/projects") && !task1Browser.currentUrl.startsWith("/projects/") && (() => {
         const qPart = task1Browser.currentUrl.split("?")[1] || "";
         const sp = new URLSearchParams(qPart);
@@ -25985,22 +25985,22 @@ const tag = searchParams.get('tag') || 'All';
             onClick: () => task1Browser.navigate(
               t === "All" ? "/projects" : `/projects?tag=${t}`
             ),
-            className: `px-2.5 py-1 rounded-full text-[11px] font-semibold ${tag === t ? "bg-sky-700 text-white" : "bg-stone-100 text-stone-700"}`
+            className: `px-2.5 py-1 rounded-full text-2xs font-semibold ${tag === t ? "bg-sea-700 text-white" : "bg-ink-100 text-ink-700"}`
           },
           t
         ))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5" }, list.map((p) => /* @__PURE__ */ import_react4.default.createElement(
           "div",
           {
             key: p.id,
-            className: "rounded-xl border border-stone-200 p-3 bg-[#fbf9f4]"
+            className: "rounded-xl border border-ink-200 p-3 bg-paper"
           },
-          /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-serif font-bold text-sm text-stone-900" }, p.title),
+          /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-display font-bold text-base text-ink-900" }, p.title),
           /* @__PURE__ */ import_react4.default.createElement(
             "button",
             {
               type: "button",
               onClick: () => task1Browser.navigate(`/projects/${p.id}`),
-              className: "mt-1.5 text-[11px] font-bold text-amber-800 hover:underline"
+              className: "mt-1.5 text-2xs font-bold text-coral-800 hover:underline"
             },
             "Open /projects/",
             p.id,
@@ -26012,12 +26012,12 @@ const tag = searchParams.get('tag') || 'All';
         const slug = task1Browser.currentUrl.replace("/projects/", "");
         const found = projectsData.find((p) => p.id === slug);
         if (!found) {
-          return /* @__PURE__ */ import_react4.default.createElement("div", { className: "py-4 space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm font-bold text-rose-700" }, "Project \u201C", slug, "\u201D not found"), /* @__PURE__ */ import_react4.default.createElement(
+          return /* @__PURE__ */ import_react4.default.createElement("div", { className: "py-4 space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm font-bold text-stamp-700" }, "Project \u201C", slug, "\u201D not found"), /* @__PURE__ */ import_react4.default.createElement(
             "button",
             {
               type: "button",
               onClick: () => task1Browser.navigate("/projects"),
-              className: "text-xs font-semibold text-sky-800 underline"
+              className: "text-xs font-semibold text-sea-800 underline"
             },
             "Back to Projects"
           ));
@@ -26027,10 +26027,10 @@ const tag = searchParams.get('tag') || 'All';
           {
             type: "button",
             onClick: task1Browser.goBack,
-            className: "text-xs font-semibold text-stone-600 hover:text-stone-900"
+            className: "text-xs font-semibold text-ink-600 hover:text-ink-900"
           },
           "\u2190 Back (navigate(-1))"
-        ), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-lg font-bold text-stone-900" }, found.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600" }, found.description));
+        ), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-xl font-bold text-ink-900" }, found.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600" }, found.description));
       })(),
       task1Browser.currentUrl === "/contact" && /* @__PURE__ */ import_react4.default.createElement(
         "form",
@@ -26043,7 +26043,7 @@ const tag = searchParams.get('tag') || 'All';
           },
           className: "space-y-2.5"
         },
-        /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-lg font-bold text-stone-900" }, "Controlled Contact Form"),
+        /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-xl font-bold text-ink-900" }, "Controlled Contact Form"),
         /* @__PURE__ */ import_react4.default.createElement(
           "input",
           {
@@ -26051,7 +26051,7 @@ const tag = searchParams.get('tag') || 'All';
             value: t1Contact.name,
             onChange: (e) => setT1Contact((prev) => ({ ...prev, name: e.target.value })),
             placeholder: "Your name",
-            className: "w-full rounded-lg border border-stone-200 px-3 py-1.5 text-xs"
+            className: "w-full rounded-lg border border-ink-200 px-3 py-1.5 text-xs"
           }
         ),
         /* @__PURE__ */ import_react4.default.createElement(
@@ -26061,35 +26061,35 @@ const tag = searchParams.get('tag') || 'All';
             value: t1Contact.email,
             onChange: (e) => setT1Contact((prev) => ({ ...prev, email: e.target.value })),
             placeholder: "Your email",
-            className: "w-full rounded-lg border border-stone-200 px-3 py-1.5 text-xs"
+            className: "w-full rounded-lg border border-ink-200 px-3 py-1.5 text-xs"
           }
         ),
         /* @__PURE__ */ import_react4.default.createElement(
           "button",
           {
             type: "submit",
-            className: "rounded-full bg-stone-900 text-amber-50 px-4 py-1.5 text-xs font-semibold"
+            className: "rounded-full bg-ink-900 text-paper px-4 py-1.5 text-xs font-semibold"
           },
           "Send & Log"
         )
       ),
-      task1Browser.currentUrl === "/does-not-exist" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "py-4 space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-[11px] bg-rose-100 text-rose-800 px-2 py-0.5 rounded" }, '404 \xB7 path="*"'), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-lg font-bold text-stone-900" }, "404 \xB7 Page not found"), /* @__PURE__ */ import_react4.default.createElement(
+      task1Browser.currentUrl === "/does-not-exist" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "py-4 space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-2xs bg-stamp-100 text-stamp-800 px-2 py-0.5 rounded" }, '404 \xB7 path="*"'), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-xl font-bold text-ink-900" }, "404 \xB7 Page not found"), /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "button",
           onClick: () => task1Browser.navigate("/"),
-          className: "text-xs font-semibold text-sky-800 underline"
+          className: "text-xs font-semibold text-sea-800 underline"
         },
         "Go Home"
       )),
-      /* @__PURE__ */ import_react4.default.createElement("div", { className: "mt-5 pt-3 border-t border-stone-100 text-[11px] text-stone-400" }, "\xA9 2026 ", studentProfile.name)
+      /* @__PURE__ */ import_react4.default.createElement("div", { className: "mt-5 pt-3 border-t border-ink-200 text-2xs text-ink-600" }, "\xA9 2026 ", studentProfile.name)
     ), /* @__PURE__ */ import_react4.default.createElement(
       ConsoleEventDrawer,
       {
         logs: task1Browser.logs,
         onClear: task1Browser.clearLogs
       }
-    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-5 rounded-3xl bg-white border border-stone-200 p-6 space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-xl font-bold text-stone-900" }, "Route setup"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600" }, "The same structure a real Vite + React Router portfolio uses."), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `<BrowserRouter>
+    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-5 paper-card p-6 space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold text-ink-900" }, "Route setup"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600" }, "The same structure a real Vite + React Router portfolio uses."), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "code-sheet p-4 text-xs font-mono overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `<BrowserRouter>
   <Routes>
     {/* Layout route: header + footer stay, pages swap in <Outlet /> */}
     <Route path="/" element={<Layout />}>
@@ -26110,7 +26110,7 @@ const tag = searchParams.get('tag') || 'All';
 // ProjectDetail.jsx
 const { id } = useParams();
 const navigate = useNavigate();
-<button onClick={() => navigate(-1)}>\u2190 Back</button>`))))), activeTab === "task2" && /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-sky-800 bg-sky-100 px-3 py-1 rounded-full" }, "Video Lecture \xB7 Slide 13 Challenge"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2" }, "Task 2: Course Catalog Router App"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600 mt-1" }, "5 courses \xB7 dynamic ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "/courses/:id"), " details \xB7 active ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "NavLink"), " \xB7 ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "*"), " 404 catch-all.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-7 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement(
+<button onClick={() => navigate(-1)}>\u2190 Back</button>`))))), activeTab === "task2" && /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-sea-800 bg-sea-100 px-3 py-1 rounded-full" }, "Video Lecture \xB7 Slide 13 Challenge"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "section-title mt-3" }, "Task 2: Course Catalog Router App"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-ink-600 mt-1" }, "5 courses \xB7 dynamic ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "/courses/:id"), " details \xB7 active ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "NavLink"), " \xB7 ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "*"), " 404 catch-all.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-7 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement(
       DemoBrowserFrame,
       {
         domain: "sabhyata.dev",
@@ -26129,7 +26129,7 @@ const navigate = useNavigate();
         ],
         onSelectRoute: (r) => task2Browser.navigate(r)
       },
-      /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-stone-200" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-serif font-bold text-base text-stone-900" }, "CourseHub."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-1.5 text-xs" }, [
+      /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-ink-200" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-display font-bold text-lg text-ink-900" }, "CourseHub."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-1.5 text-xs" }, [
         { path: "/", label: "Home" },
         { path: "/courses", label: "Courses" },
         { path: "/about", label: "About" }
@@ -26141,33 +26141,33 @@ const navigate = useNavigate();
             key: nav.path,
             type: "button",
             onClick: () => task2Browser.navigate(nav.path),
-            className: `px-2.5 py-1 rounded-full font-semibold ${active ? "bg-sky-800 text-white" : "text-stone-600 hover:bg-stone-100"}`
+            className: `px-2.5 py-1 rounded-full font-semibold ${active ? "bg-sea-800 text-white" : "text-ink-600 hover:bg-ink-100"}`
           },
           nav.label
         );
       }))),
-      task2Browser.currentUrl === "/" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3 py-2" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-xl font-bold text-stone-900" }, "Welcome to CourseHub"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600" }, "Browse 5 web programming courses, from HTML basics to React Router."), /* @__PURE__ */ import_react4.default.createElement(
+      task2Browser.currentUrl === "/" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3 py-2" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold text-ink-900" }, "Welcome to CourseHub"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-ink-600" }, "Browse 5 web programming courses, from HTML basics to React Router."), /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "button",
           onClick: () => task2Browser.navigate("/courses"),
-          className: "rounded-full bg-stone-900 text-amber-50 px-4 py-2 text-xs font-semibold"
+          className: "rounded-full bg-ink-900 text-paper px-4 py-2 text-xs font-semibold"
         },
         "Browse courses \u2192"
       )),
-      task2Browser.currentUrl === "/courses" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-lg font-bold text-stone-900" }, "All Courses (", catalogCoursesData.length, ")"), /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2" }, catalogCoursesData.map((c) => /* @__PURE__ */ import_react4.default.createElement(
+      task2Browser.currentUrl === "/courses" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-xl font-bold text-ink-900" }, "All Courses (", catalogCoursesData.length, ")"), /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2" }, catalogCoursesData.map((c) => /* @__PURE__ */ import_react4.default.createElement(
         "div",
         {
           key: c.id,
-          className: "rounded-xl bg-[#fbf9f4] border border-stone-200 p-3 flex items-center justify-between gap-2"
+          className: "rounded-xl bg-paper border border-ink-200 p-3 flex items-center justify-between gap-2"
         },
-        /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-[11px] font-bold text-sky-800" }, c.code), /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-semibold text-xs text-stone-900" }, c.title)),
+        /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-2xs font-bold text-sea-800" }, c.code), /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-semibold text-xs text-ink-900" }, c.title)),
         /* @__PURE__ */ import_react4.default.createElement(
           "button",
           {
             type: "button",
             onClick: () => task2Browser.navigate(`/courses/${c.id}`),
-            className: "text-xs font-bold text-amber-800 hover:underline shrink-0"
+            className: "text-xs font-bold text-coral-800 hover:underline shrink-0"
           },
           "Details \u2192"
         )
@@ -26176,12 +26176,12 @@ const navigate = useNavigate();
         const slug = task2Browser.currentUrl.replace("/courses/", "");
         const found = catalogCoursesData.find((c) => c.id === slug);
         if (!found) {
-          return /* @__PURE__ */ import_react4.default.createElement("div", { className: "py-4 space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm font-bold text-rose-700" }, "Course not found (", slug, ")"), /* @__PURE__ */ import_react4.default.createElement(
+          return /* @__PURE__ */ import_react4.default.createElement("div", { className: "py-4 space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm font-bold text-stamp-700" }, "Course not found (", slug, ")"), /* @__PURE__ */ import_react4.default.createElement(
             "button",
             {
               type: "button",
               onClick: () => task2Browser.navigate("/courses"),
-              className: "text-xs font-semibold text-sky-800 underline"
+              className: "text-xs font-semibold text-sea-800 underline"
             },
             "\u2190 Back to Courses"
           ));
@@ -26191,18 +26191,18 @@ const navigate = useNavigate();
           {
             type: "button",
             onClick: () => task2Browser.navigate("/courses"),
-            className: "text-xs font-semibold text-stone-600 hover:text-stone-900"
+            className: "text-xs font-semibold text-ink-600 hover:text-ink-900"
           },
           "\u2190 Back to Courses"
-        ), /* @__PURE__ */ import_react4.default.createElement("span", { className: "block font-mono text-[11px] text-sky-800" }, 'useParams().id = "', found.id, '"'), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-lg font-bold text-stone-900" }, found.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600" }, found.description));
+        ), /* @__PURE__ */ import_react4.default.createElement("span", { className: "block font-mono text-2xs text-sea-800" }, 'useParams().id = "', found.id, '"'), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-xl font-bold text-ink-900" }, found.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600" }, found.description));
       })(),
-      task2Browser.currentUrl === "/about" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2 py-2" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-lg font-bold text-stone-900" }, "About CourseHub"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600" }, "Built by ", studentProfile.name, " for Web Programming K0126_002 using React Router v6.")),
-      task2Browser.currentUrl === "/teachers" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "py-4 space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-[11px] bg-rose-100 text-rose-800 px-2 py-0.5 rounded" }, '404 \xB7 Matched path="*"'), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-lg font-bold text-stone-900" }, "Route /teachers does not exist"), /* @__PURE__ */ import_react4.default.createElement(
+      task2Browser.currentUrl === "/about" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2 py-2" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-xl font-bold text-ink-900" }, "About CourseHub"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600" }, "Built by ", studentProfile.name, " for Web Programming K0126_002 using React Router v6.")),
+      task2Browser.currentUrl === "/teachers" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "py-4 space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-2xs bg-stamp-100 text-stamp-800 px-2 py-0.5 rounded" }, '404 \xB7 Matched path="*"'), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-xl font-bold text-ink-900" }, "Route /teachers does not exist"), /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "button",
           onClick: () => task2Browser.navigate("/"),
-          className: "text-xs font-semibold text-sky-800 underline"
+          className: "text-xs font-semibold text-sea-800 underline"
         },
         "Return Home"
       ))
@@ -26212,7 +26212,7 @@ const navigate = useNavigate();
         logs: task2Browser.logs,
         onClear: task2Browser.clearLogs
       }
-    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-5 rounded-3xl bg-white border border-stone-200 p-6 space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-xl font-bold text-stone-900" }, "Key pattern source"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `function App() {
+    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-5 paper-card p-6 space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold text-ink-900" }, "Key pattern source"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "code-sheet p-4 text-xs font-mono overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `function App() {
   return (
     <BrowserRouter>
       <Header />
@@ -26238,7 +26238,7 @@ function CourseDetail() {
   const course = COURSES.find(c => c.id === id);
   if (!course) return <p>Course not found</p>;
   return <h2>{course.title}</h2>;
-}`))))), activeTab === "task3" && /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full" }, "Study Guide \xB7 Exercises 1\u20134"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2" }, "Study Guide Exercises (1\u20134)"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600 mt-1" }, "Interactive demos with code answers: ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "Link"), " vs ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "<a>"), ", nested params, replace navigation and ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "<Outlet />"), ".")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-6" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-3xl bg-white border border-stone-200 p-6 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full" }, "Exercise 1"), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-xl font-bold text-stone-900 mt-1.5" }, "Link vs <a href>"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600 mt-1" }, "<Link> changes the URL without reloading, so state survives. <a href> loads a whole new page, so the counter resets to 0.")), /* @__PURE__ */ import_react4.default.createElement(
+}`))))), activeTab === "task3" && /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-moss-800 bg-moss-100 px-3 py-1 rounded-full" }, "Study Guide \xB7 Exercises 1\u20134"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "section-title mt-3" }, "Study Guide Exercises (1\u20134)"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-ink-600 mt-1" }, "Interactive demos with code answers: ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "Link"), " vs ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "<a>"), ", nested params, replace navigation and ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "<Outlet />"), ".")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-6" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "paper-card p-6 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-coral-800 bg-coral-100 px-2.5 py-0.5 rounded-full" }, "Exercise 1"), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold text-ink-900 mt-1.5" }, "Link vs <a href>"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600 mt-1" }, "<Link> changes the URL without reloading, so state survives. <a href> loads a whole new page, so the counter resets to 0.")), /* @__PURE__ */ import_react4.default.createElement(
       DemoBrowserFrame,
       {
         domain: "sabhyata.dev",
@@ -26248,20 +26248,20 @@ function CourseDetail() {
         onBack: ex1Browser.goBack,
         onForward: ex1Browser.goForward
       },
-      /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-sm font-bold text-stone-900" }, "Counter: ", ex1Counter), /* @__PURE__ */ import_react4.default.createElement(
+      /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-sm font-bold text-ink-900" }, "Counter: ", ex1Counter), /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "button",
           onClick: () => setEx1Counter((c) => c + 1),
-          className: "rounded-lg bg-sky-700 text-white px-2.5 py-1 text-xs font-bold"
+          className: "rounded-lg bg-sea-700 text-white px-2.5 py-1 text-xs font-bold"
         },
         "+1"
-      ), /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-[11px] text-stone-500" }, "Click +1 a few times, then switch pages both ways:")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ import_react4.default.createElement(
+      ), /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-2xs text-ink-500" }, "Click +1 a few times, then switch pages both ways:")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "button",
           onClick: () => ex1Browser.navigate("/about"),
-          className: "rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-1 text-xs font-mono font-semibold"
+          className: "rounded-full bg-moss-50 border border-moss-200 text-moss-900 px-3 py-1 text-xs font-mono font-semibold"
         },
         '<Link to="/about">'
       ), /* @__PURE__ */ import_react4.default.createElement(
@@ -26269,7 +26269,7 @@ function CourseDetail() {
         {
           type: "button",
           onClick: () => ex1Browser.navigate("/"),
-          className: "rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-1 text-xs font-mono font-semibold"
+          className: "rounded-full bg-moss-50 border border-moss-200 text-moss-900 px-3 py-1 text-xs font-mono font-semibold"
         },
         '<Link to="/">'
       ), /* @__PURE__ */ import_react4.default.createElement(
@@ -26281,16 +26281,16 @@ function CourseDetail() {
             setEx1ReloadCount((r) => r + 1);
             ex1Browser.navigate("/about");
           },
-          className: "rounded-full bg-rose-50 border border-rose-200 text-rose-800 px-3 py-1 text-xs font-mono font-semibold"
+          className: "rounded-full bg-stamp-50 border border-stamp-200 text-stamp-800 px-3 py-1 text-xs font-mono font-semibold"
         },
         '<a href="/about">'
-      )), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-700" }, "You are on ", /* @__PURE__ */ import_react4.default.createElement("strong", null, ex1Browser.currentUrl === "/" ? "Home" : "About"), ". Full page loads so far: ", /* @__PURE__ */ import_react4.default.createElement("strong", null, ex1ReloadCount)))
-    ), /* @__PURE__ */ import_react4.default.createElement("details", { className: "rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono", open: true }, /* @__PURE__ */ import_react4.default.createElement("summary", { className: "cursor-pointer font-sans font-semibold text-amber-300 mb-2" }, "Answer"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `// \u2717 Full page reload: the app restarts and state is lost
+      )), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-700" }, "You are on ", /* @__PURE__ */ import_react4.default.createElement("strong", null, ex1Browser.currentUrl === "/" ? "Home" : "About"), ". Full page loads so far: ", /* @__PURE__ */ import_react4.default.createElement("strong", null, ex1ReloadCount)))
+    ), /* @__PURE__ */ import_react4.default.createElement("details", { className: "code-sheet p-4 text-xs font-mono", open: true }, /* @__PURE__ */ import_react4.default.createElement("summary", { className: "cursor-pointer font-sans font-semibold text-sun-300 mb-2" }, "Answer"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `// \u2717 Full page reload: the app restarts and state is lost
 <a href="/about">About</a>
 
 // \u2713 Client-side navigation: only the route content changes
 import { Link } from 'react-router-dom';
-<Link to="/about">About</Link>`)))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-3xl bg-white border border-stone-200 p-6 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded-full" }, "Exercise 2"), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-xl font-bold text-stone-900 mt-1.5" }, "Nested params with useParams"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600 mt-1" }, "One route can hold more than one parameter:", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono bg-stone-100 px-1 rounded" }, "/users/:userId/posts/:postId"), ".")), /* @__PURE__ */ import_react4.default.createElement(
+<Link to="/about">About</Link>`)))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "paper-card p-6 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-sea-800 bg-sea-100 px-2.5 py-0.5 rounded-full" }, "Exercise 2"), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold text-ink-900 mt-1.5" }, "Nested params with useParams"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600 mt-1" }, "One route can hold more than one parameter:", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono bg-ink-100 px-1 rounded" }, "/users/:userId/posts/:postId"), ".")), /* @__PURE__ */ import_react4.default.createElement(
       DemoBrowserFrame,
       {
         domain: "sabhyata.dev",
@@ -26315,27 +26315,27 @@ import { Link } from 'react-router-dom';
           title: "Nested Post Entry",
           author: `User ${userId}`
         };
-        return /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("h4", { className: "font-serif font-bold text-base text-stone-900" }, entry.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-500" }, "by ", entry.author), /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-lg bg-stone-100 px-3 py-1.5 font-mono text-xs text-stone-800" }, "useParams() = ", JSON.stringify({ userId, postId })));
+        return /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("h4", { className: "font-display font-bold text-lg text-ink-900" }, entry.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-500" }, "by ", entry.author), /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-lg bg-ink-100 px-3 py-1.5 font-mono text-xs text-ink-800" }, "useParams() = ", JSON.stringify({ userId, postId })));
       })()
-    ), /* @__PURE__ */ import_react4.default.createElement("details", { className: "rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono", open: true }, /* @__PURE__ */ import_react4.default.createElement("summary", { className: "cursor-pointer font-sans font-semibold text-amber-300 mb-2" }, "Answer"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `<Route path="/users/:userId/posts/:postId" element={<PostPage />} />
+    ), /* @__PURE__ */ import_react4.default.createElement("details", { className: "code-sheet p-4 text-xs font-mono", open: true }, /* @__PURE__ */ import_react4.default.createElement("summary", { className: "cursor-pointer font-sans font-semibold text-sun-300 mb-2" }, "Answer"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `<Route path="/users/:userId/posts/:postId" element={<PostPage />} />
 
 function PostPage() {
   const { userId, postId } = useParams();
   // "/users/1/posts/10" \u2192 { userId: "1", postId: "10" }
-}`)))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-3xl bg-white border border-stone-200 p-6 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full" }, "Exercise 3"), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-xl font-bold text-stone-900 mt-1.5" }, "navigate('/success', { replace: true })"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600 mt-1" }, "replace swaps the current history entry instead of adding one, so Back skips the checkout page and can't submit the payment twice.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center justify-between gap-2" }, /* @__PURE__ */ import_react4.default.createElement("label", { className: "inline-flex items-center gap-2 text-xs font-semibold text-stone-700 cursor-pointer" }, /* @__PURE__ */ import_react4.default.createElement(
+}`)))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "paper-card p-6 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-moss-800 bg-moss-100 px-2.5 py-0.5 rounded-full" }, "Exercise 3"), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold text-ink-900 mt-1.5" }, "navigate('/success', { replace: true })"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600 mt-1" }, "replace swaps the current history entry instead of adding one, so Back skips the checkout page and can't submit the payment twice.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center justify-between gap-2" }, /* @__PURE__ */ import_react4.default.createElement("label", { className: "inline-flex items-center gap-2 text-xs font-semibold text-ink-700 cursor-pointer" }, /* @__PURE__ */ import_react4.default.createElement(
       "input",
       {
         type: "checkbox",
         checked: useReplaceFlag,
         onChange: (e) => setUseReplaceFlag(e.target.checked),
-        className: "rounded text-emerald-700"
+        className: "rounded text-moss-700"
       }
     ), "Use { replace: true }"), /* @__PURE__ */ import_react4.default.createElement(
       "button",
       {
         type: "button",
         onClick: () => ex3Browser.resetHistory("/"),
-        className: "text-[11px] font-semibold text-stone-500 hover:text-stone-900"
+        className: "text-2xs font-semibold text-ink-500 hover:text-ink-900"
       },
       "Reset stack"
     )), /* @__PURE__ */ import_react4.default.createElement(
@@ -26354,7 +26354,7 @@ function PostPage() {
           key: step,
           type: "button",
           onClick: () => ex3Browser.navigate(step),
-          className: "px-2.5 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-800"
+          className: "px-2.5 py-1 rounded-full bg-ink-100 hover:bg-ink-200 text-xs font-semibold text-ink-800"
         },
         step === "/" ? "Home" : step === "/cart" ? "Cart" : "Checkout"
       )), ex3Browser.currentUrl === "/checkout" && /* @__PURE__ */ import_react4.default.createElement(
@@ -26362,16 +26362,16 @@ function PostPage() {
         {
           type: "button",
           onClick: () => ex3Browser.navigate("/success", { replace: useReplaceFlag }),
-          className: "px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-semibold"
+          className: "px-3 py-1 rounded-full bg-moss-700 text-white text-xs font-semibold"
         },
         "Pay Now \u2192 /success"
-      )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-xl bg-[#fbf9f4] border border-stone-200 p-3 space-y-1" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-[11px] font-bold uppercase tracking-wider text-stone-400" }, "History stack"), ex3Browser.history.map((entry, idx) => /* @__PURE__ */ import_react4.default.createElement("p", { key: `${entry}-${idx}`, className: "font-mono text-xs text-stone-800" }, idx + 1, ". ", entry, " ", idx === ex3Browser.history.length - 1 && /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-amber-700 font-bold" }, "\u2190 you are here")))))
-    ), /* @__PURE__ */ import_react4.default.createElement("details", { className: "rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono", open: true }, /* @__PURE__ */ import_react4.default.createElement("summary", { className: "cursor-pointer font-sans font-semibold text-amber-300 mb-2" }, "Answer"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `const navigate = useNavigate();
+      )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-xl bg-paper border border-ink-200 p-3 space-y-1" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-2xs font-bold uppercase tracking-wider text-ink-600" }, "History stack"), ex3Browser.history.map((entry, idx) => /* @__PURE__ */ import_react4.default.createElement("p", { key: `${entry}-${idx}`, className: "font-mono text-xs text-ink-800" }, idx + 1, ". ", entry, " ", idx === ex3Browser.history.length - 1 && /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-coral-700 font-bold" }, "\u2190 you are here")))))
+    ), /* @__PURE__ */ import_react4.default.createElement("details", { className: "code-sheet p-4 text-xs font-mono", open: true }, /* @__PURE__ */ import_react4.default.createElement("summary", { className: "cursor-pointer font-sans font-semibold text-sun-300 mb-2" }, "Answer"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `const navigate = useNavigate();
 
 function handlePay() {
   // ...payment succeeds
   navigate('/success', { replace: true }); // checkout is replaced, not stacked
-}`)))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-3xl bg-white border border-stone-200 p-6 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-full" }, "Exercise 4"), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-xl font-bold text-stone-900 mt-1.5" }, "Nested layouts with <Outlet />"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600 mt-1" }, "The sidebar belongs to the parent route; each child page renders in the parent's <Outlet />.")), /* @__PURE__ */ import_react4.default.createElement(
+}`)))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "paper-card p-6 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-sea-800 bg-sea-100 px-2.5 py-0.5 rounded-full" }, "Exercise 4"), /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold text-ink-900 mt-1.5" }, "Nested layouts with <Outlet />"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600 mt-1" }, "The sidebar belongs to the parent route; each child page renders in the parent's <Outlet />.")), /* @__PURE__ */ import_react4.default.createElement(
       DemoBrowserFrame,
       {
         domain: "sabhyata.dev",
@@ -26381,7 +26381,7 @@ function handlePay() {
         onBack: ex4Browser.goBack,
         onForward: ex4Browser.goForward
       },
-      /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-12 gap-3 items-start" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "col-span-4 rounded-xl bg-[#fbf9f4] border border-stone-200 p-2.5 space-y-1" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-[11px] font-bold text-stone-500 px-2" }, "Dashboard"), [
+      /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-12 gap-3 items-start" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "col-span-4 rounded-xl bg-paper border border-ink-200 p-2.5 space-y-1" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-2xs font-bold text-ink-500 px-2" }, "Dashboard"), [
         { path: "/dashboard", label: "Overview" },
         { path: "/dashboard/grades", label: "Grades" },
         { path: "/dashboard/settings", label: "Settings" }
@@ -26391,11 +26391,11 @@ function handlePay() {
           key: item.path,
           type: "button",
           onClick: () => ex4Browser.navigate(item.path),
-          className: `w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold ${ex4Browser.currentUrl === item.path ? "bg-stone-900 text-amber-50" : "text-stone-700 hover:bg-stone-200/70"}`
+          className: `w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold ${ex4Browser.currentUrl === item.path ? "bg-ink-900 text-paper" : "text-ink-700 hover:bg-ink-200/70"}`
         },
         item.label
-      ))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "col-span-8 rounded-xl border border-dashed border-stone-300 p-3.5 space-y-1" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-[10px] font-mono uppercase text-sky-700" }, "<Outlet />"), /* @__PURE__ */ import_react4.default.createElement("h4", { className: "font-serif font-bold text-base text-stone-900" }, ex4Browser.currentUrl === "/dashboard" ? "Overview" : ex4Browser.currentUrl === "/dashboard/grades" ? "Grades \xB7 Web Programming A+" : "Settings \xB7 Student Profile"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600" }, ex4Browser.currentUrl === "/dashboard" ? "Index route: shown at exactly /dashboard." : `Child route rendered at ${ex4Browser.currentUrl}.`)))
-    ), /* @__PURE__ */ import_react4.default.createElement("details", { className: "rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono", open: true }, /* @__PURE__ */ import_react4.default.createElement("summary", { className: "cursor-pointer font-sans font-semibold text-amber-300 mb-2" }, "Answer"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `<Route path="/dashboard" element={<DashboardLayout />}>
+      ))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "col-span-8 rounded-xl border border-dashed border-ink-300 p-3.5 space-y-1" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-2xs font-mono uppercase text-sea-700" }, "<Outlet />"), /* @__PURE__ */ import_react4.default.createElement("h4", { className: "font-display font-bold text-lg text-ink-900" }, ex4Browser.currentUrl === "/dashboard" ? "Overview" : ex4Browser.currentUrl === "/dashboard/grades" ? "Grades \xB7 Web Programming A+" : "Settings \xB7 Student Profile"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600" }, ex4Browser.currentUrl === "/dashboard" ? "Index route: shown at exactly /dashboard." : `Child route rendered at ${ex4Browser.currentUrl}.`)))
+    ), /* @__PURE__ */ import_react4.default.createElement("details", { className: "code-sheet p-4 text-xs font-mono", open: true }, /* @__PURE__ */ import_react4.default.createElement("summary", { className: "cursor-pointer font-sans font-semibold text-sun-300 mb-2" }, "Answer"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, `<Route path="/dashboard" element={<DashboardLayout />}>
   <Route index element={<Overview />} />      {/* /dashboard */}
   <Route path="grades" element={<Grades />} />    {/* /dashboard/grades */}
   <Route path="settings" element={<Settings />} />
@@ -26408,16 +26408,16 @@ function DashboardLayout() {
       <Outlet />   {/* child page goes here */}
     </>
   );
-}`)))))), activeTab === "task4" && /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full" }, "Live Demos & Source \xB7 01\u201307"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2" }, "React Router Interactive Lab (01\u201307)"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600 mt-1" }, "Seven core patterns, each running in its own demo browser next to the key source code.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2" }, labSevenPatterns.map((pat) => /* @__PURE__ */ import_react4.default.createElement(
+}`)))))), activeTab === "task4" && /* @__PURE__ */ import_react4.default.createElement("section", { className: "space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("span", { className: "text-xs font-bold text-coral-800 bg-coral-100 px-3 py-1 rounded-full" }, "Live Demos & Source \xB7 01\u201307"), /* @__PURE__ */ import_react4.default.createElement("h2", { className: "section-title mt-3" }, "React Router Interactive Lab (01\u201307)"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-ink-600 mt-1" }, "Seven core patterns, each running in its own demo browser next to the key source code.")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2" }, labSevenPatterns.map((pat) => /* @__PURE__ */ import_react4.default.createElement(
       "button",
       {
         key: pat.id,
         type: "button",
         onClick: () => handleSelectLabPattern(pat),
-        className: `px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${selectedPatternId === pat.id ? "bg-stone-900 text-amber-50 shadow-xs" : "bg-white border border-stone-200 text-stone-700 hover:bg-amber-50"}`
+        className: `px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${selectedPatternId === pat.id ? "bg-ink-900 text-paper shadow-xs" : "bg-paper border border-ink-300 text-ink-800 hover:bg-coral-50"}`
       },
       pat.shortTitle
-    ))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "rounded-3xl bg-white border border-stone-200 p-6 space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-serif text-2xl font-bold text-stone-900" }, activePattern.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-stone-600 mt-1" }, activePattern.description)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-6 space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-bold uppercase tracking-wider text-stone-400" }, "Live Component"), /* @__PURE__ */ import_react4.default.createElement(
+    ))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "paper-card p-6 space-y-6" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("h3", { className: "font-display text-2xl font-bold text-ink-900" }, activePattern.title), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm text-ink-600 mt-1" }, activePattern.description)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-6 space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-bold uppercase tracking-wider text-ink-600" }, "Live Component"), /* @__PURE__ */ import_react4.default.createElement(
       DemoBrowserFrame,
       {
         domain: "sabhyata.dev",
@@ -26429,27 +26429,27 @@ function DashboardLayout() {
         quickRoutes: activePattern.quickRoutes,
         onSelectRoute: (r) => labBrowser.navigate(r, { label: `${activePattern.id} POP` })
       },
-      (selectedPatternId === "01" || selectedPatternId === "02") && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2 pb-2 border-b border-stone-100" }, activePattern.quickRoutes.map((r) => /* @__PURE__ */ import_react4.default.createElement(
+      (selectedPatternId === "01" || selectedPatternId === "02") && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2 pb-2 border-b border-ink-100" }, activePattern.quickRoutes.map((r) => /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           key: r,
           type: "button",
           onClick: () => labBrowser.navigate(r, { label: `${activePattern.id} POP` }),
-          className: `px-2.5 py-1 rounded-full text-xs font-semibold ${labBrowser.currentUrl === r ? "bg-stone-900 text-amber-50" : "bg-stone-100 text-stone-700"}`
+          className: `px-2.5 py-1 rounded-full text-xs font-semibold ${labBrowser.currentUrl === r ? "bg-ink-900 text-paper" : "bg-ink-100 text-ink-700"}`
         },
         r === "/" ? "Home" : r.replace("/", "")
-      ))), /* @__PURE__ */ import_react4.default.createElement("h4", { className: "font-serif font-bold text-lg text-stone-900" }, labBrowser.currentUrl === "/" ? "Home" : labBrowser.currentUrl === "/about" ? "About" : labBrowser.currentUrl === "/projects" ? "Projects" : labBrowser.currentUrl === "/contact" ? "Contact" : "404 \xB7 NotFound"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600 font-mono" }, 'Matched path="', activePattern.quickRoutes.includes(labBrowser.currentUrl) ? labBrowser.currentUrl : "*", '".')),
+      ))), /* @__PURE__ */ import_react4.default.createElement("h4", { className: "font-display font-bold text-xl text-ink-900" }, labBrowser.currentUrl === "/" ? "Home" : labBrowser.currentUrl === "/about" ? "About" : labBrowser.currentUrl === "/projects" ? "Projects" : labBrowser.currentUrl === "/contact" ? "Contact" : "404 \xB7 NotFound"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600 font-mono" }, 'Matched path="', activePattern.quickRoutes.includes(labBrowser.currentUrl) ? labBrowser.currentUrl : "*", '".')),
       selectedPatternId === "03" && (() => {
         const slug = labBrowser.currentUrl.replace("/projects/", "");
         const found = projectsData.find((p) => p.id === slug);
-        return /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-xs text-sky-800" }, 'useParams() = { id: "', slug, '" }'), /* @__PURE__ */ import_react4.default.createElement("h4", { className: "font-serif font-bold text-base text-stone-900" }, found ? found.title : 'NotFoundFallback (<Route path="*" />)'));
+        return /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "font-mono text-xs text-sea-800" }, 'useParams() = { id: "', slug, '" }'), /* @__PURE__ */ import_react4.default.createElement("h4", { className: "font-display font-bold text-lg text-ink-900" }, found ? found.title : 'NotFoundFallback (<Route path="*" />)'));
       })(),
-      selectedPatternId === "04" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-700" }, "Current route: ", /* @__PURE__ */ import_react4.default.createElement("strong", { className: "font-mono" }, labBrowser.currentUrl)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ import_react4.default.createElement(
+      selectedPatternId === "04" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-700" }, "Current route: ", /* @__PURE__ */ import_react4.default.createElement("strong", { className: "font-mono" }, labBrowser.currentUrl)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "button",
           onClick: labBrowser.goBack,
-          className: "rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-800"
+          className: "rounded-full bg-ink-100 px-3 py-1 text-xs font-semibold text-ink-800"
         },
         "navigate(-1)"
       ), /* @__PURE__ */ import_react4.default.createElement(
@@ -26460,17 +26460,17 @@ function DashboardLayout() {
             replace: true,
             label: "04 REPLACE"
           }),
-          className: "rounded-full bg-emerald-700 text-white px-3 py-1 text-xs font-semibold"
+          className: "rounded-full bg-moss-700 text-white px-3 py-1 text-xs font-semibold"
         },
         "navigate('/success', { replace: true })"
       ))),
-      selectedPatternId === "05" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold text-stone-500" }, "DashboardLayout + <Outlet />"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-serif font-bold text-base text-stone-900" }, "Active child: ", labBrowser.currentUrl)),
+      selectedPatternId === "05" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-semibold text-ink-500" }, "DashboardLayout + <Outlet />"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-display font-bold text-lg text-ink-900" }, "Active child: ", labBrowser.currentUrl)),
       selectedPatternId === "06" && (() => {
         const qStr = labBrowser.currentUrl.split("?")[1] || "";
         const tag = new URLSearchParams(qStr).get("tag") || "All";
-        return /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-mono text-xs text-sky-800" }, `searchParams.get('tag') === "`, tag, '"'), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-stone-600" }, "Showing filtered studio projects matching ", /* @__PURE__ */ import_react4.default.createElement("strong", null, tag), "."));
+        return /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "font-mono text-xs text-sea-800" }, `searchParams.get('tag') === "`, tag, '"'), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs text-ink-600" }, "Showing filtered studio projects matching ", /* @__PURE__ */ import_react4.default.createElement("strong", null, tag), "."));
       })(),
-      selectedPatternId === "07" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center justify-between gap-2" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-flex items-center gap-1.5 text-xs font-bold text-stone-900" }, labAuthed ? /* @__PURE__ */ import_react4.default.createElement(LockOpen, { className: "w-4 h-4 text-emerald-600" }) : /* @__PURE__ */ import_react4.default.createElement(Lock, { className: "w-4 h-4 text-rose-600" }), labAuthed ? "Authorized: <StudioAdmin />" : 'Blocked \u2192 <Navigate to="/login" replace />'), /* @__PURE__ */ import_react4.default.createElement(
+      selectedPatternId === "07" && /* @__PURE__ */ import_react4.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center justify-between gap-2" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-flex items-center gap-1.5 text-xs font-bold text-ink-900" }, labAuthed ? /* @__PURE__ */ import_react4.default.createElement(LockOpen, { className: "w-4 h-4 text-moss-600" }) : /* @__PURE__ */ import_react4.default.createElement(Lock, { className: "w-4 h-4 text-stamp-600" }), labAuthed ? "Authorized: <StudioAdmin />" : 'Blocked \u2192 <Navigate to="/login" replace />'), /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "button",
@@ -26482,21 +26482,21 @@ function DashboardLayout() {
               label: "07 GUARD"
             });
           },
-          className: "rounded-full bg-stone-900 text-amber-50 px-3 py-1 text-xs font-semibold"
+          className: "rounded-full bg-ink-900 text-paper px-3 py-1 text-xs font-semibold"
         },
         labAuthed ? "Log Out" : "Log In"
       )))
-    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-6 space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-bold uppercase tracking-wider text-stone-400" }, "Key Pattern Source"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, activePattern.code)))), /* @__PURE__ */ import_react4.default.createElement(ConsoleEventDrawer, { logs: labBrowser.logs, onClear: labBrowser.clearLogs }))));
+    )), /* @__PURE__ */ import_react4.default.createElement("div", { className: "lg:col-span-6 space-y-3" }, /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-xs font-bold uppercase tracking-wider text-ink-600" }, "Key Pattern Source"), /* @__PURE__ */ import_react4.default.createElement("pre", { className: "code-sheet p-4 text-xs font-mono overflow-x-auto leading-relaxed" }, /* @__PURE__ */ import_react4.default.createElement("code", null, activePattern.code)))), /* @__PURE__ */ import_react4.default.createElement(ConsoleEventDrawer, { logs: labBrowser.logs, onClear: labBrowser.clearLogs }))));
   }
   function NotFoundPage() {
     const { pathname } = useLocation();
     const navigate = useNavigate();
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-2xl mx-auto px-4 sm:px-6 py-20 text-center space-y-5" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "inline-block rounded-full bg-amber-100 text-amber-900 px-3.5 py-1 text-xs font-mono font-bold" }, "404 \xB7 Catch-All Route (*)"), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "font-serif text-4xl font-bold text-stone-900" }, "This canvas hasn't been painted yet"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-stone-600" }, "The route", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono bg-stone-100 px-2 py-0.5 rounded text-stone-900" }, pathname), " ", "matched the ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded" }, "*"), " ", "fallback route in React Router v6."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex justify-center gap-3 pt-2" }, /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-2xl mx-auto px-4 sm:px-6 py-20 text-center space-y-5" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "lost-stamp inline-block px-3.5 py-1 font-mono text-xs font-bold text-stamp-700" }, "404 \xB7 Catch-All Route (*)"), /* @__PURE__ */ import_react4.default.createElement("h1", { className: "page-title" }, "This canvas hasn't been painted yet"), /* @__PURE__ */ import_react4.default.createElement("p", { className: "text-sm sm:text-base text-ink-600" }, "The route", " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono bg-ink-100 px-2 py-0.5 rounded text-ink-900" }, pathname), " ", "matched the ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded" }, "*"), " ", "fallback route in React Router v6."), /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex justify-center gap-3 pt-2" }, /* @__PURE__ */ import_react4.default.createElement(
       "button",
       {
         type: "button",
         onClick: () => navigate("/"),
-        className: "rounded-full bg-stone-900 text-amber-50 px-6 py-3 text-sm font-semibold"
+        className: "journal-button bg-ink-900 text-paper px-6 py-3 text-sm font-semibold hover:bg-ink-800"
       },
       "Back to Home"
     ), /* @__PURE__ */ import_react4.default.createElement(
@@ -26504,7 +26504,7 @@ function DashboardLayout() {
       {
         type: "button",
         onClick: () => navigate("/projects"),
-        className: "rounded-full bg-white border border-stone-300 text-stone-900 px-6 py-3 text-sm font-semibold"
+        className: "journal-button bg-paper border border-ink-900 text-ink-900 px-6 py-3 text-sm font-semibold hover:bg-ink-100"
       },
       "View Projects"
     )));
@@ -26514,26 +26514,26 @@ function DashboardLayout() {
     return /* @__PURE__ */ import_react4.default.createElement(
       "div",
       {
-        className: "fixed inset-0 z-50 bg-stone-950/50 backdrop-blur-xs flex items-center justify-center p-4",
+        className: "fixed inset-0 z-50 bg-ink-950/50 backdrop-blur-xs flex items-center justify-center p-4",
         role: "dialog",
         "aria-modal": "true",
         "aria-labelledby": "cheatsheet-title"
       },
-      /* @__PURE__ */ import_react4.default.createElement("div", { className: "max-w-lg w-full rounded-3xl bg-white border border-stone-200 p-6 shadow-2xl space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center justify-between border-b border-stone-100 pb-3" }, /* @__PURE__ */ import_react4.default.createElement("h2", { id: "cheatsheet-title", className: "font-serif text-xl font-bold text-stone-900" }, "React Router v6 SPA Architecture Notes"), /* @__PURE__ */ import_react4.default.createElement(
+      /* @__PURE__ */ import_react4.default.createElement("div", { className: "notes-sheet max-w-lg w-full p-6 space-y-4" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "flex items-center justify-between gap-3 border-b border-dashed border-ink-300 pb-3" }, /* @__PURE__ */ import_react4.default.createElement("h2", { id: "cheatsheet-title", className: "font-display text-2xl font-bold leading-tight text-ink-900" }, "React Router v6 SPA Architecture Notes"), /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "button",
           onClick: onClose,
-          className: "p-1.5 rounded-full hover:bg-stone-100 text-stone-500",
+          className: "p-1.5 rounded-full hover:bg-ink-100 text-ink-700",
           "aria-label": "Close cheat sheet"
         },
         /* @__PURE__ */ import_react4.default.createElement(X, { className: "w-5 h-5" })
-      )), /* @__PURE__ */ import_react4.default.createElement("ul", { className: "space-y-2.5 text-sm text-stone-700" }, /* @__PURE__ */ import_react4.default.createElement("li", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, "1. Shared Layout:"), " Persistent ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "<NavLink>"), " navigation and footer across all routes."), /* @__PURE__ */ import_react4.default.createElement("li", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, "2. Externalized Data:"), " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "projectsData"), " lives outside JSX for clean mapping and detail lookups."), /* @__PURE__ */ import_react4.default.createElement("li", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, "3. Dynamic Route Params:"), " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "/projects/:id"), " uses ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "useParams()"), " to render individual project case studies."), /* @__PURE__ */ import_react4.default.createElement("li", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, "4. Controlled Form:"), " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "/contact"), " manages inputs in React state and logs submissions to ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-stone-100 px-1 rounded" }, "console.log()"), ".")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pt-2 flex justify-end" }, /* @__PURE__ */ import_react4.default.createElement(
+      )), /* @__PURE__ */ import_react4.default.createElement("ul", { className: "space-y-2.5 text-sm text-ink-700" }, /* @__PURE__ */ import_react4.default.createElement("li", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, "1. Shared Layout:"), " Persistent ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "<NavLink>"), " navigation and footer across all routes."), /* @__PURE__ */ import_react4.default.createElement("li", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, "2. Externalized Data:"), " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "projectsData"), " lives outside JSX for clean mapping and detail lookups."), /* @__PURE__ */ import_react4.default.createElement("li", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, "3. Dynamic Route Params:"), " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "/projects/:id"), " uses ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "useParams()"), " to render individual project case studies."), /* @__PURE__ */ import_react4.default.createElement("li", null, /* @__PURE__ */ import_react4.default.createElement("strong", null, "4. Controlled Form:"), " ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "/contact"), " manages inputs in React state and logs submissions to ", /* @__PURE__ */ import_react4.default.createElement("code", { className: "font-mono text-xs bg-ink-100 px-1 rounded" }, "console.log()"), ".")), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pt-2 flex justify-end" }, /* @__PURE__ */ import_react4.default.createElement(
         "button",
         {
           type: "button",
           onClick: onClose,
-          className: "rounded-full bg-stone-900 text-amber-50 px-5 py-2 text-xs font-semibold"
+          className: "journal-button bg-ink-900 text-paper px-5 py-2 text-xs font-semibold hover:bg-ink-800"
         },
         "Got it"
       )))
@@ -26564,8 +26564,10 @@ function DashboardLayout() {
     return /* @__PURE__ */ import_react4.default.createElement(PhotoProvider, null, /* @__PURE__ */ import_react4.default.createElement(BrowserHashRouter, null, /* @__PURE__ */ import_react4.default.createElement(AppRoutes, null)));
   }
 
-  // week13/src/rebuild-static-main.jsx
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ import_react5.default.createElement(import_react5.default.StrictMode, null, /* @__PURE__ */ import_react5.default.createElement(App, null)));
+  // week13/week13 mon/src/main.jsx
+  (0, import_client.createRoot)(document.getElementById("root")).render(
+    /* @__PURE__ */ import_react5.default.createElement(import_react5.default.StrictMode, null, /* @__PURE__ */ import_react5.default.createElement(App, null))
+  );
 })();
 /*! Bundled license information:
 

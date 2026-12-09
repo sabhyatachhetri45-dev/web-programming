@@ -1,102 +1,100 @@
 /* ==========================================================================
-   Week 11 — portfolio gallery
-   Same paper-and-ink system as the Week 12 shop, so the portfolio feels like one place.
+   Week 11 — portfolio gallery, as a small museum.
+   The drawer object is a museum visit: a soft blue gallery wall, every project
+   hung in a brass frame with a cream placard under it, the filters are
+   admission-ticket stubs, and the quick view opens a lit display case.
+   Fonts and the page furniture (back link, round badge, hand-written note,
+   page turn) come from assets/drawer/base.css like every other week.
    ========================================================================== */
 
+/* Gaegu draws its curly quotes full-width, so the title read "I ’ ve". This is the same
+   Gaegu with the quote marks cut out of its range; they fall through to a system serif. */
+@font-face {
+  font-family: 'Gallery Gaegu';
+  src: url('../../assets/fonts/gaegu-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-2017, U+201A-201B, U+201E-FFFF;
+}
+
+@font-face {
+  font-family: 'Gallery Gaegu';
+  src: url('../../assets/fonts/gaegu-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-2017, U+201A-201B, U+201E-FFFF;
+}
+
+@font-face {
+  font-family: 'Gallery Quotes';
+  src: local('Georgia'), local('Times New Roman'), local('Noto Serif');
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
 :root {
-  --g-paper: #f6f1e9;
-  --g-surface: #fffdf9;
-  --g-sunk: #efe8dd;
-  --g-ink: #2a221c;
-  --g-ink-soft: #5c5249;
-  --g-muted: #8a7e72;
-  --g-line: #e7dfd3;
-  --g-line-strong: #d5c9b8;
-  --g-accent: #b4475e;
-  --g-on-ink: #fffaf3;
-  --g-shadow: 0 1px 2px rgb(42 34 28 / 5%), 0 18px 40px -22px rgb(42 34 28 / 30%);
+  --font-display: 'Gallery Gaegu', 'Gallery Quotes', 'Gowun Dodum', cursive;
 
-  /* Pastel backdrops behind each screenshot */
-  --g-tone-rose: #f3dde1;
-  --g-tone-butter: #f4ead0;
-  --g-tone-sky: #dde7ef;
-  --g-tone-lilac: #e6e0f1;
-  --g-tone-sage: #dfe9dc;
-  --g-tone-peach: #f5e1d3;
+  /* The wall. Text that sits straight on it uses --ink / --ink-soft (≥ 5:1). */
+  --ground: #9cc0d8;
+  --wall: #9cc0d8;
+  --wall-light: #b9d4e6;
+  --ink: #14233a;
+  --ink-soft: #2b4462;
 
-  --g-font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --g-font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  /* Placards and tickets are cream card stock with brown-black print. */
+  --paper: #fffaf0;
+  --paper-ink: #2a1d14;
+  --paper-soft: #5e4c3c;
+  --paper-line: #e3d5bf;
+
+  --brass: #c79a3e;
+  --brass-dark: #8a6420;
+  --brass-sheen: linear-gradient(
+    135deg,
+    #f7e6a8 0%,
+    #d6ad55 20%,
+    #a97b2b 45%,
+    #ebcd7c 68%,
+    #b4862f 100%
+  );
+
+  /* Ticket-punch red. 4.7:1 against the cream, so it works for text both ways round. */
+  --stamp: #c2412d;
+  --highlight: #f6dc8f;
+  --floor: #ddb383;
+  --floor-grain: #cf9f6c;
+
+  /* Pastel mats inside each frame, picked by the project's tone. */
+  --mat-rose: #f6e3e3;
+  --mat-butter: #f7eed4;
+  --mat-sky: #e2edf4;
+  --mat-lilac: #ebe5f4;
+  --mat-sage: #e3eedf;
+  --mat-peach: #f8e6d8;
+
+  --hang-shadow: 0 2px 3px rgb(20 35 58 / 25%), 0 26px 34px -20px rgb(20 35 58 / 65%);
   --g-header: 4rem;
-  --g-radius: 1.25rem;
   --g-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --focus: var(--ink);
+  --select: var(--highlight);
 
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --g-paper: #171310;
-    --g-surface: #211b17;
-    --g-sunk: #2a231d;
-    --g-ink: #f4ede3;
-    --g-ink-soft: #d2c7b9;
-    --g-muted: #a09385;
-    --g-line: #362d26;
-    --g-line-strong: #4a3f36;
-    --g-accent: #ec8fa2;
-    --g-on-ink: #1b1612;
-    --g-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 18px 40px -22px rgb(0 0 0 / 70%);
-
-    --g-tone-rose: #3a2529;
-    --g-tone-butter: #36301f;
-    --g-tone-sky: #222d36;
-    --g-tone-lilac: #2c2738;
-    --g-tone-sage: #243024;
-    --g-tone-peach: #3a2b22;
-
-    color-scheme: dark;
-  }
-}
-
 /* ---------- Base ---------- */
-/* Scoped base rules sit inside :where() so they never outrank component classes. */
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--g-header) + 5rem);
+  scroll-padding-top: calc(var(--g-header) + 6rem);
 }
 
 body {
-  margin: 0;
-  font-family: var(--g-font-sans);
-  line-height: 1.55;
-  color: var(--g-ink);
-  background: var(--g-paper);
-  -webkit-font-smoothing: antialiased;
+  /* Faint wallpaper stripes, the kind every old gallery room has. */
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 6%) 0 2.5rem, transparent 2.5rem 5rem),
+    var(--wall);
 }
 
-:where(.gallery) h1,
-:where(.gallery) h2,
-:where(.gallery) h3,
-:where(.gallery) p,
-:where(.gallery) dl,
-:where(.gallery) dd,
-:where(.gallery) ul {
-  margin: 0;
-}
-
-:where(.gallery) ul {
-  padding: 0;
-  list-style: none;
-}
-
-/* :where() keeps this at zero specificity so component classes can set link colours without !important. */
 :where(.gallery) a {
   color: inherit;
 }
@@ -109,16 +107,6 @@ body {
 
 :where(.gallery) button {
   cursor: pointer;
-}
-
-:where(.gallery) img {
-  display: block;
-  max-width: 100%;
-}
-
-:where(.gallery) :focus-visible {
-  outline: 2px solid var(--g-accent);
-  outline-offset: 3px;
 }
 
 .g-icon {
@@ -148,10 +136,10 @@ body {
   left: 0.75rem;
   padding: 0.6rem 1rem;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
-  color: var(--g-on-ink);
-  background: var(--g-ink);
+  color: var(--paper);
+  background: var(--ink);
   transform: translateY(-200%);
 }
 
@@ -159,12 +147,23 @@ body {
   transform: none;
 }
 
+/* A gallery wall label: small capitals with a brass rule in front. */
 .g-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--g-accent);
+  color: var(--ink);
+}
+
+.g-eyebrow::before {
+  width: 2rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--brass-sheen);
+  content: '';
 }
 
 /* ---------- Buttons ---------- */
@@ -174,12 +173,12 @@ body {
   gap: 0.45rem;
   align-items: center;
   justify-content: center;
-  min-height: 2.625rem;
+  min-height: 2.75rem;
   padding: 0 1.15rem;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 700;
   text-decoration: none;
   transition:
     background-color 160ms ease,
@@ -192,52 +191,56 @@ body {
 }
 
 .g-button--primary {
-  color: var(--g-on-ink);
-  background: var(--g-ink);
+  color: var(--paper);
+  background: var(--ink);
 }
 
 .g-button--primary:hover {
-  background: color-mix(in oklab, var(--g-ink) 86%, var(--g-accent));
+  background: #22395a;
 }
 
 .g-button--ghost {
-  border-color: var(--g-line-strong);
-  background: var(--g-surface);
+  border-color: var(--paper-line);
+  color: var(--paper-ink);
+  background: var(--paper);
 }
 
 .g-button--ghost:hover {
-  border-color: var(--g-ink);
+  border-color: var(--paper-ink);
 }
 
 .g-button--small {
-  min-height: 2.25rem;
-  padding: 0 0.9rem;
-  font-size: 0.85rem;
+  min-height: 2.5rem;
+  padding: 0 0.95rem;
+  font-size: 0.875rem;
 }
 
 .g-icon-button {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--g-line);
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1.5px solid var(--paper-line);
   border-radius: 50%;
-  background: var(--g-surface);
+  color: var(--paper-ink);
+  background: var(--paper);
 }
 
 .g-icon-button:hover {
-  border-color: var(--g-ink);
+  border-color: var(--paper-ink);
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header: the picture rail along the top of the wall ---------- */
 
 .g-header {
   position: sticky;
   z-index: 30;
   top: 0;
-  border-bottom: 1px solid var(--g-line);
-  background: color-mix(in srgb, var(--g-paper) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(14px);
+  background: color-mix(in srgb, var(--wall-light) 90%, transparent);
+  backdrop-filter: saturate(1.3) blur(12px);
+  box-shadow:
+    inset 0 -4px 0 var(--brass),
+    inset 0 -5px 0 var(--brass-dark);
 }
 
 .g-header__inner {
@@ -251,101 +254,227 @@ body {
   display: inline-flex;
   gap: 0.6rem;
   align-items: center;
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
   text-decoration: none;
+  color: var(--ink);
 }
 
 .g-brand__mark {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.1rem;
+  height: 2.1rem;
   border-radius: 50%;
-  font-family: var(--g-font-serif);
   font-size: 1.25rem;
-  font-weight: 400;
-  color: var(--g-on-ink);
-  background: var(--g-accent);
+  line-height: 1;
+  color: var(--paper-ink);
+  background: var(--brass-sheen);
+  box-shadow: inset 0 0 0 1.5px rgb(138 100 32 / 55%);
 }
 
 .g-nav {
   display: flex;
-  gap: 1.5rem;
-  font-size: 0.9rem;
-  font-weight: 550;
+  gap: 1.25rem;
+  font-size: 0.9375rem;
 }
 
 .g-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   text-decoration: none;
-  color: var(--g-ink-soft);
+  color: var(--ink-soft);
 }
 
 .g-nav a:hover {
-  color: var(--g-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--ink);
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: exhibition title wall + admission ticket ---------- */
 
 .g-hero {
-  padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  gap: 2.5rem;
+  align-items: end;
+  padding: 1.25rem 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+@media (min-width: 60rem) {
+  .g-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem;
+  }
+}
+
+.g-hero__text {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.g-hero__text .back-to-diary {
+  margin-bottom: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.g-hero__text .back-to-diary:hover {
+  color: var(--ink);
 }
 
 .g-hero__title {
-  max-width: 14ch;
-  margin-top: 0.75rem;
-  font-family: var(--g-font-serif);
-  font-size: clamp(2.75rem, 8vw, 5.5rem);
-  font-weight: 400;
-  line-height: 0.96;
-  letter-spacing: -0.02em;
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7.4vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  text-wrap: balance;
 }
 
 .g-hero__title em {
-  color: var(--g-accent);
+  font-style: normal;
+  background: linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 92%, transparent 92%);
+}
+
+/* The round, slightly rotated badge every week page carries next to its title. */
+.g-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6em;
+  height: 2.6em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.42em;
+  vertical-align: middle;
+  transform: rotate(-8deg);
+}
+
+.g-badge__icon {
+  width: 1.5em;
+  height: 1.5em;
 }
 
 .g-hero__copy {
   max-width: 36rem;
-  margin-top: 1.75rem;
   font-size: 1.0625rem;
-  color: var(--g-ink-soft);
+  color: var(--ink-soft);
   text-wrap: pretty;
+}
+
+/* The curator's note: a cream slip taped to the wall, written by hand. */
+.g-hero__note {
+  position: relative;
+  max-width: 30rem;
+  margin-top: 0.5rem;
+  padding: 0.7rem 1.1rem 0.6rem;
+  font-family: var(--font-hand);
+  font-size: 1.625rem;
+  line-height: 1.15;
+  color: var(--stamp);
+  background: var(--paper);
+  box-shadow: 0 10px 16px -12px rgb(20 35 58 / 60%);
+  transform: rotate(-1.2deg);
+}
+
+.g-hero__note::before {
+  position: absolute;
+  top: -0.55rem;
+  left: 1.25rem;
+  width: 3.5rem;
+  height: 1.1rem;
+  background: rgb(246 220 143 / 75%);
+  transform: rotate(-4deg);
+  content: '';
+}
+
+/* ---------- The admission ticket (stats) ---------- */
+
+.g-ticket-wrap {
+  justify-self: start;
+  filter: drop-shadow(0 14px 14px rgb(20 35 58 / 32%));
+  transform: rotate(2deg);
+}
+
+@media (min-width: 60rem) {
+  .g-ticket-wrap {
+    justify-self: end;
+    margin-bottom: 1rem;
+  }
+}
+
+.g-ticket {
+  --stub: 3rem;
+
+  display: grid;
+  grid-template-columns: var(--stub) auto;
+  color: var(--paper-ink);
+  background:
+    linear-gradient(90deg, var(--stamp) var(--stub), var(--paper) var(--stub));
+  border-radius: 0.5rem;
+  /* Two half-height layers, each punching a notch where the stub tears off. */
+  mask:
+    radial-gradient(circle 0.6rem at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 0.6rem at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.g-ticket__stub {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--paper);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
 .g-stats {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2.5rem;
-  margin-top: 2.5rem;
+  border-left: 2px dashed var(--paper-line);
 }
 
 .g-stats div {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 1.1rem 1.15rem 1rem;
+}
+
+.g-stats div + div {
+  border-left: 1px solid var(--paper-line);
 }
 
 .g-stats dt {
   font-size: 0.8125rem;
-  color: var(--g-muted);
+  white-space: nowrap;
+  color: var(--paper-soft);
 }
 
 .g-stats dd {
-  font-family: var(--g-font-serif);
-  font-size: 2.25rem;
-  line-height: 1.1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Filter bar (sticks under the header) ---------- */
+/* ---------- Filter bar: ticket stubs along the rail ---------- */
 
 .g-filterbar {
   position: sticky;
   z-index: 20;
   top: var(--g-header);
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
   padding: 0.85rem 0;
-  border-bottom: 1px solid var(--g-line);
-  background: color-mix(in srgb, var(--g-paper) 92%, transparent);
-  backdrop-filter: saturate(1.4) blur(14px);
+  background: color-mix(in srgb, var(--wall) 90%, transparent);
+  backdrop-filter: saturate(1.3) blur(12px);
+  box-shadow: 0 1px 0 rgb(20 35 58 / 14%);
 }
 
 .g-filterbar__inner {
@@ -360,54 +489,71 @@ body {
   grid-column: 1 / -1;
   gap: 0.5rem;
   min-width: 0;
+  /* Room for the focus ring, which would otherwise be clipped by the scroll box. */
+  padding: 4px;
+  margin: -4px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
+/* The ticket shape lives on ::before, so its notches (a mask) never clip the focus ring. */
 .g-chip {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   flex: none;
-  gap: 0.45rem;
   align-items: center;
-  height: 2.375rem;
-  padding: 0 0.6rem 0 1rem;
-  border: 1px solid var(--g-line-strong);
-  border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 550;
-  background: var(--g-surface);
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease;
+  height: 2.75rem;
+  padding: 0 0 0 0.95rem;
+  border: 0;
+  border-radius: 0.3rem;
+  font-size: 0.9375rem;
+  color: var(--paper-ink);
+  background: transparent;
+  transition: transform 180ms var(--g-ease);
+}
+
+.g-chip::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 0.3rem;
+  background: var(--paper);
+  mask:
+    radial-gradient(circle 0.3rem at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 0.3rem at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  transition: background-color 160ms ease;
+  content: '';
 }
 
 .g-chip:hover {
-  border-color: var(--g-ink);
+  transform: translateY(-2px) rotate(-1deg);
 }
 
 .g-chip[aria-pressed='true'] {
-  border-color: var(--g-ink);
-  color: var(--g-on-ink);
-  background: var(--g-ink);
+  color: var(--paper);
+}
+
+.g-chip[aria-pressed='true']::before {
+  background: var(--stamp);
 }
 
 .g-chip__count {
   display: grid;
   place-items: center;
-  min-width: 1.4rem;
-  height: 1.4rem;
-  padding: 0 0.35rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  align-self: stretch;
+  min-width: 2.3rem;
+  margin-left: 0.75rem;
+  padding: 0 0.7rem 0 0.6rem;
+  border-left: 2px dashed var(--paper-line);
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
-  color: var(--g-muted);
-  background: var(--g-sunk);
+  color: var(--paper-soft);
 }
 
 .g-chip[aria-pressed='true'] .g-chip__count {
-  color: var(--g-ink);
-  background: var(--g-on-ink);
+  border-left-color: rgb(255 250 240 / 55%);
+  color: var(--paper);
 }
 
 .g-search {
@@ -419,23 +565,24 @@ body {
 .g-search__icon {
   position: absolute;
   left: 0.9rem;
-  color: var(--g-muted);
+  color: var(--paper-soft);
   pointer-events: none;
 }
 
 .g-search__input {
   width: 100%;
-  height: 2.5rem;
-  padding: 0 2.5rem 0 2.5rem;
-  border: 1px solid var(--g-line-strong);
-  border-radius: 999px;
-  font-size: 0.9rem;
-  background: var(--g-surface);
+  height: 2.75rem;
+  padding: 0 2.75rem 0 2.6rem;
+  border: 1.5px solid transparent;
+  border-radius: 0.4rem;
+  font-size: 0.9375rem;
+  color: var(--paper-ink);
+  background: var(--paper);
   appearance: none;
 }
 
 .g-search__input::placeholder {
-  color: var(--g-muted);
+  color: var(--paper-soft);
 }
 
 .g-search__input::-webkit-search-cancel-button {
@@ -443,46 +590,51 @@ body {
 }
 
 .g-search__input:hover {
-  border-color: var(--g-muted);
+  border-color: var(--paper-line);
 }
 
 .g-search__input:focus-visible {
-  outline: 2px solid var(--g-accent);
+  border-color: var(--ink);
+  border-radius: 0.4rem;
+  outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
 
 .g-search__clear,
 .g-search__hint {
   position: absolute;
-  right: 0.5rem;
+  right: 0.55rem;
 }
 
 .g-search__clear {
   display: grid;
   place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2rem;
+  height: 2rem;
   border: 0;
   border-radius: 50%;
-  background: var(--g-sunk);
+  color: var(--paper-ink);
+  background: #f1e6d3;
 }
 
 .g-search__hint {
   display: grid;
   place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 1px solid var(--g-line-strong);
-  border-radius: 0.375rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--paper-line);
+  border-radius: 0.3rem;
   font-family: inherit;
-  font-size: 0.75rem;
-  color: var(--g-muted);
+  font-size: 0.8125rem;
+  color: var(--paper-soft);
 }
 
 .g-filterbar__count {
-  font-size: 0.85rem;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1;
   white-space: nowrap;
-  color: var(--g-muted);
+  color: var(--ink);
 }
 
 @media (min-width: 52rem) {
@@ -497,25 +649,30 @@ body {
   }
 }
 
-/* ---------- Project grid ---------- */
+/* ---------- The exhibits ---------- */
 
 .g-grid {
   display: grid;
-  gap: 2.5rem 2rem;
-  padding-bottom: 5rem;
+  gap: 3rem 2rem;
+  padding-bottom: 3rem;
 }
 
 @media (min-width: 48rem) {
   .g-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3.5rem 2.5rem;
+    gap: 4rem 3rem;
   }
 }
 
 .g-card {
+  position: relative;
   display: flex;
   height: 100%;
   flex-direction: column;
+  padding-top: 2.5rem;
+  /* A pool of light from the ceiling spot around the frame. Centred below the card's top
+     edge so it has faded out by then, instead of stopping on a hard line. */
+  background: radial-gradient(ellipse 66% 34% at 50% 30%, rgb(255 249 228 / 60%), transparent 70%);
   animation: g-rise 420ms var(--g-ease) both;
 }
 
@@ -526,65 +683,105 @@ body {
   }
 }
 
+/* The hanging wire: two thin lines meeting at a brass hook. */
+.g-card::before {
+  position: absolute;
+  top: 0.4rem;
+  left: 50%;
+  width: 46%;
+  height: 2.35rem;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.8px), rgb(20 35 58 / 55%) calc(50% - 0.8px) calc(50% + 0.8px), transparent calc(50% + 0.8px)) left / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent calc(50% - 0.8px), rgb(20 35 58 / 55%) calc(50% - 0.8px) calc(50% + 0.8px), transparent calc(50% + 0.8px)) right / 50% 100% no-repeat;
+  transform: translateX(-50%);
+  content: '';
+}
+
+.g-card::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--brass-sheen);
+  box-shadow: 0 0 0 1.5px var(--brass-dark), 0 2px 3px rgb(20 35 58 / 40%);
+  transform: translateX(-50%);
+  content: '';
+}
+
+/* The brass frame. */
 .g-card__media {
   position: relative;
-  overflow: hidden;
-  padding: 7% 7% 0;
-  border-radius: var(--g-radius);
-  background: var(--g-tone-rose);
+  z-index: 1;
+  padding: 0.8rem;
+  border-radius: 0.2rem;
+  background: var(--brass-sheen);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 246 214 / 70%),
+    inset 0 0 0 3px rgb(138 100 32 / 45%),
+    var(--hang-shadow);
+  transition: transform 400ms var(--g-ease);
 }
 
-.g-card[data-tone='butter'] .g-card__media {
-  background: var(--g-tone-butter);
+.g-card:hover .g-card__media {
+  transform: translateY(-3px) rotate(-0.4deg);
 }
 
-.g-card[data-tone='sky'] .g-card__media {
-  background: var(--g-tone-sky);
+/* The mat (passe-partout) inside the frame, tinted per project. */
+.g-card__mat {
+  padding: clamp(0.85rem, 3vw, 1.5rem);
+  background: var(--mat-rose);
+  box-shadow:
+    inset 0 0 0 1px rgb(138 100 32 / 40%),
+    inset 2px 3px 6px rgb(42 29 20 / 16%);
 }
 
-.g-card[data-tone='lilac'] .g-card__media {
-  background: var(--g-tone-lilac);
+.g-card[data-tone='butter'] .g-card__mat {
+  background: var(--mat-butter);
 }
 
-.g-card[data-tone='sage'] .g-card__media {
-  background: var(--g-tone-sage);
+.g-card[data-tone='sky'] .g-card__mat {
+  background: var(--mat-sky);
 }
 
-.g-card[data-tone='peach'] .g-card__media {
-  background: var(--g-tone-peach);
+.g-card[data-tone='lilac'] .g-card__mat {
+  background: var(--mat-lilac);
 }
 
-.g-card__media img {
+.g-card[data-tone='sage'] .g-card__mat {
+  background: var(--mat-sage);
+}
+
+.g-card[data-tone='peach'] .g-card__mat {
+  background: var(--mat-peach);
+}
+
+.g-card__mat img {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
-  border-radius: 0.6rem 0.6rem 0 0;
   object-fit: cover;
   object-position: top;
-  box-shadow: var(--g-shadow);
-  transition: transform 500ms var(--g-ease);
-}
-
-.g-card:hover .g-card__media img {
-  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px rgb(42 29 20 / 22%);
 }
 
 .g-card__preview {
   position: absolute;
-  right: 1rem;
-  bottom: 1rem;
+  right: 1.5rem;
+  bottom: 1.5rem;
   display: inline-flex;
   gap: 0.4rem;
   align-items: center;
-  height: 2.375rem;
-  padding: 0 1rem;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
   border: 0;
   border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--g-on-ink);
-  background: var(--g-ink);
-  box-shadow: var(--g-shadow);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--paper);
+  background: var(--ink);
+  box-shadow: 0 8px 16px -8px rgb(20 35 58 / 70%);
   transition:
     opacity 200ms ease,
     transform 300ms var(--g-ease);
@@ -604,53 +801,75 @@ body {
   }
 }
 
+/* The placard: cream card stock pinned under the frame. */
 .g-card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding-top: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.3rem 1.25rem;
+  border-radius: 0.2rem;
+  color: var(--paper-ink);
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px rgb(20 35 58 / 8%),
+    0 12px 18px -14px rgb(20 35 58 / 60%);
 }
 
 .g-card__meta {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--g-muted);
+  color: var(--paper-soft);
 }
 
 .g-card__title {
-  margin-top: 0.35rem;
-  font-family: var(--g-font-serif);
-  font-size: clamp(1.75rem, 3vw, 2.1rem);
-  font-weight: 400;
-  line-height: 1.1;
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.05;
 }
 
 .g-card__description {
   max-width: 34rem;
-  margin-top: 0.6rem;
-  font-size: 0.95rem;
-  color: var(--g-ink-soft);
+  margin-top: 0.5rem;
+  font-size: 0.9688rem;
+  color: var(--paper-soft);
   text-wrap: pretty;
+}
+
+.g-medium {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.g-medium__label {
+  font-family: var(--font-hand);
+  font-size: 1.375rem;
+  line-height: 1;
+  color: var(--stamp);
 }
 
 .g-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: 1rem;
 }
 
 .g-tag {
-  padding: 0.2rem 0.65rem;
-  border: 1px solid var(--g-line);
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 550;
-  color: var(--g-ink-soft);
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--paper-line);
+  border-radius: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--paper-ink);
+  background: #fdf3e1;
 }
 
 .g-card__actions {
@@ -661,31 +880,42 @@ body {
   padding-top: 1.25rem;
 }
 
-/* ---------- Empty state ---------- */
+/* Keeps the buttons off the tags when the description is short. */
+.g-card__actions::before {
+  flex-basis: 100%;
+  margin-bottom: 0.4rem;
+  border-top: 1.5px dashed var(--paper-line);
+  content: '';
+}
+
+/* ---------- Empty state: a bare spot on the wall ---------- */
 
 .g-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 5rem;
-  padding: 4rem 1.5rem;
-  border: 1px dashed var(--g-line-strong);
-  border-radius: var(--g-radius);
+  margin-bottom: 3rem;
+  padding: 3.5rem 1.5rem;
+  border: 2px dashed rgb(20 35 58 / 40%);
+  border-radius: 0.3rem;
   text-align: center;
+  color: var(--ink);
+  background: rgb(255 250 240 / 35%);
 }
 
 .g-empty__title {
-  font-family: var(--g-font-serif);
-  font-size: 2rem;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
   line-height: 1.1;
 }
 
 .g-empty__copy {
   margin: 0.5rem 0 1.5rem;
-  color: var(--g-muted);
+  color: var(--ink-soft);
 }
 
-/* ---------- Quick view dialog ---------- */
+/* ---------- Quick view: the lit display case ---------- */
 
 .g-dialog {
   width: min(100% - 2rem, 72rem);
@@ -693,11 +923,14 @@ body {
   height: min(100dvh - 2rem, 52rem);
   max-height: none;
   padding: 0;
-  border: 1px solid var(--g-line);
-  border-radius: var(--g-radius);
-  color: var(--g-ink);
-  background: var(--g-surface);
-  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 50%);
+  border: 0;
+  border-radius: 0.4rem;
+  color: var(--paper-ink);
+  background: var(--paper);
+  box-shadow:
+    0 0 0 0.45rem var(--brass),
+    0 0 0 0.55rem var(--brass-dark),
+    0 40px 80px -30px rgb(0 0 0 / 55%);
 }
 
 .g-dialog[open] {
@@ -705,7 +938,7 @@ body {
 }
 
 .g-dialog::backdrop {
-  background: rgb(23 19 16 / 55%);
+  background: rgb(20 35 58 / 62%);
   backdrop-filter: blur(3px);
 }
 
@@ -729,14 +962,14 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0.85rem 1rem 0.85rem 1.25rem;
-  border-bottom: 1px solid var(--g-line);
+  border-bottom: 1.5px dashed var(--paper-line);
 }
 
 .g-dialog__title {
-  font-family: var(--g-font-serif);
-  font-size: 1.5rem;
-  font-weight: 400;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.05;
 }
 
 .g-dialog__actions {
@@ -749,46 +982,64 @@ body {
   display: inline-flex;
   padding: 0.2rem;
   border-radius: 999px;
-  background: var(--g-sunk);
+  background: #f1e6d3;
 }
 
 .g-segmented button {
   display: inline-flex;
   gap: 0.35rem;
   align-items: center;
-  height: 2rem;
-  padding: 0 0.85rem;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
   border: 0;
   border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--g-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--paper-soft);
   background: transparent;
 }
 
 .g-segmented button[aria-pressed='true'] {
-  color: var(--g-ink);
-  background: var(--g-surface);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+  color: var(--paper);
+  background: var(--ink);
 }
 
+/* The case itself: wall colour inside, a strip light along the top, a sheen across the glass. */
 .g-dialog__stage {
+  position: relative;
   display: grid;
   flex: 1;
   min-height: 0;
   place-items: stretch center;
-  padding: 1rem;
-  background: var(--g-sunk);
-  border-radius: 0 0 var(--g-radius) var(--g-radius);
+  padding: 1.5rem 1rem 1rem;
+  border-radius: 0 0 0.4rem 0.4rem;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgb(255 249 228 / 75%), transparent 75%),
+    var(--wall);
+}
+
+.g-dialog__stage::before {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 0.3rem;
+  border-radius: 0 0 0.3rem 0.3rem;
+  background: #fff6da;
+  box-shadow: 0 0 18px 4px rgb(255 240 190 / 80%);
+  content: '';
 }
 
 .g-dialog__frame {
   width: 100%;
   height: 100%;
   border: 0;
-  border-radius: 0.75rem;
+  border-radius: 0.2rem;
   background: #fff;
-  box-shadow: var(--g-shadow);
+  box-shadow:
+    0 0 0 0.4rem var(--brass),
+    0 0 0 0.5rem var(--brass-dark),
+    var(--hang-shadow);
   transition: width 360ms var(--g-ease);
 }
 
@@ -804,12 +1055,62 @@ body {
   .g-segmented span {
     display: none;
   }
+
+  .g-dialog__stage {
+    padding: 1.25rem 0.85rem 0.85rem;
+  }
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Page turn and the gallery floor ---------- */
 
+.g-page-turn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1.5px dashed rgb(20 35 58 / 30%);
+}
+
+.g-page-turn a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+/* The exercises link sits centred between the two week links. */
+.g-page-turn a:nth-child(2) {
+  margin-inline: auto;
+}
+
+/* On a phone the three don't fit on one line: weeks either side, exercises on its own row. */
+@media (max-width: 36rem) {
+  .g-page-turn a:nth-child(2) {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
+.g-page-turn a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  color: var(--ink);
+}
+
+/* A white skirting board, then oak boards. */
 .g-footer {
-  border-top: 1px solid var(--g-line);
+  border-top: 0.6rem solid #f6f1e6;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7.5rem, rgb(120 78 38 / 22%) 7.5rem calc(7.5rem + 1px)),
+    repeating-linear-gradient(0deg, var(--floor) 0 1.6rem, var(--floor-grain) 1.6rem calc(1.6rem + 1px));
+  box-shadow: inset 0 6px 10px -6px rgb(60 40 20 / 40%);
 }
 
 .g-footer__inner {
@@ -819,21 +1120,23 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 2rem 0;
-  font-size: 0.85rem;
-  color: var(--g-muted);
+  font-size: 0.875rem;
+  color: var(--paper-ink);
 }
 
 .g-back {
   display: inline-flex;
   gap: 0.4rem;
   align-items: center;
-  font-weight: 600;
+  min-height: 2.75rem;
+  font-weight: 700;
   text-decoration: none;
-  color: var(--g-ink);
+  color: var(--paper-ink);
 }
 
 .g-back:hover {
-  color: var(--g-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -844,6 +1147,11 @@ body {
   .g-dialog::backdrop {
     animation-duration: 1ms !important;
     transition-duration: 1ms !important;
+  }
+
+  .g-card:hover .g-card__media,
+  .g-chip:hover {
+    transform: none;
   }
 
   html {

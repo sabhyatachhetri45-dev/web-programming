@@ -1,0 +1,94 @@
+/*
+  Tailwind entry for the Week 13 Monday travel journal.
+  Compiled once into ../tailwind-generated.css (there is no build step on
+  GitHub Pages for this folder), so every class App.jsx uses must exist when
+  this file is compiled. Rebuild both outputs after editing App.jsx:
+
+    npx @tailwindcss/cli -i "week13/week13 mon/src/tailwind.css" -o "week13/week13 mon/tailwind-generated.css"
+    npx esbuild "week13/week13 mon/src/main.jsx" --bundle --format=iife --outfile="week13/week13 mon/rebuild-app.js"
+
+  (run from the repo root with react@18.3.1, react-dom@18.3.1, lucide-react,
+  esbuild, tailwindcss@4 and @tailwindcss/cli installed somewhere Node can find).
+*/
+@import "tailwindcss" source(none);
+@source "./App.jsx";
+
+/*
+  Colour names describe the journal, not Tailwind's defaults, so a class reads
+  as what it paints: ink for text and lines, sea for the teal cover and links,
+  coral for highlights, sun for the mustard tab, moss for "correct", stamp for
+  "error". Shades follow Tailwind's 50–950 lightness steps.
+*/
+@theme {
+  --font-sans: "Gowun Dodum", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-display: "Gaegu", "Gowun Dodum", cursive;
+  --font-hand: "Nanum Pen Script", "Gaegu", cursive;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 11px labels are used all over the demo browsers */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1.45;
+
+  --color-paper: #fdf8ec;
+  --color-kraft: #d9bd92;
+
+  --color-ink-50: #fbf7ee;
+  --color-ink-100: #f1e9d8;
+  --color-ink-200: #e2d6bf;
+  --color-ink-300: #c9bca3;
+  --color-ink-400: #7f857d;
+  --color-ink-500: #5b6763;
+  --color-ink-600: #465350;
+  --color-ink-700: #34423f;
+  --color-ink-800: #22322f;
+  --color-ink-900: #15302e;
+  --color-ink-950: #0b1f1e;
+
+  --color-sea-50: #e9f6f3;
+  --color-sea-100: #cfece6;
+  --color-sea-200: #a5d9cf;
+  --color-sea-300: #6fc0b3;
+  --color-sea-400: #3ba396;
+  --color-sea-500: #1f877b;
+  --color-sea-600: #146f65;
+  --color-sea-700: #0f5c54;
+  --color-sea-800: #0c4b45;
+  --color-sea-900: #0a3c38;
+  --color-sea-950: #062624;
+
+  --color-coral-50: #fff2ed;
+  --color-coral-100: #ffe0d5;
+  --color-coral-200: #ffc4b0;
+  --color-coral-300: #ff9f82;
+  --color-coral-400: #f77b5a;
+  --color-coral-500: #e65e3d;
+  --color-coral-600: #c7472b;
+  --color-coral-700: #a33822;
+  --color-coral-800: #832e1f;
+  --color-coral-900: #69281d;
+  --color-coral-950: #3a120b;
+
+  --color-sun-100: #feeec2;
+  --color-sun-200: #fcdc87;
+  --color-sun-300: #f6c64d;
+  --color-sun-700: #80540d;
+
+  --color-moss-50: #eef7ec;
+  --color-moss-100: #d9eed4;
+  --color-moss-200: #b4dcac;
+  --color-moss-500: #3f8a37;
+  --color-moss-600: #2f6e2b;
+  --color-moss-700: #285a26;
+  --color-moss-800: #224822;
+  --color-moss-900: #1c3b1d;
+  --color-moss-950: #0f2510;
+
+  --color-stamp-50: #fdf0ef;
+  --color-stamp-100: #fbdcda;
+  --color-stamp-200: #f3b8b4;
+  --color-stamp-600: #bd3529;
+  --color-stamp-700: #a02c22;
+  --color-stamp-800: #82261e;
+
+  --shadow-paper: 0 1px 0 rgb(21 48 46 / 0.06), 0 14px 30px -18px rgb(21 48 46 / 0.35);
+}

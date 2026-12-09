@@ -8,6 +8,7 @@ const PATHS = {
   desktop: 'M4 5h16v11H4zM9 20h6M12 16v4',
   mobile: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 15h2',
   arrowLeft: 'M19 12H5m6-6-6 6 6 6',
+  frame: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M16 8.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
 };
 
 export function Icon({ name, className = 'g-icon' }) {

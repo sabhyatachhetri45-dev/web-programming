@@ -59,28 +59,47 @@ export function ProjectGallery() {
 
       <main id="top">
         <section className="g-shell g-hero" aria-labelledby="g-hero-title">
-          <p className="g-eyebrow">Week 11 · Portfolio gallery</p>
-          <h1 className="g-hero__title" id="g-hero-title">
-            Things I’ve <em>made</em> this semester.
-          </h1>
-          <p className="g-hero__copy">
-            Web programming coursework and a few personal projects — from first API calls to React
-            apps. Filter by technology, search, or open a quick preview without leaving the page.
-          </p>
-          <dl className="g-stats">
-            <div>
-              <dt>Projects</dt>
-              <dd>{PROJECTS.length}</dd>
+          <div className="g-hero__text">
+            <a className="back-to-diary" href="../index.html#weekly">
+              <span aria-hidden="true">←</span> back to the diary
+            </a>
+            <p className="g-eyebrow">Week 11 · Portfolio gallery</p>
+            <h1 className="g-hero__title" id="g-hero-title">
+              Things I’ve <em>made</em> this semester.{' '}
+              <span className="g-badge" aria-hidden="true">
+                <Icon name="frame" className="g-badge__icon" />
+              </span>
+            </h1>
+            <p className="g-hero__copy">
+              Web programming coursework and a few personal projects — from first API calls to React
+              apps. Filter by technology, search, or open a quick preview without leaving the page.
+            </p>
+            <p className="g-hero__note">a tiny museum of everything I built this term. please touch the exhibits.</p>
+          </div>
+
+          {/* The stats are printed on an admission ticket; the wrapper carries the shadow because the
+              ticket's mask (the punched notches) would clip a shadow drawn on the ticket itself. */}
+          <div className="g-ticket-wrap">
+            <div className="g-ticket">
+              <p className="g-ticket__stub" aria-hidden="true">
+                admit one
+              </p>
+              <dl className="g-stats">
+                <div>
+                  <dt>Projects</dt>
+                  <dd>{PROJECTS.length}</dd>
+                </div>
+                <div>
+                  <dt>Course weeks</dt>
+                  <dd>{WEEK_COUNT}</dd>
+                </div>
+                <div>
+                  <dt>Technologies</dt>
+                  <dd>{TECH_FILTERS.length - 1}</dd>
+                </div>
+              </dl>
             </div>
-            <div>
-              <dt>Course weeks</dt>
-              <dd>{WEEK_COUNT}</dd>
-            </div>
-            <div>
-              <dt>Technologies</dt>
-              <dd>{TECH_FILTERS.length - 1}</dd>
-            </div>
-          </dl>
+          </div>
         </section>
 
         <section className="g-work" id="work" aria-labelledby="g-work-title">
@@ -109,6 +128,16 @@ export function ProjectGallery() {
             />
           </div>
         </section>
+
+        <nav className="g-shell g-page-turn" aria-label="Week 11 pages">
+          <a href="../week10/index.html">
+            <span aria-hidden="true">←&nbsp;</span>Week 10
+          </a>
+          <a href="./coursework.html">this week’s exercises</a>
+          <a href="../week12/">
+            Week 12<span aria-hidden="true">&nbsp;→</span>
+          </a>
+        </nav>
       </main>
 
       <footer className="g-footer">

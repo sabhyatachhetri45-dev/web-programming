@@ -58,6 +58,9 @@ jobs:
           npm ci --prefix week14
           npm run build --prefix week14
           rm -rf week14/node_modules
+          # week14/index.html is the unbuilt Vite entry, so on Pages it would load a blank page.
+          # The built app lives in dist/, so the folder URL just forwards there.
+          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=dist/"><title>Week 14</title><a href="dist/">Week 14</a>\n' > week14/index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

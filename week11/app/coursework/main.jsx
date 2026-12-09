@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
+// The portfolio's shared fonts and resets, so these exercises sit in the same diary as every week.
+import '../../../assets/drawer/base.css';
 import './style.css';
 
 const links = [
@@ -17,8 +19,11 @@ const currentPage = window.location.pathname.split('/').pop();
 function Header() {
   return <header className="site-header"><a className="brand" href="./coursework.html">React Lab <span>Week 11</span></a><nav aria-label="Week 11 pages">{links.map(([href, label]) => <a key={href} href={`./${href}`} aria-current={currentPage===href?'page':undefined}>{label}</a>)}</nav></header>;
 }
+// A small framed picture for the round badge beside every page title.
+const FRAME_ICON = 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M16 8.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z';
+
 function Layout({ title, intro, children }) {
-  return <main className="page"><Header/><section className="intro"><p className="eyebrow">WEB PROGRAMMING · WEEK 11</p><h1>{title}<span>.</span></h1><p className="intro-copy">{intro}</p></section>{children}<footer className="footer"><a href="./coursework.html">Week 11 exercise menu</a><span>React components · practice project</span></footer></main>;
+  return <main className="page"><Header/><section className="intro"><a className="back-to-diary" href="../index.html#weekly"><span aria-hidden="true">←</span> back to the diary</a><p className="eyebrow">WEB PROGRAMMING · WEEK 11</p><h1>{title}<span className="dot">.</span>{' '}<span className="room-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d={FRAME_ICON}/></svg></span></h1><p className="intro-copy">{intro}</p><p className="intro-note">the museum workshop, where every exhibit was practised first.</p></section>{children}<nav className="page-turn" aria-label="Week 11 pages"><a href="./index.html"><span aria-hidden="true">←&nbsp;</span>the project gallery</a><a href="../week12/">Week 12<span aria-hidden="true">&nbsp;→</span></a></nav><footer className="footer"><a href="./coursework.html">Week 11 exercise menu</a><span>React components · practice project</span></footer></main>;
 }
 function Home() {
   return <Layout title="Week 11 coursework" intro="A set of React component exercises, collected alongside the existing project gallery."><section className="card-grid">{links.map(([href,label],i)=><a className="card link-card" href={`./${href}`} key={href}><span className="eyebrow">EXERCISE 0{i+1}</span><h2>{label}</h2><span className="more">Open exercise ↗</span></a>)}</section><p className="note">These pages are additional coursework examples; the existing Week 11 project gallery remains available at <a href="./index.html">index.html</a>.</p></Layout>;

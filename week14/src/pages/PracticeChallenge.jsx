@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+import { LoadingState } from '../components/LoadingState.jsx';
+import { RepoCard } from '../components/RepoCard.jsx';
 
-export default function PracticeChallenge() {
+export function PracticeChallenge() {
   const [usernameInput, setUsernameInput] = useState('sabhyatachhetri45-dev');
   const [searchedUser, setSearchedUser] = useState('sabhyatachhetri45-dev');
   const [repos, setRepos] = useState([]);
@@ -47,7 +49,7 @@ export default function PracticeChallenge() {
   }
 
   return <div className="container page-content">
-    <div className="card explorer-header">
+    <div className="explorer-header explorer-header--practice">
       <div><span className="pill-tag">Practice Challenge · Page 13</span><h1>GitHub Repository Explorer</h1><p className="muted">Enter a GitHub username to fetch their 10 most recently updated repositories.</p></div>
       <form className="explorer-form" onSubmit={handleSubmit}><label className="sr-only" htmlFor="challenge-user">GitHub username</label><input id="challenge-user" type="text" value={usernameInput} onChange={(event) => setUsernameInput(event.target.value)} placeholder="GitHub username…" autoComplete="off" /><button type="submit" className="primary-btn">Search</button></form>
     </div>
@@ -57,13 +59,19 @@ export default function PracticeChallenge() {
       <div className="dropdown-wrap"><label htmlFor="bonus-lang-filter">Language filter:</label><select id="bonus-lang-filter" value={languageFilter} onChange={(event) => setLanguageFilter(event.target.value)} disabled={loading || Boolean(error) || repos.length === 0}>{languageOptions.map((lang) => <option key={lang} value={lang}>{lang === 'All' ? 'All languages' : lang}</option>)}</select></div>
     </div>
 
-    {loading && <div className="spinner-wrap" role="status" aria-live="polite"><div className="spinner" /><p>Fetching repositories…</p></div>}
+    {loading && <LoadingState label="Fetching repositories…" />}
     {error && <div className="error-box" role="alert">{error}</div>}
-    {!loading && !error && displayedRepos.length === 0 && <div className="spinner-wrap"><p>No repositories found for this selection.</p></div>}
-    {!loading && !error && displayedRepos.length > 0 && <div className="repo-grid">{displayedRepos.map((repo) => <a key={repo.id} href={repo.html_url} target="_blank" rel="noopener noreferrer" className="card repo-link-card">
-      <div className="repo-top"><h3>{repo.name}</h3><span className="star-chip">★ {repo.stargazers_count}</span></div>
-      <p className="repo-desc">{repo.description || 'No description provided.'}</p>
-      <div className="repo-bottom"><span className="lang-dot-label">{repo.language || 'Unknown'}</span><span className="muted">Updated {new Date(repo.updated_at).toLocaleDateString()}</span></div>
-    </a>)}</div>}
+    {!loading && !error && displayedRepos.length === 0 && <div className="empty-state"><p>No repositories found for this selection.</p></div>}
+    {!loading && !error && displayedRepos.length > 0 && (
+      <ul className="repo-grid">
+        {displayedRepos.map((repo, index) => (
+          <li key={repo.id} className="pocket">
+            <RepoCard repo={repo} number={index + 1} href={repo.html_url} fallbackDescription="No description provided." fallbackLanguage="Unknown">
+              <span className="muted">Updated {new Date(repo.updated_at).toLocaleDateString()}</span>
+            </RepoCard>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>;
 }

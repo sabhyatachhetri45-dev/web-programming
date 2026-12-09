@@ -1,10 +1,10 @@
-/* Week 12 React state exercises; palette follows the shopping cart theme. */
+/* Week 12 React state exercises; colours and fonts come from the stationery-shop tokens in styles.css. */
 
 .state-exercises {
   max-width: 82rem;
-  margin: 3rem auto 0;
-  padding: 3rem var(--gutter) 0;
-  border-top: 1px solid var(--line);
+  margin: 3.5rem auto 0;
+  padding: 3rem 0 0;
+  border-top: 1.5px dashed rgb(38 48 70 / 35%);
 }
 
 .state-page-header {
@@ -15,17 +15,16 @@
 
 .state-page-header__eyebrow {
   color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1.1;
 }
 
 .state-page-header h2 {
   margin-top: 0.4rem;
-  font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 6vw, 4rem);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 3.75rem);
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -42,12 +41,40 @@
 }
 
 .state-card {
+  position: relative;
   min-width: 0;
-  padding: clamp(1.1rem, 3vw, 1.75rem);
-  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
   background: var(--surface);
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+/* A strip of washi tape holding each exercise card to the wall. */
+.state-card::before {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 6rem;
+  height: 1.3rem;
+  background:
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 45%) 0 0.35rem, transparent 0.35rem 0.7rem),
+    var(--tape, var(--mint));
+  opacity: 0.9;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.state-card:nth-child(2) {
+  --tape: var(--peach);
+}
+
+.state-card:nth-child(3) {
+  --tape: var(--sky);
+}
+
+.state-card:nth-child(4) {
+  --tape: var(--pink);
 }
 
 .state-card__header {
@@ -60,20 +87,20 @@
 
 .state-badge {
   display: inline-flex;
-  padding: 0.25rem 0.65rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
   color: var(--accent);
   background: var(--accent-soft);
-  font-size: 0.7rem;
-  font-weight: 650;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
 
 .state-card__title {
   margin-top: 0.55rem;
-  font-size: clamp(1.25rem, 3vw, 1.65rem);
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .state-card__subtitle {
@@ -398,7 +425,8 @@
 
 .state-player__score {
   margin: 0.85rem 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 3rem;
   line-height: 1;
   text-align: center;

@@ -1066,6 +1066,12 @@ function StudioImage({ src, alt, className }) {
   );
 }
 
+const FRAME_OPTIONS = [
+  { id: 'gallery', label: 'Gallery Mat' },
+  { id: 'arch', label: 'Arch Window' },
+  { id: 'polaroid', label: 'Polaroid' }
+];
+
 function StudioPortraitCard({ compact = false }) {
   const {
     photoSrc,
@@ -1077,68 +1083,53 @@ function StudioPortraitCard({ compact = false }) {
   } = useContext(PhotoContext);
   const fileInputRef = useRef(null);
 
-  const frameWrapperClasses = {
-    gallery:
-      'rounded-3xl p-3 bg-white border border-stone-200/90 shadow-[0_20px_50px_rgba(28,25,23,0.08)]',
-    arch:
-      'rounded-t-[160px] rounded-b-3xl p-3 bg-gradient-to-b from-amber-50 to-white border-2 border-amber-300/80 shadow-[0_20px_50px_rgba(217,119,6,0.12)]',
-    polaroid:
-      'rounded-2xl p-3.5 pb-7 bg-white border border-stone-200 shadow-[0_22px_55px_rgba(28,25,23,0.11)] -rotate-1 hover:rotate-0 transition-transform duration-300'
-  };
-
-  const innerImageClasses = {
-    gallery: 'rounded-2xl',
-    arch: 'rounded-t-[148px] rounded-b-2xl',
-    polaroid: 'rounded-lg'
-  };
+  // frameStyle comes from localStorage, so an old or hand-edited value falls back to the mat.
+  const frame = FRAME_OPTIONS.some((option) => option.id === frameStyle) ? frameStyle : 'gallery';
 
   return (
     <div className="w-full max-w-md mx-auto">
-      <div className={frameWrapperClasses[frameStyle] || frameWrapperClasses.gallery}>
+      <div className={`photo-frame photo-frame--${frame}`}>
+        <span className="tape tape--left" aria-hidden="true" />
+        <span className="tape tape--right" aria-hidden="true" />
         <div
-          className={`relative overflow-hidden bg-amber-50/70 ${
-            compact ? 'aspect-[4/4.3]' : 'aspect-[4/4.8]'
-          } ${innerImageClasses[frameStyle] || innerImageClasses.gallery}`}
+          className={`photo-frame-window relative overflow-hidden bg-ink-100 ${
+            compact ? 'aspect-square' : 'aspect-[5/6]'
+          }`}
         >
           <StudioImage
             src={photoSrc}
             alt="Sabhyata Chhetri painting a cerulean sky on an easel in a sunlit art studio"
-            className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
+            className="h-full w-full object-cover object-center"
           />
 
-          {/* Subtle Gallery Placard Overlay */}
-          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-2xl bg-white/92 backdrop-blur-md px-3.5 py-2.5 border border-stone-200/80 shadow-sm">
+          {/* Ticket-style caption clipped onto the photo */}
+          <div className="photo-label absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2.5">
             <div>
-              <p className="text-xs font-semibold text-stone-900 tracking-tight">
+              <p className="text-xs font-semibold text-ink-900">
                 {studentProfile.name}
               </p>
-              <p className="text-[11px] text-stone-500 flex items-center gap-1">
-                <Palette className="w-3 h-3 text-amber-600" />
+              <p className="flex items-center gap-1 text-2xs text-ink-600">
+                <Palette className="w-3 h-3 text-coral-600" />
                 Seongnam Studio · Canvas &amp; Code
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100/90 px-2.5 py-1 text-[11px] font-medium text-amber-900 border border-amber-200">
+            <span className="photo-label-id shrink-0 px-2 py-0.5 font-mono text-2xs font-semibold text-coral-800">
               ID {studentProfile.studentId}
             </span>
           </div>
         </div>
 
         {/* Frame Switcher & Photo Controls */}
-        <div className="mt-3 pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 px-1">
-          <div className="flex items-center gap-1" role="group" aria-label="Portrait frame style">
-            {[
-              { id: 'gallery', label: 'Gallery Mat' },
-              { id: 'arch', label: 'Arch Window' },
-              { id: 'polaroid', label: 'Polaroid' }
-            ].map((item) => (
+        <div className="photo-controls mt-3 pt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Portrait frame style">
+            {FRAME_OPTIONS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setFrameStyle(item.id)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
-                  frameStyle === item.id
-                    ? 'bg-stone-900 text-amber-50'
-                    : 'bg-stone-100 text-stone-600 hover:bg-stone-200/80'
+                aria-pressed={frame === item.id}
+                className={`photo-chip px-2.5 py-1 text-2xs font-semibold ${
+                  frame === item.id ? 'bg-ink-900 text-paper' : 'bg-ink-100 text-ink-700 hover:bg-ink-200'
                 }`}
               >
                 {item.label}
@@ -1160,7 +1151,7 @@ function StudioPortraitCard({ compact = false }) {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-2.5 py-1 text-[11px] font-medium transition-colors"
+              className="photo-chip inline-flex items-center gap-1 border border-sea-200 bg-sea-50 px-2.5 py-1 text-2xs font-semibold text-sea-800 hover:bg-sea-100"
               title="Preview another portrait photo"
             >
               <Camera className="w-3 h-3" />
@@ -1170,7 +1161,7 @@ function StudioPortraitCard({ compact = false }) {
               <button
                 type="button"
                 onClick={resetToStudioPhoto}
-                className="inline-flex items-center gap-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1 text-[11px] font-medium transition-colors"
+                className="photo-chip inline-flex items-center gap-1 border border-coral-200 bg-coral-50 px-2.5 py-1 text-2xs font-semibold text-coral-800 hover:bg-coral-100"
                 title="Restore studio painting portrait"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -1186,47 +1177,55 @@ function StudioPortraitCard({ compact = false }) {
 
 /**
  * ============================================================================
- * SHARED LAYOUT SHELL (Header with NavLink, Route Pill, Drawer & Footer)
+ * SHARED LAYOUT SHELL — the journal cover, its divider tabs and back cover.
+ * Each route is a coloured divider; `data-section` on the shell tells
+ * styles.css which colour the open divider (and the band under the tabs) is.
  * ============================================================================
  */
+
+const NAV_ITEMS = [
+  { to: '/', label: 'Home', end: true, icon: Home, section: 'home' },
+  { to: '/about', label: 'About', icon: User, section: 'about' },
+  { to: '/projects', label: 'Projects', icon: FolderGit2, section: 'projects' },
+  { to: '/tasks', label: 'Tasks 1–5 Hub', icon: ListChecks, section: 'tasks' },
+  { to: '/study', label: 'Study & Quiz', icon: BookOpen, section: 'study' },
+  { to: '/contact', label: 'Contact', icon: Mail, section: 'contact' }
+];
+
+function sectionForPath(pathname) {
+  if (pathname === '/') return 'home';
+  const match = NAV_ITEMS.find((item) => item.to !== '/' && (pathname === item.to || pathname.startsWith(`${item.to}/`)));
+  return match ? match.section : 'lost';
+}
 
 function Layout({ children, onOpenCheatSheet }) {
   const { pathname } = useLocation();
   const { photoSrc } = useContext(PhotoContext);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const navItems = [
-    { to: '/', label: 'Home', end: true, icon: Home },
-    { to: '/about', label: 'About', icon: User },
-    { to: '/projects', label: 'Projects', icon: FolderGit2 },
-    { to: '/tasks', label: 'Tasks 1–5 Hub', icon: ListChecks },
-    { to: '/study', label: 'Study & Quiz', icon: BookOpen },
-    { to: '/contact', label: 'Contact', icon: Mail }
-  ];
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#fbf9f4] text-stone-900 selection:bg-amber-200 selection:text-stone-900">
-      {/* Top Studio Announcement Banner */}
-      <div className="bg-gradient-to-r from-amber-100/90 via-[#fef6e4] to-sky-100/90 border-b border-amber-200/70 px-4 py-2 text-xs text-stone-700">
+    <div className="journal min-h-screen flex flex-col text-ink-900" data-section={sectionForPath(pathname)}>
+      {/* Elastic strap that keeps the journal shut */}
+      <div className="journal-strap px-4 py-2 text-xs">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-600 text-white px-2.5 py-0.5 text-[11px] font-semibold tracking-wide">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="strap-tag inline-flex items-center gap-1 px-2.5 py-0.5 text-2xs font-bold tracking-wide">
               <Sparkles className="w-3 h-3" />
               W13.2 SPA
             </span>
-            <span className="font-medium text-stone-800">
+            <span className="font-medium">
               {studentProfile.course} · Sunlit Studio Portfolio
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] bg-white/80 px-2.5 py-0.5 rounded-full border border-stone-200/80 text-stone-600">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="strap-route hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 font-mono text-2xs">
+              <span className="strap-route-dot w-1.5 h-1.5 rounded-full" aria-hidden="true" />
               route: {pathname}
             </span>
             <button
               type="button"
               onClick={onOpenCheatSheet}
-              className="inline-flex items-center gap-1 font-semibold text-sky-800 hover:text-sky-950 underline decoration-sky-400 underline-offset-2"
+              className="strap-notes inline-flex items-center gap-1 font-semibold underline underline-offset-4"
             >
               Router v6 Notes
             </button>
@@ -1234,12 +1233,11 @@ function Layout({ children, onOpenCheatSheet }) {
         </div>
       </div>
 
-      {/* Sticky Glassmorphic Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-[#fbf9f4]/90 backdrop-blur-md border-b border-stone-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          {/* Brand Identity with Circular Portrait Avatar */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-amber-400 shadow-sm bg-amber-100 shrink-0 group-hover:scale-105 transition-transform">
+      {/* Kraft cover: name sticker on the left, divider tabs along the bottom edge */}
+      <header className="journal-cover sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-3 flex items-end justify-between gap-4">
+          <Link to="/" className="journal-brand flex items-center gap-3 pb-3">
+            <div className="journal-avatar w-11 h-11 shrink-0 overflow-hidden rounded-full bg-ink-100">
               <StudioImage
                 src={photoSrc}
                 alt="Sabhyata Chhetri"
@@ -1247,33 +1245,25 @@ function Layout({ children, onOpenCheatSheet }) {
               />
             </div>
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-serif text-lg font-bold tracking-tight text-stone-900">
-                  {studentProfile.name}
-                </span>
-              </div>
-              <p className="text-[11px] text-stone-500 leading-none">
+              <span className="block font-display text-2xl font-bold leading-none text-ink-900">
+                {studentProfile.name}
+              </span>
+              <p className="mt-1 text-2xs leading-none text-ink-700">
                 Gachon CS · Frontend &amp; React SPA
               </p>
             </div>
           </Link>
 
-          {/* Desktop NavLink Bar */}
-          <nav className="hidden md:flex items-center gap-1.5" aria-label="Primary Navigation">
-            {navItems.map((item) => {
+          {/* Desktop divider tabs */}
+          <nav className="hidden lg:flex items-end gap-1" aria-label="Primary Navigation">
+            {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   end={item.end}
-                  className={({ isActive }) =>
-                    `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium transition-all ${
-                      isActive
-                        ? 'bg-stone-900 text-amber-50 shadow-sm'
-                        : 'text-stone-600 hover:text-stone-900 hover:bg-amber-100/60'
-                    }`
-                  }
+                  className={`divider-tab divider-tab--${item.section} inline-flex items-center gap-1.5 px-3.5 text-sm font-semibold`}
                 >
                   <Icon className="w-4 h-4" />
                   {item.label}
@@ -1286,7 +1276,7 @@ function Layout({ children, onOpenCheatSheet }) {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+            className="journal-menu-button lg:hidden mb-3 inline-flex items-center justify-center p-2.5 text-ink-900"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
           >
@@ -1294,55 +1284,51 @@ function Layout({ children, onOpenCheatSheet }) {
           </button>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile drawer: the same dividers, stacked like index cards */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-stone-200 bg-white px-4 py-3 space-y-1.5 shadow-lg">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-medium ${
-                      isActive
-                        ? 'bg-stone-900 text-amber-50'
-                        : 'text-stone-700 hover:bg-amber-50'
-                    }`
-                  }
-                >
-                  <Icon className="w-4 h-4" />
-                  {item.label}
-                </NavLink>
-              );
-            })}
-          </div>
+          <nav className="journal-drawer lg:hidden px-4 py-3" aria-label="Primary Navigation">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`drawer-tab divider-tab--${item.section} flex items-center gap-2.5 px-4 py-3 text-sm font-semibold`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    {item.label}
+                  </NavLink>
+                );
+              })}
+            </div>
+          </nav>
         )}
       </header>
 
-      {/* Main Route Outlet */}
-      <main className="flex-1">{children}</main>
+      {/* Main Route Outlet: the open journal page */}
+      <main className="journal-page flex-1">{children}</main>
 
-      {/* Sunlit Studio Footer */}
-      <footer className="border-t border-stone-200/90 bg-white mt-16">
+      {/* Back cover */}
+      <footer className="journal-back">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <p className="font-serif text-base font-bold text-stone-900">
+            <p className="font-display text-2xl font-bold text-ink-900">
               {studentProfile.name} · Sunlit Studio &amp; Code Gallery
             </p>
-            <p className="text-xs text-stone-500 mt-1">
+            <p className="mt-1 text-xs text-ink-800">
               {studentProfile.university} · Student ID {studentProfile.studentId} ·{' '}
               {studentProfile.course}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
             <a
               href={studentProfile.liveGardenUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-stone-600 hover:text-amber-700 transition-colors"
+              className="journal-back-link inline-flex items-center gap-1.5 px-3 py-2 text-ink-900"
             >
               Semester Garden Archive
               <ExternalLink className="w-3.5 h-3.5" />
@@ -1351,7 +1337,7 @@ function Layout({ children, onOpenCheatSheet }) {
               href={studentProfile.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-stone-600 hover:text-sky-700 transition-colors"
+              className="journal-back-link inline-flex items-center gap-1.5 px-3 py-2 text-ink-900"
             >
               <GitFork className="w-3.5 h-3.5" />
               GitHub Profile
@@ -1365,68 +1351,64 @@ function Layout({ children, onOpenCheatSheet }) {
 
 /**
  * ============================================================================
- * REUSABLE PROJECT CARD COMPONENT
+ * REUSABLE PROJECT CARD — drawn as a train ticket. The ticket colour follows
+ * the project's category; its own `accent` colour is the little dot.
  * ============================================================================
  */
 
+const CATEGORY_TONE = {
+  'React & SPA': 'sea',
+  'APIs & Data': 'sky',
+  'Web Design': 'coral',
+  'JS & Games': 'sun'
+};
+
 function ProjectCard({ project }) {
   return (
-    <article className="group flex flex-col justify-between rounded-3xl bg-white border border-stone-200/90 p-6 shadow-sm hover:shadow-[0_18px_40px_rgba(28,25,23,0.07)] hover:-translate-y-0.5 transition-all duration-300">
-      <div>
-        <div className="flex items-center justify-between gap-2 mb-4">
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
-            style={{
-              backgroundColor: `${project.accent}14`,
-              color: project.accent
-            }}
-          >
-            <span
-              className="w-2 h-2 rounded-full"
-              style={{ backgroundColor: project.accent }}
-            />
-            {project.week} · {project.category}
+    <article className={`ticket ticket--${CATEGORY_TONE[project.category] || 'sea'} group flex flex-col`}>
+      <div className="ticket-head flex items-center justify-between gap-2 px-5 py-2.5">
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold">
+          <AccentDot color={project.accent} />
+          {project.week} · {project.category}
+        </span>
+        {project.featured && (
+          <span className="ticket-featured inline-flex items-center gap-1 px-2 py-0.5 text-2xs font-bold">
+            <Sparkles className="w-3 h-3" />
+            Featured
           </span>
-          {project.featured && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 text-amber-900 px-2.5 py-0.5 text-[11px] font-semibold">
-              <Sparkles className="w-3 h-3 text-amber-600" />
-              Featured
-            </span>
-          )}
-        </div>
+        )}
+      </div>
 
-        <h3 className="font-serif text-xl font-bold text-stone-900 group-hover:text-sky-800 transition-colors">
-          <Link to={`/projects/${project.id}`}>{project.title}</Link>
+      <div className="flex-1 px-5 pt-4 pb-5">
+        <h3 className="font-display text-2xl font-bold leading-tight text-ink-900">
+          <Link to={`/projects/${project.id}`} className="ticket-title-link">{project.title}</Link>
         </h3>
 
-        <p className="mt-2.5 text-sm text-stone-600 leading-relaxed">{project.summary}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-600">{project.summary}</p>
 
         <div className="mt-4 flex flex-wrap gap-1.5">
           {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-lg bg-stone-100 text-stone-700 px-2.5 py-1 text-xs font-medium"
-            >
+            <span key={tech} className="tag-chip px-2 py-0.5 text-xs font-medium text-ink-700">
               {tech}
             </span>
           ))}
         </div>
       </div>
 
-      <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-3">
+      <div className="ticket-stub flex items-center justify-between gap-3 px-5 py-3">
         <Link
           to={`/projects/${project.id}`}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900 hover:text-amber-700 transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-ink-900 hover:text-coral-700"
         >
           View Case Study
-          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight className="w-4 h-4" />
         </Link>
 
         <a
           href={project.liveUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:text-sky-900"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-sea-800 hover:text-sea-900 hover:underline"
         >
           Live Demo
           <ExternalLink className="w-3.5 h-3.5" />
@@ -1436,9 +1418,18 @@ function ProjectCard({ project }) {
   );
 }
 
+// SVG fill instead of an inline style, so each project's own accent colour still shows.
+function AccentDot({ color }) {
+  return (
+    <svg viewBox="0 0 10 10" className="w-2.5 h-2.5 shrink-0" aria-hidden="true">
+      <circle cx="5" cy="5" r="4" fill={color} stroke="currentColor" strokeWidth="1" />
+    </svg>
+  );
+}
+
 /**
  * ============================================================================
- * PAGE 1: HOME PAGE (`/`)
+ * PAGE 1: HOME PAGE (`/`) — the journal's first spread
  * ============================================================================
  */
 
@@ -1447,7 +1438,7 @@ function HomePage() {
 
   return (
     <div className="home-page max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 space-y-16">
-      <section className="home-hero" aria-labelledby="home-title">
+      <section className="home-hero spread" aria-labelledby="home-title">
         <div className="home-hero-copy">
           <span className="home-eyebrow"><Palette className="w-4 h-4" /> WEEK 13 · SUNLIT STUDIO</span>
           <h1 id="home-title">Thoughtful work.<br /><span>Clear interfaces.</span></h1>
@@ -1463,7 +1454,11 @@ function HomePage() {
             <div><strong>{week13TasksHub.length}</strong><span>interactive labs</span></div>
           </div>
         </div>
-        <div className="home-hero-art"><StudioPortraitCard /></div>
+        <div className="home-hero-art">
+          <span className="postmark" aria-hidden="true"><span>SEONGNAM</span><strong>W13</strong><span>2026</span></span>
+          <StudioPortraitCard />
+          <p className="hand-caption">me at the easel, Seongnam ✿</p>
+        </div>
       </section>
 
       <section className="home-section" aria-labelledby="featured-title">
@@ -1502,19 +1497,20 @@ function HomePage() {
           <div><span className="home-section-kicker">THE FULL COURSE</span><h2 id="journey-title">A 13-week progression</h2><p>From the first HTML tags to a complete React Router application.</p></div>
           <a href={studentProfile.liveGardenUrl} target="_blank" rel="noreferrer" className="home-section-link">Open semester archive <ExternalLink className="w-3.5 h-3.5" /></a>
         </div>
-        <div className="home-journey-track">
+        <ol className="home-journey-track">
           {weeklyMilestones.map((step, index) => (
-            <article key={step.weeks} className="home-journey-stop">
+            <li key={step.weeks} className="home-journey-stop">
               <span className="home-journey-number">{String(index + 1).padStart(2, '0')} <i /> {step.weeks}</span>
               <h3>{step.title}</h3>
               <p>{step.detail}</p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
     </div>
   );
 }
+
 /**
  * ============================================================================
  * PAGE 2: ABOUT PAGE (`/about`)
@@ -1526,30 +1522,30 @@ function AboutPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-14">
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-7 space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full bg-sky-50 border border-sky-200 px-3.5 py-1 text-xs font-semibold text-sky-900">
-            <GraduationCap className="w-3.5 h-3.5 text-sky-700" />
+          <div className="page-label">
+            <GraduationCap className="w-3.5 h-3.5" />
             {studentProfile.university} · Student ID {studentProfile.studentId}
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-stone-900 leading-tight">
+          <h1 className="page-title">
             Where Fine-Art Composition Meets Component Engineering
           </h1>
 
-          <p className="text-base text-stone-600 leading-relaxed">{studentProfile.bio}</p>
+          <p className="text-base text-ink-600 leading-relaxed">{studentProfile.bio}</p>
 
-          <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
             Just like layering cerulean sky tones onto a studio canvas, building a modern web
             application starts with semantic structure, balanced visual rhythm, and clean
             unidirectional data flow in React.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-stone-600">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-stone-200 px-3.5 py-2">
-              <MapPin className="w-3.5 h-3.5 text-amber-600" />
+          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-ink-600">
+            <span className="paper-chip inline-flex items-center gap-1.5 px-3.5 py-2">
+              <MapPin className="w-3.5 h-3.5 text-coral-600" />
               {studentProfile.location}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-stone-200 px-3.5 py-2">
-              <Code2 className="w-3.5 h-3.5 text-sky-700" />
+            <span className="paper-chip inline-flex items-center gap-1.5 px-3.5 py-2">
+              <Code2 className="w-3.5 h-3.5 text-sea-700" />
               {studentProfile.course}
             </span>
           </div>
@@ -1563,10 +1559,10 @@ function AboutPage() {
       {/* Coursework Matrix */}
       <section className="space-y-5">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-700">
+          <p className="section-kicker">
             Academic Foundation
           </p>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
+          <h2 className="section-title mt-2">
             Computer Science &amp; Web Coursework
           </h2>
         </div>
@@ -1575,13 +1571,13 @@ function AboutPage() {
           {studentProfile.coursework.map((course) => (
             <div
               key={course.code}
-              className="rounded-3xl bg-white border border-stone-200/90 p-6 shadow-2xs space-y-2"
+              className="visa-card p-6 space-y-2"
             >
-              <span className="inline-block font-mono text-xs font-bold text-sky-800 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-md">
+              <span className="visa-stamp inline-block px-2.5 py-0.5 font-mono text-xs font-bold">
                 {course.code}
               </span>
-              <h3 className="font-serif text-xl font-bold text-stone-900">{course.title}</h3>
-              <p className="text-sm text-stone-600 leading-relaxed">{course.focus}</p>
+              <h3 className="font-display text-2xl font-bold text-ink-900">{course.title}</h3>
+              <p className="text-sm text-ink-600 leading-relaxed">{course.focus}</p>
             </div>
           ))}
         </div>
@@ -1630,38 +1626,39 @@ function ProjectsPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-700">
+          <p className="page-label">
             Externalized Data Module (`projectsData`) + `useSearchParams()`
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">
+          <h1 className="page-title mt-3">
             Projects &amp; Semester Works
           </h1>
-          <p className="text-sm sm:text-base text-stone-600 mt-2 max-w-2xl">
+          <p className="text-sm sm:text-base text-ink-600 mt-2 max-w-2xl">
             Filters synchronize live with URL query parameters via{' '}
-            <code className="font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">
+            <code className="font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded">
               useSearchParams()
             </code>
             , and every card routes dynamically to{' '}
-            <code className="font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">/projects/:id</code>.
+            <code className="font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded">/projects/:id</code>.
           </p>
         </div>
-        <span className="text-xs font-semibold text-stone-500 bg-white border border-stone-200 px-3.5 py-2 rounded-full self-start md:self-auto">
+        <span className="paper-chip self-start md:self-auto px-3.5 py-2 text-xs font-semibold text-ink-700">
           Showing {filteredProjects.length} of {projectsData.length} projects
         </span>
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="rounded-2xl bg-white border border-stone-200 p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div className="paper-card p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-1.5">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => handleCategoryChange(cat)}
-              className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-colors ${
+              aria-pressed={selectedCategory === cat}
+              className={`filter-chip px-3.5 py-2 text-xs font-semibold ${
                 selectedCategory === cat
-                  ? 'bg-stone-900 text-amber-50'
-                  : 'bg-stone-100 text-stone-600 hover:bg-amber-100/70 hover:text-stone-900'
+                  ? 'bg-ink-900 text-paper'
+                  : 'bg-ink-100 text-ink-700 hover:bg-coral-100 hover:text-ink-900'
               }`}
             >
               {cat}
@@ -1670,31 +1667,31 @@ function ProjectsPage() {
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder="Search React, API, SeoulMate..."
             aria-label="Search projects"
-            className="w-full pl-9 pr-4 py-2 rounded-full bg-[#fbf9f4] border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-sky-600"
+            className="journal-field w-full pl-9 pr-4 py-2 text-sm text-ink-900 placeholder:text-ink-500"
           />
         </div>
       </div>
 
       {/* Results Grid */}
       {filteredProjects.length === 0 ? (
-        <div className="rounded-3xl bg-white border border-stone-200 p-12 text-center space-y-3">
-          <p className="font-serif text-xl font-bold text-stone-900">
+        <div className="paper-card p-12 text-center space-y-3">
+          <p className="font-display text-2xl font-bold text-ink-900">
             No matching sprouts found
           </p>
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-ink-600">
             Try clearing your search keyword or switching back to &ldquo;All&rdquo; categories.
           </p>
           <button
             type="button"
             onClick={() => setSearchParams({ category: 'All', q: '' })}
-            className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 text-white px-4 py-2 text-xs font-semibold"
+            className="journal-button inline-flex items-center gap-1.5 bg-ink-900 text-paper px-4 py-2 text-xs font-semibold hover:bg-ink-800"
           >
             Reset Filters
           </button>
@@ -1726,13 +1723,13 @@ function ProjectDetailPage() {
   if (!project) {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center space-y-5">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100 text-amber-800">
+        <div className="lost-stamp mx-auto inline-flex items-center justify-center w-16 h-16 text-stamp-700">
           <AlertCircle className="w-7 h-7" />
         </div>
-        <h1 className="font-serif text-3xl font-bold text-stone-900">Project Not Found</h1>
-        <p className="text-sm sm:text-base text-stone-600">
+        <h1 className="page-title">Project Not Found</h1>
+        <p className="text-sm sm:text-base text-ink-600">
           No project matched the route parameter{' '}
-          <code className="font-mono bg-stone-100 px-2 py-0.5 rounded text-stone-900">
+          <code className="font-mono bg-ink-100 px-2 py-0.5 rounded text-ink-900">
             /projects/{id}
           </code>
           .
@@ -1740,7 +1737,7 @@ function ProjectDetailPage() {
         <button
           type="button"
           onClick={() => navigate('/projects')}
-          className="inline-flex items-center gap-2 rounded-full bg-stone-900 text-amber-50 px-5 py-3 text-sm font-semibold"
+          className="journal-button inline-flex items-center gap-2 bg-ink-900 text-paper px-5 py-3 text-sm font-semibold hover:bg-ink-800"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to All Projects
@@ -1760,56 +1757,52 @@ function ProjectDetailPage() {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-2 rounded-full bg-white border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-amber-50 transition-colors"
+            className="paper-chip inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-ink-800 hover:bg-coral-50"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             navigate(-1) Back
           </button>
           <Link
             to="/projects"
-            className="text-xs font-semibold text-sky-800 hover:underline"
+            className="text-xs font-semibold text-sea-800 hover:underline"
           >
             All Projects
           </Link>
         </div>
-        <span className="font-mono text-xs text-stone-500 bg-white border border-stone-200 px-3 py-1 rounded-full">
+        <span className="paper-chip px-3 py-1 font-mono text-xs text-ink-700">
           useParams().id = &quot;{project.id}&quot;
         </span>
       </div>
 
-      <article className="rounded-3xl bg-white border border-stone-200/90 p-6 sm:p-10 shadow-sm space-y-8">
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold"
-              style={{
-                backgroundColor: `${project.accent}15`,
-                color: project.accent
-              }}
-            >
-              <Calendar className="w-3.5 h-3.5" />
-              {project.week} · {project.category}
-            </span>
-          </div>
+      <article className={`ticket ticket--${CATEGORY_TONE[project.category] || 'sea'} ticket--large`}>
+        <div className="ticket-head flex flex-wrap items-center justify-between gap-2 px-6 sm:px-10 py-3">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold">
+            <Calendar className="w-3.5 h-3.5" />
+            {project.week} · {project.category}
+          </span>
+          <AccentDot color={project.accent} />
+        </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-stone-900">
+        <div className="p-6 sm:p-10 space-y-8">
+        <div className="space-y-4">
+          <h1 className="page-title">
             {project.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
+          <p className="text-base sm:text-lg text-ink-600 leading-relaxed">
             {project.description}
           </p>
         </div>
 
         {/* Highlights List */}
-        <div className="rounded-2xl bg-[#fbf9f4] border border-stone-200/80 p-6 space-y-3">
-          <h2 className="font-serif text-lg font-bold text-stone-900">
+        <div className="note-card p-6 space-y-3">
+          <h2 className="font-display text-2xl font-bold text-ink-900">
             Engineering &amp; Design Highlights
           </h2>
           <ul className="space-y-2.5">
             {project.highlights.map((point) => (
-              <li key={point} className="flex items-start gap-2.5 text-sm text-stone-700">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <li key={point} className="flex items-start gap-2.5 text-sm text-ink-700">
+                <CheckCircle2 className="w-4 h-4 text-moss-600 shrink-0 mt-0.5" />
                 <span>{point}</span>
               </li>
             ))}
@@ -1818,14 +1811,14 @@ function ProjectDetailPage() {
 
         {/* Tech Stack Pills */}
         <div className="space-y-2.5">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-400">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-600">
             Technologies &amp; Concepts Used
           </h2>
           <div className="flex flex-wrap gap-2">
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-xl bg-stone-100 text-stone-800 px-3 py-1.5 text-xs font-semibold"
+                className="tag-chip px-3 py-1.5 text-xs font-semibold text-ink-800"
               >
                 {tech}
               </span>
@@ -1834,12 +1827,12 @@ function ProjectDetailPage() {
         </div>
 
         {/* External Links */}
-        <div className="pt-4 border-t border-stone-100 flex flex-wrap items-center gap-3">
+        <div className="ticket-stub -mx-6 sm:-mx-10 -mb-6 sm:-mb-10 px-6 sm:px-10 py-5 flex flex-wrap items-center gap-3">
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 px-5 py-3 text-sm font-semibold transition-colors"
+            className="journal-button inline-flex items-center gap-2 bg-ink-900 hover:bg-ink-800 text-paper px-5 py-3 text-sm font-semibold"
           >
             Open Live Deployment
             <ExternalLink className="w-4 h-4" />
@@ -1849,11 +1842,12 @@ function ProjectDetailPage() {
             href={project.repoUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-stone-50 text-stone-800 border border-stone-300 px-5 py-3 text-sm font-semibold transition-colors"
+            className="journal-button inline-flex items-center gap-2 bg-paper hover:bg-ink-100 text-ink-900 border border-ink-900 px-5 py-3 text-sm font-semibold"
           >
             <GitFork className="w-4 h-4" />
             View GitHub Repository
           </a>
+        </div>
         </div>
       </article>
 
@@ -1861,24 +1855,24 @@ function ProjectDetailPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Link
           to={`/projects/${prevProject.id}`}
-          className="rounded-2xl bg-white border border-stone-200 p-4 hover:border-amber-400 transition-colors"
+          className="paper-card paper-card--link p-4"
         >
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+          <span className="text-2xs font-semibold uppercase tracking-wider text-ink-600">
             ← Previous Project
           </span>
-          <p className="font-serif text-base font-bold text-stone-900 mt-1">
+          <p className="font-display text-2xl font-bold text-ink-900 mt-1">
             {prevProject.title}
           </p>
         </Link>
 
         <Link
           to={`/projects/${nextProject.id}`}
-          className="rounded-2xl bg-white border border-stone-200 p-4 text-right hover:border-sky-400 transition-colors"
+          className="paper-card paper-card--link p-4 text-right"
         >
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+          <span className="text-2xs font-semibold uppercase tracking-wider text-ink-600">
             Next Project →
           </span>
-          <p className="font-serif text-base font-bold text-stone-900 mt-1">
+          <p className="font-display text-2xl font-bold text-ink-900 mt-1">
             {nextProject.title}
           </p>
         </Link>
@@ -1970,7 +1964,8 @@ function StudyAndQuizPage() {
         <div className="sprint-progress-panel">
           <div className="sprint-progress-copy"><span>YOUR PROGRESS</span><strong>{answeredCount} <small>/ {totalQuestions} answered</small></strong></div>
           <div className="sprint-progress-track" role="progressbar" aria-label="Quiz completion" aria-valuemin={0} aria-valuemax={totalQuestions} aria-valuenow={answeredCount}>
-            <span style={{ width: `${progress}%` }} />
+            {/* viewBox is 100 wide, so the rect width is the percentage itself */}
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width={progress} height="10" /></svg>
           </div>
           <div className="sprint-progress-meta"><span>Question {currentQuestionIndex + 1} of {totalQuestions}</span><span>{progress}% complete</span></div>
         </div>
@@ -2118,20 +2113,20 @@ function ContactPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-8">
       <div>
-        <div className="inline-flex items-center gap-2 rounded-full bg-sky-50 border border-sky-200 px-3.5 py-1 text-xs font-semibold text-sky-900">
-          <Terminal className="w-3.5 h-3.5 text-sky-700" />
+        <div className="page-label">
+          <Terminal className="w-3.5 h-3.5" />
           Week 13 Monday · React-Controlled Form &amp; Console Logger
         </div>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-3">
+        <h1 className="page-title mt-3">
           Get in Touch with {studentProfile.name}
         </h1>
-        <p className="text-sm sm:text-base text-stone-600 mt-2 max-w-2xl">
-          Every field below is bound to React state (<code className="font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">value</code> +{' '}
-          <code className="font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">onChange</code>).
+        <p className="text-sm sm:text-base text-ink-600 mt-2 max-w-2xl">
+          Every field below is bound to React state (<code className="font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded">value</code> +{' '}
+          <code className="font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded">onChange</code>).
           Submitting validates inputs, prevents full-page reload, and logs the payload via{' '}
-          <code className="font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">console.log()</code>.
+          <code className="font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded">console.log()</code>.
         </p>
       </div>
 
@@ -2139,11 +2134,11 @@ function ContactPage() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="lg:col-span-7 rounded-3xl bg-white border border-stone-200 p-6 sm:p-8 shadow-sm space-y-5"
+          className="postcard lg:col-span-7 p-6 sm:p-8 space-y-5"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="contact-name" className="block text-xs font-semibold text-stone-700 mb-1.5">
+              <label htmlFor="contact-name" className="block text-xs font-semibold text-ink-700 mb-1.5">
                 Your Name *
               </label>
               <input
@@ -2153,13 +2148,13 @@ function ContactPage() {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="e.g., Sabhyata Chhetri"
-                className="w-full rounded-xl bg-[#fbf9f4] border border-stone-200 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-sky-600"
+                className="w-full journal-field px-3.5 py-2.5 text-sm text-ink-900"
               />
-              {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
+              {errors.name && <p className="text-xs font-semibold text-stamp-700 mt-1">{errors.name}</p>}
             </div>
 
             <div>
-              <label htmlFor="contact-email" className="block text-xs font-semibold text-stone-700 mb-1.5">
+              <label htmlFor="contact-email" className="block text-xs font-semibold text-ink-700 mb-1.5">
                 Email Address *
               </label>
               <input
@@ -2169,15 +2164,15 @@ function ContactPage() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="you@gachon.ac.kr"
-                className="w-full rounded-xl bg-[#fbf9f4] border border-stone-200 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-sky-600"
+                className="w-full journal-field px-3.5 py-2.5 text-sm text-ink-900"
               />
-              {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
+              {errors.email && <p className="text-xs font-semibold text-stamp-700 mt-1">{errors.email}</p>}
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="contact-sid" className="block text-xs font-semibold text-stone-700 mb-1.5">
+              <label htmlFor="contact-sid" className="block text-xs font-semibold text-ink-700 mb-1.5">
                 Student ID (Optional)
               </label>
               <input
@@ -2187,12 +2182,12 @@ function ContactPage() {
                 value={formData.studentId}
                 onChange={handleChange}
                 placeholder="202539478"
-                className="w-full rounded-xl bg-[#fbf9f4] border border-stone-200 px-3.5 py-2.5 text-sm font-mono text-stone-900 focus:outline-none focus:border-sky-600"
+                className="w-full journal-field px-3.5 py-2.5 text-sm font-mono text-ink-900"
               />
             </div>
 
             <div>
-              <label htmlFor="contact-topic" className="block text-xs font-semibold text-stone-700 mb-1.5">
+              <label htmlFor="contact-topic" className="block text-xs font-semibold text-ink-700 mb-1.5">
                 Subject / Topic
               </label>
               <select
@@ -2200,7 +2195,7 @@ function ContactPage() {
                 name="topic"
                 value={formData.topic}
                 onChange={handleChange}
-                className="w-full rounded-xl bg-[#fbf9f4] border border-stone-200 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-sky-600"
+                className="w-full journal-field px-3.5 py-2.5 text-sm text-ink-900"
               >
                 <option value="Web Programming · K0126_002">Web Programming · K0126_002</option>
                 <option value="React Router SPA Collaboration">React Router SPA Collaboration</option>
@@ -2210,7 +2205,7 @@ function ContactPage() {
           </div>
 
           <div>
-            <label htmlFor="contact-message" className="block text-xs font-semibold text-stone-700 mb-1.5">
+            <label htmlFor="contact-message" className="block text-xs font-semibold text-ink-700 mb-1.5">
               Message *
             </label>
             <textarea
@@ -2220,18 +2215,18 @@ function ContactPage() {
               value={formData.message}
               onChange={handleChange}
               placeholder="Write a note about React Router v6, SeoulMate, or studio design..."
-              className="w-full rounded-xl bg-[#fbf9f4] border border-stone-200 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-sky-600"
+              className="w-full journal-field px-3.5 py-2.5 text-sm text-ink-900"
             />
-            {errors.message && <p className="text-xs text-rose-600 mt-1">{errors.message}</p>}
+            {errors.message && <p className="text-xs font-semibold text-stamp-700 mt-1">{errors.message}</p>}
           </div>
 
-          <label className="flex items-center gap-2.5 text-xs text-stone-600 cursor-pointer select-none">
+          <label className="flex items-center gap-2.5 text-xs text-ink-600 cursor-pointer select-none">
             <input
               type="checkbox"
               name="newsletter"
               checked={formData.newsletter}
               onChange={handleChange}
-              className="rounded border-stone-300 text-sky-700 focus:ring-sky-600"
+              className="journal-check"
             />
             Include controlled boolean state flag (`newsletter: {String(formData.newsletter)}`)
           </label>
@@ -2239,7 +2234,7 @@ function ContactPage() {
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 px-6 py-3 text-sm font-semibold transition-colors"
+              className="journal-button inline-flex items-center gap-2 bg-ink-900 hover:bg-ink-800 text-paper px-6 py-3 text-sm font-semibold"
             >
               <Send className="w-4 h-4" />
               Submit &amp; Log to Console
@@ -2258,7 +2253,7 @@ function ContactPage() {
                 setErrors({});
                 setSubmittedPayload(null);
               }}
-              className="rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 px-4 py-3 text-xs font-semibold"
+              className="journal-button bg-ink-100 hover:bg-ink-200 text-ink-800 px-4 py-3 text-xs font-semibold"
             >
               Clear Form
             </button>
@@ -2267,12 +2262,12 @@ function ContactPage() {
           {submittedPayload && (
             <div
               role="status"
-              className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs text-emerald-950 flex items-start gap-2.5"
+              className="rounded-lg bg-moss-50 border border-moss-200 p-4 text-xs text-moss-950 flex items-start gap-2.5"
             >
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-moss-600 shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">Payload logged to browser DevTools console!</p>
-                <p className="mt-0.5 text-emerald-800">
+                <p className="mt-0.5 text-moss-800">
                   Open DevTools (<code className="font-mono">F12 → Console</code>) or inspect the
                   live JSON monitor on the right.
                 </p>
@@ -2282,15 +2277,15 @@ function ContactPage() {
         </form>
 
         {/* Live State & Console Inspector */}
-        <div className="lg:col-span-5 rounded-3xl bg-stone-900 text-amber-100 p-6 space-y-4 shadow-md">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <span className="font-mono text-xs font-semibold text-amber-300 flex items-center gap-2">
+        <div className="luggage-tag lg:col-span-5 bg-ink-900 text-paper p-6 pr-12 space-y-4">
+          <div className="flex items-center justify-between border-b border-dashed border-ink-600 pb-3">
+            <span className="font-mono text-xs font-semibold text-sun-300 flex items-center gap-2">
               <Terminal className="w-4 h-4" />
               Live React Controlled State
             </span>
-            <span className="text-[11px] font-mono text-stone-400">console.log()</span>
+            <span className="text-2xs font-mono text-ink-200">console.log()</span>
           </div>
-          <pre className="text-xs font-mono overflow-x-auto leading-relaxed text-emerald-300">
+          <pre className="text-xs font-mono overflow-x-auto leading-relaxed text-sea-100">
             <code>
               {JSON.stringify(submittedPayload || formData, null, 2)}
             </code>
@@ -2400,19 +2395,19 @@ function DemoBrowserFrame({
   children
 }) {
   return (
-    <div className="rounded-2xl border border-stone-300 bg-white overflow-hidden shadow-xs">
+    <div className="demo-browser overflow-hidden">
       {quickRoutes.length > 0 && (
-        <div className="bg-[#fbf9f4] border-b border-stone-200 px-3.5 py-2 flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-semibold text-stone-500 mr-1">Open at:</span>
+        <div className="bg-paper border-b border-ink-200 px-3.5 py-2 flex flex-wrap items-center gap-1.5">
+          <span className="text-2xs font-semibold text-ink-500 mr-1">Open at:</span>
           {quickRoutes.map((route) => (
             <button
               key={route}
               type="button"
               onClick={() => onSelectRoute(route)}
-              className={`font-mono text-[11px] px-2.5 py-0.5 rounded-full border transition-colors ${
+              className={`font-mono text-2xs px-2.5 py-0.5 rounded-full border transition-colors ${
                 url === route
-                  ? 'bg-stone-900 text-amber-100 border-stone-900 font-semibold'
-                  : 'bg-white text-stone-700 border-stone-200 hover:border-amber-400'
+                  ? 'bg-ink-900 text-paper border-ink-900 font-semibold'
+                  : 'bg-paper text-ink-700 border-ink-300 hover:border-coral-500'
               }`}
             >
               {route}
@@ -2422,14 +2417,14 @@ function DemoBrowserFrame({
       )}
 
       {/* Browser Toolbar */}
-      <div className="bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center gap-2">
+      <div className="bg-ink-100 border-b border-ink-200 px-3 py-2 flex items-center gap-2">
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={onBack}
             disabled={!canGoBack}
             aria-label="Demo browser back"
-            className="px-2 py-1 rounded-lg bg-white border border-stone-200 text-xs font-bold text-stone-700 disabled:opacity-35 hover:bg-stone-50"
+            className="px-2 py-1 rounded-md bg-paper border border-ink-300 text-xs font-bold text-ink-800 disabled:opacity-40 hover:bg-ink-100"
           >
             ←
           </button>
@@ -2438,47 +2433,47 @@ function DemoBrowserFrame({
             onClick={onForward}
             disabled={!canGoForward}
             aria-label="Demo browser forward"
-            className="px-2 py-1 rounded-lg bg-white border border-stone-200 text-xs font-bold text-stone-700 disabled:opacity-35 hover:bg-stone-50"
+            className="px-2 py-1 rounded-md bg-paper border border-ink-300 text-xs font-bold text-ink-800 disabled:opacity-40 hover:bg-ink-100"
           >
             →
           </button>
         </div>
 
-        <div className="flex-1 rounded-lg bg-white border border-stone-200 px-3 py-1 font-mono text-xs text-stone-800 truncate">
-          <span className="text-stone-400">{domain}</span>
-          <span className="font-semibold text-sky-800">{url}</span>
+        <div className="flex-1 rounded-md bg-paper border border-ink-300 px-3 py-1 font-mono text-xs text-ink-800 truncate">
+          <span className="text-ink-500">{domain}</span>
+          <span className="font-semibold text-sea-800">{url}</span>
         </div>
       </div>
 
       {/* Rendered Mini SPA Viewport */}
-      <div className="p-4 sm:p-5 bg-white">{children}</div>
+      <div className="demo-browser-view p-4 sm:p-5">{children}</div>
     </div>
   );
 }
 
 function ConsoleEventDrawer({ logs, onClear }) {
   return (
-    <div className="rounded-2xl bg-stone-950 text-stone-200 border border-stone-800 overflow-hidden">
-      <div className="px-4 py-2.5 bg-stone-900 border-b border-stone-800 flex items-center justify-between">
-        <span className="font-mono text-xs font-semibold text-amber-300 flex items-center gap-2">
+    <div className="console-drawer rounded-xl bg-ink-950 text-ink-100 overflow-hidden">
+      <div className="px-4 py-2.5 bg-ink-900 border-b border-ink-800 flex items-center justify-between">
+        <span className="font-mono text-xs font-semibold text-sun-300 flex items-center gap-2">
           <Terminal className="w-3.5 h-3.5" />
           Console Event Log
         </span>
         <button
           type="button"
           onClick={onClear}
-          className="text-[11px] font-mono px-2.5 py-1 rounded bg-stone-800 hover:bg-stone-700 text-stone-300"
+          className="text-2xs font-mono px-2.5 py-1 rounded bg-ink-800 hover:bg-ink-700 text-ink-100"
         >
           Clear Console
         </button>
       </div>
       <div className="p-3.5 max-h-36 overflow-y-auto space-y-1 font-mono text-xs">
         {logs.length === 0 ? (
-          <p className="text-stone-500 italic">Console cleared. Interact with the demo above.</p>
+          <p className="text-ink-300 italic">Console cleared. Interact with the demo above.</p>
         ) : (
           logs.map((entry) => (
-            <div key={entry.id} className="text-emerald-300/95">
-              <span className="text-stone-500">[{entry.time}]</span> {entry.text}
+            <div key={entry.id} className="text-moss-200">
+              <span className="text-ink-300">[{entry.time}]</span> {entry.text}
             </div>
           ))
         )}
@@ -2543,21 +2538,21 @@ function TasksWorkbenchPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-10">
       <div>
-        <div className="inline-flex items-center gap-2 rounded-full bg-amber-100 text-amber-900 px-3.5 py-1 text-xs font-semibold">
+        <div className="page-label">
           <ListChecks className="w-3.5 h-3.5" />
           Week 13.2 · Tasks 1–5 Interactive Router Workbench
         </div>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-3">
+        <h1 className="page-title mt-3">
           React Router v6 Tasks &amp; Live Demo Browsers
         </h1>
-        <p className="text-sm sm:text-base text-stone-600 mt-2 max-w-2xl">
-          Every task runs inside its own simulated <code className="font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">sabhyata.dev</code> browser with{' '}
-          <code className="font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">← →</code> history buttons, side-by-side pattern source code, and a live Console Event Log.
+        <p className="text-sm sm:text-base text-ink-600 mt-2 max-w-2xl">
+          Every task runs inside its own simulated <code className="font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded">sabhyata.dev</code> browser with{' '}
+          <code className="font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded">← →</code> history buttons, side-by-side pattern source code, and a live Console Event Log.
         </p>
       </div>
 
       {/* Top Task Switcher Pills */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+      <div className="task-dividers flex flex-wrap items-end gap-1.5" role="group" aria-label="Choose a task">
         {[
           { id: 'task1', label: 'Task 1 · Live 4-Page Portfolio' },
           { id: 'task2', label: 'Task 2 · Course Catalog Router' },
@@ -2568,10 +2563,9 @@ function TasksWorkbenchPage() {
             key={tab.id}
             type="button"
             onClick={() => setSearchParams({ tab: tab.id })}
-            className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
-              activeTab === tab.id
-                ? 'bg-stone-900 text-amber-50 shadow-xs'
-                : 'bg-white border border-stone-200 text-stone-700 hover:bg-amber-50'
+            aria-pressed={activeTab === tab.id}
+            className={`task-divider px-4 py-2.5 text-xs sm:text-sm font-semibold ${
+              activeTab === tab.id ? 'is-open' : ''
             }`}
           >
             {tab.label}
@@ -2579,7 +2573,7 @@ function TasksWorkbenchPage() {
         ))}
         <Link
           to="/study"
-          className="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-100/90 text-amber-950 border border-amber-200 hover:bg-amber-200/80 transition-colors"
+          className="task-divider task-divider--quiz px-4 py-2.5 text-xs sm:text-sm font-semibold"
         >
           Task 5 · 12-Q Sprint Quiz ↗
         </Link>
@@ -2591,15 +2585,15 @@ function TasksWorkbenchPage() {
       {activeTab === 'task1' && (
         <section className="space-y-6">
           <div>
-            <span className="text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold text-coral-800 bg-coral-100 px-3 py-1 rounded-full">
               Homework &amp; Challenge · Slide 28/39
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2">
+            <h2 className="section-title mt-3">
               Live Portfolio
             </h2>
-            <p className="text-sm text-stone-600 mt-1">
+            <p className="text-sm text-ink-600 mt-1">
               This runs inside its own router, so the address bar below is the demo&apos;s URL. Use
-              the links, the filters and the <code className="font-mono text-xs bg-stone-100 px-1 rounded">← →</code> buttons.
+              the links, the filters and the <code className="font-mono text-xs bg-ink-100 px-1 rounded">← →</code> buttons.
             </p>
           </div>
 
@@ -2624,8 +2618,8 @@ function TasksWorkbenchPage() {
                 onSelectRoute={(r) => task1Browser.navigate(r)}
               >
                 {/* Shared Layout Header inside Demo Browser */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-stone-200">
-                  <span className="font-serif font-bold text-base text-stone-900">SC.</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-ink-200">
+                  <span className="font-display font-bold text-lg text-ink-900">SC.</span>
                   <div className="flex flex-wrap items-center gap-1.5 text-xs">
                     {[
                       { path: '/', label: 'Home' },
@@ -2644,8 +2638,8 @@ function TasksWorkbenchPage() {
                           onClick={() => task1Browser.navigate(nav.path)}
                           className={`px-2.5 py-1 rounded-full font-semibold ${
                             active
-                              ? 'bg-stone-900 text-amber-50'
-                              : 'text-stone-600 hover:bg-stone-100'
+                              ? 'bg-ink-900 text-paper'
+                              : 'text-ink-600 hover:bg-ink-100'
                           }`}
                         >
                           {nav.label}
@@ -2658,11 +2652,11 @@ function TasksWorkbenchPage() {
                 {/* Demo Browser Route Outlet */}
                 {task1Browser.currentUrl === '/' && (
                   <div className="space-y-3 py-2">
-                    <p className="text-xs text-stone-500">Hello, I&apos;m</p>
-                    <h3 className="font-serif text-2xl font-bold text-stone-900">
+                    <p className="text-xs text-ink-500">Hello, I&apos;m</p>
+                    <h3 className="font-display text-2xl font-bold text-ink-900">
                       {studentProfile.name}
                     </h3>
-                    <p className="text-sm text-stone-600">
+                    <p className="text-sm text-ink-600">
                       A web programming student who builds accessible, interactive pages with HTML,
                       CSS, JavaScript and React.
                     </p>
@@ -2670,14 +2664,14 @@ function TasksWorkbenchPage() {
                       <button
                         type="button"
                         onClick={() => task1Browser.navigate('/projects')}
-                        className="rounded-full bg-stone-900 text-amber-50 px-4 py-2 text-xs font-semibold"
+                        className="rounded-full bg-ink-900 text-paper px-4 py-2 text-xs font-semibold"
                       >
                         See my projects
                       </button>
                       <button
                         type="button"
                         onClick={() => task1Browser.navigate('/contact')}
-                        className="rounded-full bg-stone-100 text-stone-900 px-4 py-2 text-xs font-semibold"
+                        className="rounded-full bg-ink-100 text-ink-900 px-4 py-2 text-xs font-semibold"
                       >
                         Contact me
                       </button>
@@ -2687,10 +2681,10 @@ function TasksWorkbenchPage() {
 
                 {task1Browser.currentUrl === '/about' && (
                   <div className="space-y-2 py-2">
-                    <h3 className="font-serif text-xl font-bold text-stone-900">
+                    <h3 className="font-display text-2xl font-bold text-ink-900">
                       About {studentProfile.name}
                     </h3>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-ink-600 leading-relaxed">
                       Student ID {studentProfile.studentId} at {studentProfile.university}.
                       Specializing in accessible frontend architecture, React state, and client-side
                       routing.
@@ -2723,10 +2717,10 @@ function TasksWorkbenchPage() {
                                   t === 'All' ? '/projects' : `/projects?tag=${t}`
                                 )
                               }
-                              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
+                              className={`px-2.5 py-1 rounded-full text-2xs font-semibold ${
                                 tag === t
-                                  ? 'bg-sky-700 text-white'
-                                  : 'bg-stone-100 text-stone-700'
+                                  ? 'bg-sea-700 text-white'
+                                  : 'bg-ink-100 text-ink-700'
                               }`}
                             >
                               {t}
@@ -2737,15 +2731,15 @@ function TasksWorkbenchPage() {
                           {list.map((p) => (
                             <div
                               key={p.id}
-                              className="rounded-xl border border-stone-200 p-3 bg-[#fbf9f4]"
+                              className="rounded-xl border border-ink-200 p-3 bg-paper"
                             >
-                              <p className="font-serif font-bold text-sm text-stone-900">
+                              <p className="font-display font-bold text-base text-ink-900">
                                 {p.title}
                               </p>
                               <button
                                 type="button"
                                 onClick={() => task1Browser.navigate(`/projects/${p.id}`)}
-                                className="mt-1.5 text-[11px] font-bold text-amber-800 hover:underline"
+                                className="mt-1.5 text-2xs font-bold text-coral-800 hover:underline"
                               >
                                 Open /projects/{p.id} →
                               </button>
@@ -2762,13 +2756,13 @@ function TasksWorkbenchPage() {
                   if (!found) {
                     return (
                       <div className="py-4 space-y-2">
-                        <p className="text-sm font-bold text-rose-700">
+                        <p className="text-sm font-bold text-stamp-700">
                           Project &ldquo;{slug}&rdquo; not found
                         </p>
                         <button
                           type="button"
                           onClick={() => task1Browser.navigate('/projects')}
-                          className="text-xs font-semibold text-sky-800 underline"
+                          className="text-xs font-semibold text-sea-800 underline"
                         >
                           Back to Projects
                         </button>
@@ -2780,14 +2774,14 @@ function TasksWorkbenchPage() {
                       <button
                         type="button"
                         onClick={task1Browser.goBack}
-                        className="text-xs font-semibold text-stone-600 hover:text-stone-900"
+                        className="text-xs font-semibold text-ink-600 hover:text-ink-900"
                       >
                         ← Back (navigate(-1))
                       </button>
-                      <h3 className="font-serif text-lg font-bold text-stone-900">
+                      <h3 className="font-display text-xl font-bold text-ink-900">
                         {found.title}
                       </h3>
-                      <p className="text-xs text-stone-600">{found.description}</p>
+                      <p className="text-xs text-ink-600">{found.description}</p>
                     </div>
                   );
                 })()}
@@ -2802,7 +2796,7 @@ function TasksWorkbenchPage() {
                     }}
                     className="space-y-2.5"
                   >
-                    <h3 className="font-serif text-lg font-bold text-stone-900">
+                    <h3 className="font-display text-xl font-bold text-ink-900">
                       Controlled Contact Form
                     </h3>
                     <input
@@ -2812,7 +2806,7 @@ function TasksWorkbenchPage() {
                         setT1Contact((prev) => ({ ...prev, name: e.target.value }))
                       }
                       placeholder="Your name"
-                      className="w-full rounded-lg border border-stone-200 px-3 py-1.5 text-xs"
+                      className="w-full rounded-lg border border-ink-200 px-3 py-1.5 text-xs"
                     />
                     <input
                       type="email"
@@ -2821,11 +2815,11 @@ function TasksWorkbenchPage() {
                         setT1Contact((prev) => ({ ...prev, email: e.target.value }))
                       }
                       placeholder="Your email"
-                      className="w-full rounded-lg border border-stone-200 px-3 py-1.5 text-xs"
+                      className="w-full rounded-lg border border-ink-200 px-3 py-1.5 text-xs"
                     />
                     <button
                       type="submit"
-                      className="rounded-full bg-stone-900 text-amber-50 px-4 py-1.5 text-xs font-semibold"
+                      className="rounded-full bg-ink-900 text-paper px-4 py-1.5 text-xs font-semibold"
                     >
                       Send &amp; Log
                     </button>
@@ -2834,16 +2828,16 @@ function TasksWorkbenchPage() {
 
                 {task1Browser.currentUrl === '/does-not-exist' && (
                   <div className="py-4 space-y-2">
-                    <span className="font-mono text-[11px] bg-rose-100 text-rose-800 px-2 py-0.5 rounded">
+                    <span className="font-mono text-2xs bg-stamp-100 text-stamp-800 px-2 py-0.5 rounded">
                       404 · path=&quot;*&quot;
                     </span>
-                    <h3 className="font-serif text-lg font-bold text-stone-900">
+                    <h3 className="font-display text-xl font-bold text-ink-900">
                       404 · Page not found
                     </h3>
                     <button
                       type="button"
                       onClick={() => task1Browser.navigate('/')}
-                      className="text-xs font-semibold text-sky-800 underline"
+                      className="text-xs font-semibold text-sea-800 underline"
                     >
                       Go Home
                     </button>
@@ -2851,7 +2845,7 @@ function TasksWorkbenchPage() {
                 )}
 
                 {/* Shared Layout Footer inside Demo Browser */}
-                <div className="mt-5 pt-3 border-t border-stone-100 text-[11px] text-stone-400">
+                <div className="mt-5 pt-3 border-t border-ink-200 text-2xs text-ink-600">
                   © 2026 {studentProfile.name}
                 </div>
               </DemoBrowserFrame>
@@ -2863,12 +2857,12 @@ function TasksWorkbenchPage() {
             </div>
 
             {/* Right: Route Setup Source */}
-            <div className="lg:col-span-5 rounded-3xl bg-white border border-stone-200 p-6 space-y-3">
-              <h3 className="font-serif text-xl font-bold text-stone-900">Route setup</h3>
-              <p className="text-xs text-stone-600">
+            <div className="lg:col-span-5 paper-card p-6 space-y-3">
+              <h3 className="font-display text-2xl font-bold text-ink-900">Route setup</h3>
+              <p className="text-xs text-ink-600">
                 The same structure a real Vite + React Router portfolio uses.
               </p>
-              <pre className="rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono overflow-x-auto leading-relaxed">
+              <pre className="code-sheet p-4 text-xs font-mono overflow-x-auto leading-relaxed">
                 <code>{`<BrowserRouter>
   <Routes>
     {/* Layout route: header + footer stay, pages swap in <Outlet /> */}
@@ -2903,14 +2897,14 @@ const navigate = useNavigate();
       {activeTab === 'task2' && (
         <section className="space-y-6">
           <div>
-            <span className="text-xs font-bold text-sky-800 bg-sky-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold text-sea-800 bg-sea-100 px-3 py-1 rounded-full">
               Video Lecture · Slide 13 Challenge
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2">
+            <h2 className="section-title mt-3">
               Task 2: Course Catalog Router App
             </h2>
-            <p className="text-sm text-stone-600 mt-1">
-              5 courses · dynamic <code className="font-mono text-xs bg-stone-100 px-1 rounded">/courses/:id</code> details · active <code className="font-mono text-xs bg-stone-100 px-1 rounded">NavLink</code> · <code className="font-mono text-xs bg-stone-100 px-1 rounded">*</code> 404 catch-all.
+            <p className="text-sm text-ink-600 mt-1">
+              5 courses · dynamic <code className="font-mono text-xs bg-ink-100 px-1 rounded">/courses/:id</code> details · active <code className="font-mono text-xs bg-ink-100 px-1 rounded">NavLink</code> · <code className="font-mono text-xs bg-ink-100 px-1 rounded">*</code> 404 catch-all.
             </p>
           </div>
 
@@ -2934,8 +2928,8 @@ const navigate = useNavigate();
                 onSelectRoute={(r) => task2Browser.navigate(r)}
               >
                 {/* CourseHub Header */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-stone-200">
-                  <span className="font-serif font-bold text-base text-stone-900">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-ink-200">
+                  <span className="font-display font-bold text-lg text-ink-900">
                     CourseHub.
                   </span>
                   <div className="flex items-center gap-1.5 text-xs">
@@ -2955,8 +2949,8 @@ const navigate = useNavigate();
                           onClick={() => task2Browser.navigate(nav.path)}
                           className={`px-2.5 py-1 rounded-full font-semibold ${
                             active
-                              ? 'bg-sky-800 text-white'
-                              : 'text-stone-600 hover:bg-stone-100'
+                              ? 'bg-sea-800 text-white'
+                              : 'text-ink-600 hover:bg-ink-100'
                           }`}
                         >
                           {nav.label}
@@ -2968,16 +2962,16 @@ const navigate = useNavigate();
 
                 {task2Browser.currentUrl === '/' && (
                   <div className="space-y-3 py-2">
-                    <h3 className="font-serif text-xl font-bold text-stone-900">
+                    <h3 className="font-display text-2xl font-bold text-ink-900">
                       Welcome to CourseHub
                     </h3>
-                    <p className="text-sm text-stone-600">
+                    <p className="text-sm text-ink-600">
                       Browse 5 web programming courses, from HTML basics to React Router.
                     </p>
                     <button
                       type="button"
                       onClick={() => task2Browser.navigate('/courses')}
-                      className="rounded-full bg-stone-900 text-amber-50 px-4 py-2 text-xs font-semibold"
+                      className="rounded-full bg-ink-900 text-paper px-4 py-2 text-xs font-semibold"
                     >
                       Browse courses →
                     </button>
@@ -2986,25 +2980,25 @@ const navigate = useNavigate();
 
                 {task2Browser.currentUrl === '/courses' && (
                   <div className="space-y-3">
-                    <h3 className="font-serif text-lg font-bold text-stone-900">
+                    <h3 className="font-display text-xl font-bold text-ink-900">
                       All Courses ({catalogCoursesData.length})
                     </h3>
                     <div className="space-y-2">
                       {catalogCoursesData.map((c) => (
                         <div
                           key={c.id}
-                          className="rounded-xl bg-[#fbf9f4] border border-stone-200 p-3 flex items-center justify-between gap-2"
+                          className="rounded-xl bg-paper border border-ink-200 p-3 flex items-center justify-between gap-2"
                         >
                           <div>
-                            <span className="font-mono text-[11px] font-bold text-sky-800">
+                            <span className="font-mono text-2xs font-bold text-sea-800">
                               {c.code}
                             </span>
-                            <p className="font-semibold text-xs text-stone-900">{c.title}</p>
+                            <p className="font-semibold text-xs text-ink-900">{c.title}</p>
                           </div>
                           <button
                             type="button"
                             onClick={() => task2Browser.navigate(`/courses/${c.id}`)}
-                            className="text-xs font-bold text-amber-800 hover:underline shrink-0"
+                            className="text-xs font-bold text-coral-800 hover:underline shrink-0"
                           >
                             Details →
                           </button>
@@ -3020,13 +3014,13 @@ const navigate = useNavigate();
                   if (!found) {
                     return (
                       <div className="py-4 space-y-2">
-                        <p className="text-sm font-bold text-rose-700">
+                        <p className="text-sm font-bold text-stamp-700">
                           Course not found ({slug})
                         </p>
                         <button
                           type="button"
                           onClick={() => task2Browser.navigate('/courses')}
-                          className="text-xs font-semibold text-sky-800 underline"
+                          className="text-xs font-semibold text-sea-800 underline"
                         >
                           ← Back to Courses
                         </button>
@@ -3038,27 +3032,27 @@ const navigate = useNavigate();
                       <button
                         type="button"
                         onClick={() => task2Browser.navigate('/courses')}
-                        className="text-xs font-semibold text-stone-600 hover:text-stone-900"
+                        className="text-xs font-semibold text-ink-600 hover:text-ink-900"
                       >
                         ← Back to Courses
                       </button>
-                      <span className="block font-mono text-[11px] text-sky-800">
+                      <span className="block font-mono text-2xs text-sea-800">
                         useParams().id = &quot;{found.id}&quot;
                       </span>
-                      <h3 className="font-serif text-lg font-bold text-stone-900">
+                      <h3 className="font-display text-xl font-bold text-ink-900">
                         {found.title}
                       </h3>
-                      <p className="text-xs text-stone-600">{found.description}</p>
+                      <p className="text-xs text-ink-600">{found.description}</p>
                     </div>
                   );
                 })()}
 
                 {task2Browser.currentUrl === '/about' && (
                   <div className="space-y-2 py-2">
-                    <h3 className="font-serif text-lg font-bold text-stone-900">
+                    <h3 className="font-display text-xl font-bold text-ink-900">
                       About CourseHub
                     </h3>
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-ink-600">
                       Built by {studentProfile.name} for Web Programming K0126_002 using React
                       Router v6.
                     </p>
@@ -3067,16 +3061,16 @@ const navigate = useNavigate();
 
                 {task2Browser.currentUrl === '/teachers' && (
                   <div className="py-4 space-y-2">
-                    <span className="font-mono text-[11px] bg-rose-100 text-rose-800 px-2 py-0.5 rounded">
+                    <span className="font-mono text-2xs bg-stamp-100 text-stamp-800 px-2 py-0.5 rounded">
                       404 · Matched path=&quot;*&quot;
                     </span>
-                    <h3 className="font-serif text-lg font-bold text-stone-900">
+                    <h3 className="font-display text-xl font-bold text-ink-900">
                       Route /teachers does not exist
                     </h3>
                     <button
                       type="button"
                       onClick={() => task2Browser.navigate('/')}
-                      className="text-xs font-semibold text-sky-800 underline"
+                      className="text-xs font-semibold text-sea-800 underline"
                     >
                       Return Home
                     </button>
@@ -3090,9 +3084,9 @@ const navigate = useNavigate();
               />
             </div>
 
-            <div className="lg:col-span-5 rounded-3xl bg-white border border-stone-200 p-6 space-y-3">
-              <h3 className="font-serif text-xl font-bold text-stone-900">Key pattern source</h3>
-              <pre className="rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono overflow-x-auto leading-relaxed">
+            <div className="lg:col-span-5 paper-card p-6 space-y-3">
+              <h3 className="font-display text-2xl font-bold text-ink-900">Key pattern source</h3>
+              <pre className="code-sheet p-4 text-xs font-mono overflow-x-auto leading-relaxed">
                 <code>{`function App() {
   return (
     <BrowserRouter>
@@ -3132,28 +3126,28 @@ function CourseDetail() {
       {activeTab === 'task3' && (
         <section className="space-y-6">
           <div>
-            <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold text-moss-800 bg-moss-100 px-3 py-1 rounded-full">
               Study Guide · Exercises 1–4
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2">
+            <h2 className="section-title mt-3">
               Study Guide Exercises (1–4)
             </h2>
-            <p className="text-sm text-stone-600 mt-1">
-              Interactive demos with code answers: <code className="font-mono text-xs bg-stone-100 px-1 rounded">Link</code> vs <code className="font-mono text-xs bg-stone-100 px-1 rounded">&lt;a&gt;</code>, nested params, replace navigation and <code className="font-mono text-xs bg-stone-100 px-1 rounded">&lt;Outlet /&gt;</code>.
+            <p className="text-sm text-ink-600 mt-1">
+              Interactive demos with code answers: <code className="font-mono text-xs bg-ink-100 px-1 rounded">Link</code> vs <code className="font-mono text-xs bg-ink-100 px-1 rounded">&lt;a&gt;</code>, nested params, replace navigation and <code className="font-mono text-xs bg-ink-100 px-1 rounded">&lt;Outlet /&gt;</code>.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* EXERCISE 1 */}
-            <div className="rounded-3xl bg-white border border-stone-200 p-6 space-y-4">
+            <div className="paper-card p-6 space-y-4">
               <div>
-                <span className="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-coral-800 bg-coral-100 px-2.5 py-0.5 rounded-full">
                   Exercise 1
                 </span>
-                <h3 className="font-serif text-xl font-bold text-stone-900 mt-1.5">
+                <h3 className="font-display text-2xl font-bold text-ink-900 mt-1.5">
                   Link vs &lt;a href&gt;
                 </h3>
-                <p className="text-xs text-stone-600 mt-1">
+                <p className="text-xs text-ink-600 mt-1">
                   &lt;Link&gt; changes the URL without reloading, so state survives. &lt;a href&gt;
                   loads a whole new page, so the counter resets to 0.
                 </p>
@@ -3169,17 +3163,17 @@ function CourseDetail() {
               >
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-sm font-bold text-stone-900">
+                    <span className="font-mono text-sm font-bold text-ink-900">
                       Counter: {ex1Counter}
                     </span>
                     <button
                       type="button"
                       onClick={() => setEx1Counter((c) => c + 1)}
-                      className="rounded-lg bg-sky-700 text-white px-2.5 py-1 text-xs font-bold"
+                      className="rounded-lg bg-sea-700 text-white px-2.5 py-1 text-xs font-bold"
                     >
                       +1
                     </button>
-                    <span className="text-[11px] text-stone-500">
+                    <span className="text-2xs text-ink-500">
                       Click +1 a few times, then switch pages both ways:
                     </span>
                   </div>
@@ -3188,14 +3182,14 @@ function CourseDetail() {
                     <button
                       type="button"
                       onClick={() => ex1Browser.navigate('/about')}
-                      className="rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-1 text-xs font-mono font-semibold"
+                      className="rounded-full bg-moss-50 border border-moss-200 text-moss-900 px-3 py-1 text-xs font-mono font-semibold"
                     >
                       &lt;Link to=&quot;/about&quot;&gt;
                     </button>
                     <button
                       type="button"
                       onClick={() => ex1Browser.navigate('/')}
-                      className="rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-1 text-xs font-mono font-semibold"
+                      className="rounded-full bg-moss-50 border border-moss-200 text-moss-900 px-3 py-1 text-xs font-mono font-semibold"
                     >
                       &lt;Link to=&quot;/&quot;&gt;
                     </button>
@@ -3206,21 +3200,21 @@ function CourseDetail() {
                         setEx1ReloadCount((r) => r + 1);
                         ex1Browser.navigate('/about');
                       }}
-                      className="rounded-full bg-rose-50 border border-rose-200 text-rose-800 px-3 py-1 text-xs font-mono font-semibold"
+                      className="rounded-full bg-stamp-50 border border-stamp-200 text-stamp-800 px-3 py-1 text-xs font-mono font-semibold"
                     >
                       &lt;a href=&quot;/about&quot;&gt;
                     </button>
                   </div>
 
-                  <p className="text-xs text-stone-700">
+                  <p className="text-xs text-ink-700">
                     You are on <strong>{ex1Browser.currentUrl === '/' ? 'Home' : 'About'}</strong>.
                     Full page loads so far: <strong>{ex1ReloadCount}</strong>
                   </p>
                 </div>
               </DemoBrowserFrame>
 
-              <details className="rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono" open>
-                <summary className="cursor-pointer font-sans font-semibold text-amber-300 mb-2">
+              <details className="code-sheet p-4 text-xs font-mono" open>
+                <summary className="cursor-pointer font-sans font-semibold text-sun-300 mb-2">
                   Answer
                 </summary>
                 <pre className="overflow-x-auto leading-relaxed">
@@ -3235,17 +3229,17 @@ import { Link } from 'react-router-dom';
             </div>
 
             {/* EXERCISE 2 */}
-            <div className="rounded-3xl bg-white border border-stone-200 p-6 space-y-4">
+            <div className="paper-card p-6 space-y-4">
               <div>
-                <span className="text-xs font-bold text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-sea-800 bg-sea-100 px-2.5 py-0.5 rounded-full">
                   Exercise 2
                 </span>
-                <h3 className="font-serif text-xl font-bold text-stone-900 mt-1.5">
+                <h3 className="font-display text-2xl font-bold text-ink-900 mt-1.5">
                   Nested params with useParams
                 </h3>
-                <p className="text-xs text-stone-600 mt-1">
+                <p className="text-xs text-ink-600 mt-1">
                   One route can hold more than one parameter:{' '}
-                  <code className="font-mono bg-stone-100 px-1 rounded">/users/:userId/posts/:postId</code>.
+                  <code className="font-mono bg-ink-100 px-1 rounded">/users/:userId/posts/:postId</code>.
                 </p>
               </div>
 
@@ -3274,11 +3268,11 @@ import { Link } from 'react-router-dom';
                   };
                   return (
                     <div className="space-y-2">
-                      <h4 className="font-serif font-bold text-base text-stone-900">
+                      <h4 className="font-display font-bold text-lg text-ink-900">
                         {entry.title}
                       </h4>
-                      <p className="text-xs text-stone-500">by {entry.author}</p>
-                      <div className="rounded-lg bg-stone-100 px-3 py-1.5 font-mono text-xs text-stone-800">
+                      <p className="text-xs text-ink-500">by {entry.author}</p>
+                      <div className="rounded-lg bg-ink-100 px-3 py-1.5 font-mono text-xs text-ink-800">
                         useParams() = {JSON.stringify({ userId, postId })}
                       </div>
                     </div>
@@ -3286,8 +3280,8 @@ import { Link } from 'react-router-dom';
                 })()}
               </DemoBrowserFrame>
 
-              <details className="rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono" open>
-                <summary className="cursor-pointer font-sans font-semibold text-amber-300 mb-2">
+              <details className="code-sheet p-4 text-xs font-mono" open>
+                <summary className="cursor-pointer font-sans font-semibold text-sun-300 mb-2">
                   Answer
                 </summary>
                 <pre className="overflow-x-auto leading-relaxed">
@@ -3302,34 +3296,34 @@ function PostPage() {
             </div>
 
             {/* EXERCISE 3 */}
-            <div className="rounded-3xl bg-white border border-stone-200 p-6 space-y-4">
+            <div className="paper-card p-6 space-y-4">
               <div>
-                <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-moss-800 bg-moss-100 px-2.5 py-0.5 rounded-full">
                   Exercise 3
                 </span>
-                <h3 className="font-serif text-xl font-bold text-stone-900 mt-1.5">
+                <h3 className="font-display text-2xl font-bold text-ink-900 mt-1.5">
                   navigate(&apos;/success&apos;, &#123; replace: true &#125;)
                 </h3>
-                <p className="text-xs text-stone-600 mt-1">
+                <p className="text-xs text-ink-600 mt-1">
                   replace swaps the current history entry instead of adding one, so Back skips the
                   checkout page and can&apos;t submit the payment twice.
                 </p>
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <label className="inline-flex items-center gap-2 text-xs font-semibold text-stone-700 cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs font-semibold text-ink-700 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={useReplaceFlag}
                     onChange={(e) => setUseReplaceFlag(e.target.checked)}
-                    className="rounded text-emerald-700"
+                    className="rounded text-moss-700"
                   />
                   Use &#123; replace: true &#125;
                 </label>
                 <button
                   type="button"
                   onClick={() => ex3Browser.resetHistory('/')}
-                  className="text-[11px] font-semibold text-stone-500 hover:text-stone-900"
+                  className="text-2xs font-semibold text-ink-500 hover:text-ink-900"
                 >
                   Reset stack
                 </button>
@@ -3350,7 +3344,7 @@ function PostPage() {
                         key={step}
                         type="button"
                         onClick={() => ex3Browser.navigate(step)}
-                        className="px-2.5 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-800"
+                        className="px-2.5 py-1 rounded-full bg-ink-100 hover:bg-ink-200 text-xs font-semibold text-ink-800"
                       >
                         {step === '/' ? 'Home' : step === '/cart' ? 'Cart' : 'Checkout'}
                       </button>
@@ -3361,22 +3355,22 @@ function PostPage() {
                         onClick={() =>
                           ex3Browser.navigate('/success', { replace: useReplaceFlag })
                         }
-                        className="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-semibold"
+                        className="px-3 py-1 rounded-full bg-moss-700 text-white text-xs font-semibold"
                       >
                         Pay Now → /success
                       </button>
                     )}
                   </div>
 
-                  <div className="rounded-xl bg-[#fbf9f4] border border-stone-200 p-3 space-y-1">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
+                  <div className="rounded-xl bg-paper border border-ink-200 p-3 space-y-1">
+                    <p className="text-2xs font-bold uppercase tracking-wider text-ink-600">
                       History stack
                     </p>
                     {ex3Browser.history.map((entry, idx) => (
-                      <p key={`${entry}-${idx}`} className="font-mono text-xs text-stone-800">
+                      <p key={`${entry}-${idx}`} className="font-mono text-xs text-ink-800">
                         {idx + 1}. {entry}{' '}
                         {idx === ex3Browser.history.length - 1 && (
-                          <span className="text-amber-700 font-bold">← you are here</span>
+                          <span className="text-coral-700 font-bold">← you are here</span>
                         )}
                       </p>
                     ))}
@@ -3384,8 +3378,8 @@ function PostPage() {
                 </div>
               </DemoBrowserFrame>
 
-              <details className="rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono" open>
-                <summary className="cursor-pointer font-sans font-semibold text-amber-300 mb-2">
+              <details className="code-sheet p-4 text-xs font-mono" open>
+                <summary className="cursor-pointer font-sans font-semibold text-sun-300 mb-2">
                   Answer
                 </summary>
                 <pre className="overflow-x-auto leading-relaxed">
@@ -3400,15 +3394,15 @@ function handlePay() {
             </div>
 
             {/* EXERCISE 4 */}
-            <div className="rounded-3xl bg-white border border-stone-200 p-6 space-y-4">
+            <div className="paper-card p-6 space-y-4">
               <div>
-                <span className="text-xs font-bold text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-sea-800 bg-sea-100 px-2.5 py-0.5 rounded-full">
                   Exercise 4
                 </span>
-                <h3 className="font-serif text-xl font-bold text-stone-900 mt-1.5">
+                <h3 className="font-display text-2xl font-bold text-ink-900 mt-1.5">
                   Nested layouts with &lt;Outlet /&gt;
                 </h3>
-                <p className="text-xs text-stone-600 mt-1">
+                <p className="text-xs text-ink-600 mt-1">
                   The sidebar belongs to the parent route; each child page renders in the
                   parent&apos;s &lt;Outlet /&gt;.
                 </p>
@@ -3423,8 +3417,8 @@ function handlePay() {
                 onForward={ex4Browser.goForward}
               >
                 <div className="grid grid-cols-12 gap-3 items-start">
-                  <div className="col-span-4 rounded-xl bg-[#fbf9f4] border border-stone-200 p-2.5 space-y-1">
-                    <p className="text-[11px] font-bold text-stone-500 px-2">Dashboard</p>
+                  <div className="col-span-4 rounded-xl bg-paper border border-ink-200 p-2.5 space-y-1">
+                    <p className="text-2xs font-bold text-ink-500 px-2">Dashboard</p>
                     {[
                       { path: '/dashboard', label: 'Overview' },
                       { path: '/dashboard/grades', label: 'Grades' },
@@ -3436,8 +3430,8 @@ function handlePay() {
                         onClick={() => ex4Browser.navigate(item.path)}
                         className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold ${
                           ex4Browser.currentUrl === item.path
-                            ? 'bg-stone-900 text-amber-50'
-                            : 'text-stone-700 hover:bg-stone-200/70'
+                            ? 'bg-ink-900 text-paper'
+                            : 'text-ink-700 hover:bg-ink-200/70'
                         }`}
                       >
                         {item.label}
@@ -3445,18 +3439,18 @@ function handlePay() {
                     ))}
                   </div>
 
-                  <div className="col-span-8 rounded-xl border border-dashed border-stone-300 p-3.5 space-y-1">
-                    <span className="text-[10px] font-mono uppercase text-sky-700">
+                  <div className="col-span-8 rounded-xl border border-dashed border-ink-300 p-3.5 space-y-1">
+                    <span className="text-2xs font-mono uppercase text-sea-700">
                       &lt;Outlet /&gt;
                     </span>
-                    <h4 className="font-serif font-bold text-base text-stone-900">
+                    <h4 className="font-display font-bold text-lg text-ink-900">
                       {ex4Browser.currentUrl === '/dashboard'
                         ? 'Overview'
                         : ex4Browser.currentUrl === '/dashboard/grades'
                         ? 'Grades · Web Programming A+'
                         : 'Settings · Student Profile'}
                     </h4>
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-ink-600">
                       {ex4Browser.currentUrl === '/dashboard'
                         ? 'Index route: shown at exactly /dashboard.'
                         : `Child route rendered at ${ex4Browser.currentUrl}.`}
@@ -3465,8 +3459,8 @@ function handlePay() {
                 </div>
               </DemoBrowserFrame>
 
-              <details className="rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono" open>
-                <summary className="cursor-pointer font-sans font-semibold text-amber-300 mb-2">
+              <details className="code-sheet p-4 text-xs font-mono" open>
+                <summary className="cursor-pointer font-sans font-semibold text-sun-300 mb-2">
                   Answer
                 </summary>
                 <pre className="overflow-x-auto leading-relaxed">
@@ -3497,13 +3491,13 @@ function DashboardLayout() {
       {activeTab === 'task4' && (
         <section className="space-y-6">
           <div>
-            <span className="text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold text-coral-800 bg-coral-100 px-3 py-1 rounded-full">
               Live Demos &amp; Source · 01–07
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2">
+            <h2 className="section-title mt-3">
               React Router Interactive Lab (01–07)
             </h2>
-            <p className="text-sm text-stone-600 mt-1">
+            <p className="text-sm text-ink-600 mt-1">
               Seven core patterns, each running in its own demo browser next to the key source code.
             </p>
           </div>
@@ -3517,8 +3511,8 @@ function DashboardLayout() {
                 onClick={() => handleSelectLabPattern(pat)}
                 className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${
                   selectedPatternId === pat.id
-                    ? 'bg-stone-900 text-amber-50 shadow-xs'
-                    : 'bg-white border border-stone-200 text-stone-700 hover:bg-amber-50'
+                    ? 'bg-ink-900 text-paper shadow-xs'
+                    : 'bg-paper border border-ink-300 text-ink-800 hover:bg-coral-50'
                 }`}
               >
                 {pat.shortTitle}
@@ -3526,18 +3520,18 @@ function DashboardLayout() {
             ))}
           </div>
 
-          <div className="rounded-3xl bg-white border border-stone-200 p-6 space-y-6">
+          <div className="paper-card p-6 space-y-6">
             <div>
-              <h3 className="font-serif text-2xl font-bold text-stone-900">
+              <h3 className="font-display text-2xl font-bold text-ink-900">
                 {activePattern.title}
               </h3>
-              <p className="text-sm text-stone-600 mt-1">{activePattern.description}</p>
+              <p className="text-sm text-ink-600 mt-1">{activePattern.description}</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left: Live Component Demo Browser */}
               <div className="lg:col-span-6 space-y-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-stone-400">
+                <p className="text-xs font-bold uppercase tracking-wider text-ink-600">
                   Live Component
                 </p>
 
@@ -3556,7 +3550,7 @@ function DashboardLayout() {
                   {/* Pattern 01 & 02 */}
                   {(selectedPatternId === '01' || selectedPatternId === '02') && (
                     <div className="space-y-3">
-                      <div className="flex flex-wrap gap-2 pb-2 border-b border-stone-100">
+                      <div className="flex flex-wrap gap-2 pb-2 border-b border-ink-100">
                         {activePattern.quickRoutes.map((r) => (
                           <button
                             key={r}
@@ -3566,15 +3560,15 @@ function DashboardLayout() {
                             }
                             className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
                               labBrowser.currentUrl === r
-                                ? 'bg-stone-900 text-amber-50'
-                                : 'bg-stone-100 text-stone-700'
+                                ? 'bg-ink-900 text-paper'
+                                : 'bg-ink-100 text-ink-700'
                             }`}
                           >
                             {r === '/' ? 'Home' : r.replace('/', '')}
                           </button>
                         ))}
                       </div>
-                      <h4 className="font-serif font-bold text-lg text-stone-900">
+                      <h4 className="font-display font-bold text-xl text-ink-900">
                         {labBrowser.currentUrl === '/'
                           ? 'Home'
                           : labBrowser.currentUrl === '/about'
@@ -3585,7 +3579,7 @@ function DashboardLayout() {
                           ? 'Contact'
                           : '404 · NotFound'}
                       </h4>
-                      <p className="text-xs text-stone-600 font-mono">
+                      <p className="text-xs text-ink-600 font-mono">
                         Matched path=&quot;
                         {activePattern.quickRoutes.includes(labBrowser.currentUrl)
                           ? labBrowser.currentUrl
@@ -3601,10 +3595,10 @@ function DashboardLayout() {
                     const found = projectsData.find((p) => p.id === slug);
                     return (
                       <div className="space-y-2">
-                        <span className="font-mono text-xs text-sky-800">
+                        <span className="font-mono text-xs text-sea-800">
                           useParams() = &#123; id: &quot;{slug}&quot; &#125;
                         </span>
-                        <h4 className="font-serif font-bold text-base text-stone-900">
+                        <h4 className="font-display font-bold text-lg text-ink-900">
                           {found ? found.title : 'NotFoundFallback (<Route path="*" />)'}
                         </h4>
                       </div>
@@ -3614,14 +3608,14 @@ function DashboardLayout() {
                   {/* Pattern 04: useNavigate */}
                   {selectedPatternId === '04' && (
                     <div className="space-y-3">
-                      <p className="text-xs text-stone-700">
+                      <p className="text-xs text-ink-700">
                         Current route: <strong className="font-mono">{labBrowser.currentUrl}</strong>
                       </p>
                       <div className="flex flex-wrap gap-2">
                         <button
                           type="button"
                           onClick={labBrowser.goBack}
-                          className="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-800"
+                          className="rounded-full bg-ink-100 px-3 py-1 text-xs font-semibold text-ink-800"
                         >
                           navigate(-1)
                         </button>
@@ -3633,7 +3627,7 @@ function DashboardLayout() {
                               label: '04 REPLACE'
                             })
                           }
-                          className="rounded-full bg-emerald-700 text-white px-3 py-1 text-xs font-semibold"
+                          className="rounded-full bg-moss-700 text-white px-3 py-1 text-xs font-semibold"
                         >
                           navigate(&apos;/success&apos;, &#123; replace: true &#125;)
                         </button>
@@ -3644,10 +3638,10 @@ function DashboardLayout() {
                   {/* Pattern 05: Nested Outlet */}
                   {selectedPatternId === '05' && (
                     <div className="space-y-2">
-                      <p className="text-xs font-semibold text-stone-500">
+                      <p className="text-xs font-semibold text-ink-500">
                         DashboardLayout + &lt;Outlet /&gt;
                       </p>
-                      <p className="font-serif font-bold text-base text-stone-900">
+                      <p className="font-display font-bold text-lg text-ink-900">
                         Active child: {labBrowser.currentUrl}
                       </p>
                     </div>
@@ -3659,10 +3653,10 @@ function DashboardLayout() {
                     const tag = new URLSearchParams(qStr).get('tag') || 'All';
                     return (
                       <div className="space-y-2">
-                        <p className="font-mono text-xs text-sky-800">
+                        <p className="font-mono text-xs text-sea-800">
                           searchParams.get(&apos;tag&apos;) === &quot;{tag}&quot;
                         </p>
-                        <p className="text-xs text-stone-600">
+                        <p className="text-xs text-ink-600">
                           Showing filtered studio projects matching <strong>{tag}</strong>.
                         </p>
                       </div>
@@ -3673,11 +3667,11 @@ function DashboardLayout() {
                   {selectedPatternId === '07' && (
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-900">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-900">
                           {labAuthed ? (
-                            <Unlock className="w-4 h-4 text-emerald-600" />
+                            <Unlock className="w-4 h-4 text-moss-600" />
                           ) : (
-                            <Lock className="w-4 h-4 text-rose-600" />
+                            <Lock className="w-4 h-4 text-stamp-600" />
                           )}
                           {labAuthed
                             ? 'Authorized: <StudioAdmin />'
@@ -3693,7 +3687,7 @@ function DashboardLayout() {
                               label: '07 GUARD'
                             });
                           }}
-                          className="rounded-full bg-stone-900 text-amber-50 px-3 py-1 text-xs font-semibold"
+                          className="rounded-full bg-ink-900 text-paper px-3 py-1 text-xs font-semibold"
                         >
                           {labAuthed ? 'Log Out' : 'Log In'}
                         </button>
@@ -3705,10 +3699,10 @@ function DashboardLayout() {
 
               {/* Right: Key Pattern Source */}
               <div className="lg:col-span-6 space-y-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-stone-400">
+                <p className="text-xs font-bold uppercase tracking-wider text-ink-600">
                   Key Pattern Source
                 </p>
-                <pre className="rounded-2xl bg-stone-900 text-amber-100 p-4 text-xs font-mono overflow-x-auto leading-relaxed">
+                <pre className="code-sheet p-4 text-xs font-mono overflow-x-auto leading-relaxed">
                   <code>{activePattern.code}</code>
                 </pre>
               </div>
@@ -3735,32 +3729,32 @@ function NotFoundPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20 text-center space-y-5">
-      <span className="inline-block rounded-full bg-amber-100 text-amber-900 px-3.5 py-1 text-xs font-mono font-bold">
+      <span className="lost-stamp inline-block px-3.5 py-1 font-mono text-xs font-bold text-stamp-700">
         404 · Catch-All Route (*)
       </span>
-      <h1 className="font-serif text-4xl font-bold text-stone-900">
+      <h1 className="page-title">
         This canvas hasn&apos;t been painted yet
       </h1>
-      <p className="text-sm sm:text-base text-stone-600">
+      <p className="text-sm sm:text-base text-ink-600">
         The route{' '}
-        <code className="font-mono bg-stone-100 px-2 py-0.5 rounded text-stone-900">
+        <code className="font-mono bg-ink-100 px-2 py-0.5 rounded text-ink-900">
           {pathname}
         </code>{' '}
-        matched the <code className="font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">*</code>{' '}
+        matched the <code className="font-mono text-xs bg-ink-100 px-1.5 py-0.5 rounded">*</code>{' '}
         fallback route in React Router v6.
       </p>
       <div className="flex justify-center gap-3 pt-2">
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="rounded-full bg-stone-900 text-amber-50 px-6 py-3 text-sm font-semibold"
+          className="journal-button bg-ink-900 text-paper px-6 py-3 text-sm font-semibold hover:bg-ink-800"
         >
           Back to Home
         </button>
         <button
           type="button"
           onClick={() => navigate('/projects')}
-          className="rounded-full bg-white border border-stone-300 text-stone-900 px-6 py-3 text-sm font-semibold"
+          className="journal-button bg-paper border border-ink-900 text-ink-900 px-6 py-3 text-sm font-semibold hover:bg-ink-100"
         >
           View Projects
         </button>
@@ -3780,38 +3774,38 @@ function StudyCheatSheetModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-stone-950/50 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-ink-950/50 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cheatsheet-title"
     >
-      <div className="max-w-lg w-full rounded-3xl bg-white border border-stone-200 p-6 shadow-2xl space-y-4">
-        <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-          <h2 id="cheatsheet-title" className="font-serif text-xl font-bold text-stone-900">
+      <div className="notes-sheet max-w-lg w-full p-6 space-y-4">
+        <div className="flex items-center justify-between gap-3 border-b border-dashed border-ink-300 pb-3">
+          <h2 id="cheatsheet-title" className="font-display text-2xl font-bold leading-tight text-ink-900">
             React Router v6 SPA Architecture Notes
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-stone-100 text-stone-500"
+            className="p-1.5 rounded-full hover:bg-ink-100 text-ink-700"
             aria-label="Close cheat sheet"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <ul className="space-y-2.5 text-sm text-stone-700">
+        <ul className="space-y-2.5 text-sm text-ink-700">
           <li>
-            <strong>1. Shared Layout:</strong> Persistent <code className="font-mono text-xs bg-stone-100 px-1 rounded">&lt;NavLink&gt;</code> navigation and footer across all routes.
+            <strong>1. Shared Layout:</strong> Persistent <code className="font-mono text-xs bg-ink-100 px-1 rounded">&lt;NavLink&gt;</code> navigation and footer across all routes.
           </li>
           <li>
-            <strong>2. Externalized Data:</strong> <code className="font-mono text-xs bg-stone-100 px-1 rounded">projectsData</code> lives outside JSX for clean mapping and detail lookups.
+            <strong>2. Externalized Data:</strong> <code className="font-mono text-xs bg-ink-100 px-1 rounded">projectsData</code> lives outside JSX for clean mapping and detail lookups.
           </li>
           <li>
-            <strong>3. Dynamic Route Params:</strong> <code className="font-mono text-xs bg-stone-100 px-1 rounded">/projects/:id</code> uses <code className="font-mono text-xs bg-stone-100 px-1 rounded">useParams()</code> to render individual project case studies.
+            <strong>3. Dynamic Route Params:</strong> <code className="font-mono text-xs bg-ink-100 px-1 rounded">/projects/:id</code> uses <code className="font-mono text-xs bg-ink-100 px-1 rounded">useParams()</code> to render individual project case studies.
           </li>
           <li>
-            <strong>4. Controlled Form:</strong> <code className="font-mono text-xs bg-stone-100 px-1 rounded">/contact</code> manages inputs in React state and logs submissions to <code className="font-mono text-xs bg-stone-100 px-1 rounded">console.log()</code>.
+            <strong>4. Controlled Form:</strong> <code className="font-mono text-xs bg-ink-100 px-1 rounded">/contact</code> manages inputs in React state and logs submissions to <code className="font-mono text-xs bg-ink-100 px-1 rounded">console.log()</code>.
           </li>
         </ul>
 
@@ -3819,7 +3813,7 @@ function StudyCheatSheetModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full bg-stone-900 text-amber-50 px-5 py-2 text-xs font-semibold"
+            className="journal-button bg-ink-900 text-paper px-5 py-2 text-xs font-semibold hover:bg-ink-800"
           >
             Got it
           </button>

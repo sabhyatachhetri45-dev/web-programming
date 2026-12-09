@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Sabhyata Chhetri",
+    "scores": [
+      94,
+      89,
+      97
+    ],
+    "average": 93.3,
+    "grade": "A"
+  },
+  {
+    "name": "Minji Park",
+    "scores": [
+      82,
+      78,
+      85
+    ],
+    "average": 81.7,
+    "grade": "B"
+  },
+  {
+    "name": "Aarav Shrestha",
+    "scores": [
+      71,
+      69,
+      74
+    ],
+    "average": 71.3,
+    "grade": "C"
+  },
+  {
+    "name": "Jiwoo Kim",
+    "scores": [
+      65,
+      58,
+      62
+    ],
+    "average": 61.7,
+    "grade": "D"
+  },
+  {
+    "name": "Daniel Lee",
+    "scores": [
+      48,
+      61,
+      55
+    ],
+    "average": 54.7,
+    "grade": "F"
+  }
+]

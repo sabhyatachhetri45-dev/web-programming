@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d9efe6" />
+    <meta name="description" content="Week 14 Part 2 by Sabhyata Chhetri: a first Node.js server, the grade calculator and the Node.js practice exercises." />
+    <title>Week 14, Part 2 · Node.js · Sabhyata Chhetri</title>
+    <link rel="stylesheet" href="../../assets/drawer/base.css" />
+    <link rel="stylesheet" href="node-lab.css" />
+    <script type="module" src="node-lab.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <a class="back-to-diary" href="../../index.html#weekly"><span aria-hidden="true">←</span> back to the diary</a>
+        <h1>Week 14, Part 2 <span class="coin" aria-hidden="true">₩</span></h1>
+        <p class="intro__topic">
+          This class's topic is <strong>Node.js</strong>: JavaScript outside the browser. A server on the built-in
+          <code>http</code> module, files with <code>fs</code>, modules, and a port that comes from <code>.env</code>.
+        </p>
+        <p class="intro__note">the vending machine downstairs only takes coins, so I built one that takes URLs.</p>
+
+        <nav class="menu" aria-label="This week's tasks">
+          <a href="#server"><span>01</span> Homework · my first Node.js server</a>
+          <a href="#grades"><span>02</span> Practice Challenge · page 13</a>
+          <a href="#exercises"><span>03</span> Practice exercises 1–4</a>
+        </nav>
+      </header>
+
+      <!-- 01 · the server -->
+      <section class="task" id="server" aria-labelledby="server-title">
+        <header class="task__head">
+          <p class="task__kicker">01 · Homework</p>
+          <h2 id="server-title">My first Node.js server</h2>
+          <p>
+            Built on Node's <code>http</code> module: <code>/</code> says welcome, <code>/time</code> gives the server
+            time, <code>/data</code> reads <code>students.json</code> with <code>fs</code>, and anything else gets a
+            <strong>404</strong> instead of a crash. GitHub Pages can't run Node, so this machine runs the same
+            <code>routes.js</code> file in your browser. Press a product, or type any path on the keypad.
+          </p>
+        </header>
+
+        <div class="lab">
+          <div class="machine">
+            <p class="machine__brand">node <span>vend</span></p>
+
+            <div class="machine__glass">
+              <ul class="shelf" aria-label="Routes">
+                <li>
+                  <button type="button" class="product" data-path="/" data-flavour="lemon">
+                    <span class="can" aria-hidden="true"><span>/</span></span>
+                    <span class="product__code">A1</span>
+                    <span class="product__route">GET /</span>
+                    <span class="product__what">welcome text</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="product" data-path="/time" data-flavour="sky">
+                    <span class="can" aria-hidden="true"><span>time</span></span>
+                    <span class="product__code">A2</span>
+                    <span class="product__route">GET /time</span>
+                    <span class="product__what">server time</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="product" data-path="/data" data-flavour="peach">
+                    <span class="can" aria-hidden="true"><span>data</span></span>
+                    <span class="product__code">A3</span>
+                    <span class="product__route">GET /data</span>
+                    <span class="product__what">students.json</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="product product--empty" data-path="/snacks" data-flavour="empty">
+                    <span class="can" aria-hidden="true"><span>?</span></span>
+                    <span class="product__code">A4</span>
+                    <span class="product__route">GET /snacks</span>
+                    <span class="product__what">not a route</span>
+                  </button>
+                </li>
+              </ul>
+              <div class="machine__tray" aria-hidden="true"><span class="drop" id="drop"></span></div>
+            </div>
+
+            <div class="machine__panel">
+              <p class="led" id="led" aria-hidden="true">PORT 3000 · from .env</p>
+
+              <form class="keypad" id="keypad">
+                <label for="method">Method</label>
+                <select id="method" name="method">
+                  <option>GET</option>
+                  <option>POST</option>
+                </select>
+                <label for="path">Path</label>
+                <input id="path" name="path" type="text" value="/time" autocomplete="off" spellcheck="false" />
+                <button type="submit" class="keypad__go">Send request</button>
+              </form>
+
+              <p class="coin-slot" aria-hidden="true"><span></span>insert URL</p>
+            </div>
+          </div>
+
+          <div class="receipt-slot">
+            <p class="receipt-slot__label">receipt</p>
+            <div class="receipt" id="receipt" aria-live="polite" tabindex="-1">
+              <p class="receipt__empty">Choose a route to print its response.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof">
+          <div class="proof__terminal">
+            <h3>The real run, from my terminal</h3>
+            <p class="proof__hint">
+              <code>cd week14/node-lab/server</code>, <code>npm install</code>, copy <code>.env.example</code> to
+              <code>.env</code>, then <code>npm start</code> and ask it with <code>curl</code>.
+            </p>
+            <pre class="terminal" tabindex="0" aria-label="Terminal output"><span class="prompt">$</span> npm start
+Server running at http://localhost:3000
+
+<span class="prompt">$</span> curl -i localhost:3000/
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+
+Welcome to Sabhyata's first Node.js server! Try /time or /data.
+
+<span class="prompt">$</span> curl -i localhost:3000/time
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{ "time": "2026-12-09T13:42:01.352Z" }
+
+<span class="prompt">$</span> curl -i localhost:3000/snacks
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+
+{ "error": "Not found", "path": "/snacks" }
+
+<span class="prompt">$</span> curl -i -X POST localhost:3000/time
+HTTP/1.1 405 Method Not Allowed</pre>
+          </div>
+
+          <ol class="how">
+            <li>
+              <h3>one door for every request</h3>
+              <p><code>http.createServer()</code> receives every request and hands <code>req.method</code> and <code>req.url</code> to <code>route()</code>.</p>
+            </li>
+            <li>
+              <h3>the query string is ignored</h3>
+              <p><code>new URL(req.url, …)</code> splits off <code>?x=1</code>, so <code>/time?x=1</code> still matches <code>/time</code>.</p>
+            </li>
+            <li>
+              <h3>reading never blocks</h3>
+              <p><code>/data</code> uses <code>fs/promises</code>. A broken <code>students.json</code> becomes a <strong>500</strong>, not a crashed server.</p>
+            </li>
+            <li>
+              <h3>secrets stay home</h3>
+              <p><code>dotenv</code> reads <code>PORT</code> from <code>.env</code>. Only <code>.env.example</code> is committed; <code>.gitignore</code> keeps <code>.env</code> and <code>node_modules</code> out of Git.</p>
+            </li>
+          </ol>
+        </div>
+
+        <details class="source">
+          <summary>Read the code · <code>server.js</code> + <code>routes.js</code></summary>
+          <div class="source__files">
+            <figure>
+              <figcaption>server/server.js</figcaption>
+              <pre><code data-source="server/server.js">Loading…</code></pre>
+            </figure>
+            <figure>
+              <figcaption>server/routes.js</figcaption>
+              <pre><code data-source="server/routes.js">Loading…</code></pre>
+            </figure>
+          </div>
+        </details>
+      </section>
+
+      <!-- 02 · the grade calculator -->
+      <section class="task" id="grades" aria-labelledby="grades-title">
+        <header class="task__head">
+          <p class="task__kicker">02 · Practice Challenge · page 13</p>
+          <h2 id="grades-title">Student grade calculator</h2>
+          <p>
+            <code>grades.js</code> reads <code>students.json</code>, averages three scores per student, gives a letter
+            grade and writes <code>grades.json</code>. The calculator below imports the same
+            <code>grade-utils.js</code>, so you can change any score and watch the report reprint.
+          </p>
+        </header>
+
+        <div class="grades">
+          <form class="scores" id="scores" novalidate>
+            <div class="scores__head">
+              <h3>students.json</h3>
+              <p>Three scores each, from 0 to 100.</p>
+            </div>
+            <div class="scores__table-wrap">
+              <table class="scores__table">
+                <thead>
+                  <tr><th scope="col">Name</th><th scope="col">Score 1</th><th scope="col">Score 2</th><th scope="col">Score 3</th></tr>
+                </thead>
+                <tbody id="score-rows"></tbody>
+              </table>
+            </div>
+            <p class="scores__error" id="score-error" role="alert"></p>
+            <div class="scores__actions">
+              <button type="button" class="btn" id="download-students">Download students.json</button>
+              <button type="button" class="btn" id="download-grades">Download grades.json</button>
+              <button type="button" class="btn btn--plain" id="reset-scores">Reset sample data</button>
+            </div>
+          </form>
+
+          <div class="report" id="report">
+            <h3 id="report-title">grades.json</h3>
+            <dl class="report__stats">
+              <div><dt>students</dt><dd id="stat-count">–</dd></div>
+              <div><dt>class average</dt><dd id="stat-average">–</dd></div>
+              <div><dt>passing (D or better)</dt><dd id="stat-passing">–</dd></div>
+            </dl>
+            <ol class="report__list" id="report-list" aria-live="polite"></ol>
+            <p class="report__stale" id="report-stale" hidden>Fix the red score to reprint the report.</p>
+            <p class="report__scale">A 90+ · B 80+ · C 70+ · D 60+ · F below 60</p>
+          </div>
+        </div>
+
+        <div class="proof proof--single">
+          <div class="proof__terminal">
+            <h3>Running it in Node</h3>
+            <pre class="terminal terminal--table" tabindex="0" aria-label="Terminal output"><span class="prompt">$</span> npm run grades
+┌─────────┬────────────────────┬─────────┬───────┐
+│ (index) │ name               │ average │ grade │
+├─────────┼────────────────────┼─────────┼───────┤
+│ 0       │ 'Sabhyata Chhetri' │ 93.3    │ 'A'   │
+│ 1       │ 'Minji Park'       │ 81.7    │ 'B'   │
+│ 2       │ 'Aarav Shrestha'   │ 71.3    │ 'C'   │
+│ 3       │ 'Jiwoo Kim'        │ 61.7    │ 'D'   │
+│ 4       │ 'Daniel Lee'       │ 54.7    │ 'F'   │
+└─────────┴────────────────────┴─────────┴───────┘
+Saved 5 grades to grades.json</pre>
+          </div>
+        </div>
+
+        <details class="source">
+          <summary>Read the code · <code>grades.js</code> + <code>grade-utils.js</code></summary>
+          <div class="source__files">
+            <figure>
+              <figcaption>server/grades.js</figcaption>
+              <pre><code data-source="server/grades.js">Loading…</code></pre>
+            </figure>
+            <figure>
+              <figcaption>server/grade-utils.js</figcaption>
+              <pre><code data-source="server/grade-utils.js">Loading…</code></pre>
+            </figure>
+          </div>
+        </details>
+      </section>
+
+      <!-- 03 · exercises -->
+      <section class="task" id="exercises" aria-labelledby="exercises-title">
+        <header class="task__head">
+          <p class="task__kicker">03 · Practice exercises</p>
+          <h2 id="exercises-title">Node.js exercises 1–4</h2>
+          <p>Four small scripts on what every Node server is built from. Each one runs from the <code>server</code> folder.</p>
+        </header>
+
+        <ol class="snacks">
+          <li class="snack" data-flavour="lemon">
+            <p class="snack__no">E1</p>
+            <h3>Sync vs async file reading</h3>
+            <p>Line 2 prints before line 3, which proves <code>readFile()</code> doesn't block.</p>
+            <p class="snack__run"><code>npm run exercise:1</code></p>
+            <pre class="terminal terminal--small" tabindex="0" aria-label="Output of exercise 1">1. sync read finished: 5 students
+2. this line ran while the async read was still going
+3. async read finished: Sabhyata Chhetri is first</pre>
+            <details class="source source--inline">
+              <summary>code</summary>
+              <pre><code data-source="server/exercises/1-read-file.js">Loading…</code></pre>
+            </details>
+          </li>
+          <li class="snack" data-flavour="sky">
+            <p class="snack__no">E2</p>
+            <h3>module.exports vs exports</h3>
+            <p><code>student.cjs</code> adds names to <code>exports</code>; <code>greet.cjs</code> exports one function, so it must replace <code>module.exports</code>.</p>
+            <p class="snack__run"><code>npm run exercise:2</code></p>
+            <pre class="terminal terminal--small" tabindex="0" aria-label="Output of exercise 2">Hello, Sabhyata Chhetri!
+Sabhyata Chhetri studies Web Programming
+student exports: name, course, describe
+greet is a function</pre>
+            <details class="source source--inline">
+              <summary>code</summary>
+              <pre><code data-source="server/exercises/2-modules.cjs">Loading…</code></pre>
+              <pre><code data-source="server/exercises/greet.cjs">Loading…</code></pre>
+            </details>
+          </li>
+          <li class="snack" data-flavour="peach">
+            <p class="snack__no">E3</p>
+            <h3>List files with their sizes</h3>
+            <p><code>readdir()</code> + <code>stat()</code>, skipping folders like <code>node_modules</code>.</p>
+            <p class="snack__run"><code>npm run exercise:3</code></p>
+            <pre class="terminal terminal--small" tabindex="0" aria-label="Output of exercise 3">.env                   73 bytes
+.env.example           73 bytes
+.gitignore             94 bytes
+grade-utils.js       1013 bytes
+grades.js            1032 bytes
+grades.json           637 bytes
+package-lock.json     664 bytes
+package.json         555 bytes
+routes.js            1391 bytes
+server.js            1067 bytes
+students.json         272 bytes</pre>
+            <details class="source source--inline">
+              <summary>code</summary>
+              <pre><code data-source="server/exercises/3-list-files.js">Loading…</code></pre>
+            </details>
+          </li>
+          <li class="snack" data-flavour="mint">
+            <p class="snack__no">E4</p>
+            <h3>Read JSON safely</h3>
+            <p>A missing file and broken JSON each become a clear message instead of a crash.</p>
+            <p class="snack__run"><code>npm run exercise:4</code></p>
+            <pre class="terminal terminal--small" tabindex="0" aria-label="Output of exercise 4">../students.json   ok, 5 items
+./missing.json     failed: file not found
+./broken.json      failed: invalid JSON (SyntaxError)</pre>
+            <details class="source source--inline">
+              <summary>code</summary>
+              <pre><code data-source="server/exercises/4-read-json-safely.js">Loading…</code></pre>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+      <nav class="page-turn" aria-label="More weeks">
+        <a href="../dist/index.html"><span aria-hidden="true">←</span> Week 14, Part 1 · GitHub API</a>
+        <a href="../../index.html#weekly">back to the diary <span aria-hidden="true">→</span></a>
+      </nav>
+    </main>
+  </body>
+</html>

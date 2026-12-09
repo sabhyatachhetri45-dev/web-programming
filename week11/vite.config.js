@@ -8,6 +8,10 @@ export default defineConfig(({ command }) => ({
   root: 'app',
   base: command === 'build' ? '/web-programming/week11/' : '/',
   plugins: [react()],
+  server: {
+    // Both entries import the portfolio's shared diary styles and fonts from ../assets.
+    fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] },
+  },
   build: {
     outDir: 'dist',
     rollupOptions: {

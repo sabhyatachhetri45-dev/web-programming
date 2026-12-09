@@ -6,14 +6,16 @@ export function ProjectCard({ project, onPreview }) {
   return (
     <article className="g-card" data-tone={tone}>
       <div className="g-card__media">
-        <img
-          src={image}
-          alt={`Screenshot of ${title}`}
-          width="1120"
-          height="700"
-          loading="lazy"
-          decoding="async"
-        />
+        <div className="g-card__mat">
+          <img
+            src={image}
+            alt={`Screenshot of ${title}`}
+            width="1120"
+            height="700"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
         <button
           type="button"
           className="g-card__preview"
@@ -33,13 +35,19 @@ export function ProjectCard({ project, onPreview }) {
         <h3 className="g-card__title">{title}</h3>
         <p className="g-card__description">{description}</p>
 
-        <ul className="g-tags" aria-label={`${title} technologies`}>
-          {tech.map((name) => (
-            <li key={name} className="g-tag">
-              {name}
-            </li>
-          ))}
-        </ul>
+        <div className="g-medium">
+          {/* Hidden from screen readers: the list's own label already says what these are. */}
+          <span className="g-medium__label" aria-hidden="true">
+            Medium
+          </span>
+          <ul className="g-tags" aria-label={`${title} technologies`}>
+            {tech.map((name) => (
+              <li key={name} className="g-tag">
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="g-card__actions">
           <a
